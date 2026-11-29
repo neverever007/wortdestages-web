@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://wortdestages.eu/</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://wortdestages.eu/archiv.html</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://wortdestages.eu/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://wortdestages.eu/archiv.html</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://wortdestages.eu/apps.html</loc></url>
   <url><loc>https://wortdestages.eu/meilensteine.html</loc></url>
   <url><loc>https://wortdestages.eu/wort/aberwitz/</loc><lastmod>2026-10-25</lastmod></url>
@@ -125,6 +125,7 @@
   <url><loc>https://wortdestages.eu/wort/reminiszenz/</loc><lastmod>2026-09-20</lastmod></url>
   <url><loc>https://wortdestages.eu/wort/renitenz/</loc><lastmod>2026-08-04</lastmod></url>
   <url><loc>https://wortdestages.eu/wort/resonanz/</loc><lastmod>2026-09-19</lastmod></url>
+  <url><loc>https://wortdestages.eu/wort/rorate/</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://wortdestages.eu/wort/sakrosankt/</loc><lastmod>2026-10-20</lastmod></url>
   <url><loc>https://wortdestages.eu/wort/sammlung/</loc><lastmod>2026-11-24</lastmod></url>
   <url><loc>https://wortdestages.eu/wort/sapperlot/</loc><lastmod>2026-08-12</lastmod></url>
@@ -228,4 +229,5 @@
   <url><loc>https://wortdestages.eu/zitat/2026-11-26/</loc><lastmod>2026-11-26</lastmod></url>
   <url><loc>https://wortdestages.eu/zitat/2026-11-27/</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://wortdestages.eu/zitat/2026-11-28/</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://wortdestages.eu/zitat/2026-11-29/</loc><lastmod>2026-11-29</lastmod></url>
 </urlset>
