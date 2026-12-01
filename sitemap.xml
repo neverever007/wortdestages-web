@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://wortdestages.eu/</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://wortdestages.eu/archiv.html</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://wortdestages.eu/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://wortdestages.eu/archiv.html</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://wortdestages.eu/apps.html</loc></url>
   <url><loc>https://wortdestages.eu/meilensteine.html</loc></url>
   <url><loc>https://wortdestages.eu/wort/aberwitz/</loc><lastmod>2026-10-25</lastmod></url>
@@ -46,6 +46,7 @@
   <url><loc>https://wortdestages.eu/wort/feinsinn/</loc><lastmod>2026-06-28</lastmod></url>
   <url><loc>https://wortdestages.eu/wort/finesse/</loc><lastmod>2026-08-28</lastmod></url>
   <url><loc>https://wortdestages.eu/wort/firlefanz/</loc><lastmod>2026-07-22</lastmod></url>
+  <url><loc>https://wortdestages.eu/wort/firmament/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://wortdestages.eu/wort/fisimatenten/</loc><lastmod>2026-06-23</lastmod></url>
   <url><loc>https://wortdestages.eu/wort/flanieren/</loc><lastmod>2026-07-14</lastmod></url>
   <url><loc>https://wortdestages.eu/wort/flimmerhitze/</loc><lastmod>2026-07-31</lastmod></url>
@@ -234,4 +235,5 @@
   <url><loc>https://wortdestages.eu/zitat/2026-11-29/</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://wortdestages.eu/zitat/2026-11-30/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://wortdestages.eu/zitat/2026-12-01/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://wortdestages.eu/zitat/2026-12-02/</loc><lastmod>2026-12-02</lastmod></url>
 </urlset>
