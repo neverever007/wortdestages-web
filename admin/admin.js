@@ -1194,6 +1194,111 @@
     draws.forEach((f) => f());
   }
 
+  // ---------- Social Media gesamt: beide Apps zusammen
+  async function renderSocialAll() {
+    const title = "Social Media gesamt";
+    view().innerHTML = head(title) + loading();
+    const apps = ["wort", "zitat"].filter(loggedIn);
+    const cols = "post_id,platform,day,link,text_snippet,views,reach,likes,comments,shares,saves,updated_at";
+    const data = {}, errors = {};
+    await Promise.all(apps.map(async (p) => {
+      try { data[p] = await api(p, `social_metrics?select=${cols}&app=eq.${p}&order=day.desc`); } catch (e) { errors[p] = e.message; }
+    }));
+    const today_ = await Promise.all(apps.map((p) => socialToday(p)));
+    const loaded = apps.filter((p) => data[p]);
+    const all = loaded.flatMap((p) => data[p].map((r) => ({ ...r, app: p })));
+    const num = (v) => Number(v) || 0;
+    const sum = (k, list = all) => list.reduce((a, r) => a + num(r[k]), 0);
+    const of = (p) => all.filter((r) => r.app === p);
+    const split = (k) => loaded.map((p) => `${p === "wort" ? "Wort" : "Zitat"} ${fmt(Math.round(sum(k, of(p))))}`).join(" · ");
+    const stand = all.reduce((a, r) => (r.updated_at && r.updated_at > a ? r.updated_at : a), "");
+
+    let html = head(title, `Beide Apps zusammen – alle Plattformen${stand ? ` · Zahlen von ${dateTime(stand)}` : ""}`, `<button class="btn small" id="soca-refresh">↻ Aktualisieren</button>`);
+    if (apps.length < 2) html += `<div class="note-box">Für die Gesamtübersicht bei beiden Apps anmelden – angezeigt wird nur ${apps.map((p) => PROJECTS[p].name).join(", ") || "nichts"}.</div>`;
+    Object.entries(errors).forEach(([p, m]) => { html += `<div class="note-box">${esc(PROJECTS[p].name)}: ${esc(m)}</div>`; });
+    if (!all.length) { view().innerHTML = html + `<div class="note-box">Noch keine Kennzahlen.</div>`; return; }
+
+    // Heute gepostet?
+    html += `<div class="tiles">${apps.map((p, i) => `<a class="tile accent-${p}${today_[i].warn ? " warn" : ""}" href="#${p}-social" style="text-decoration:none"><div class="label">${esc(PROJECTS[p].name)} · heute gepostet</div><div class="value">${today_[i].text}</div><div class="hint">${esc(today_[i].hint)}</div></a>`).join("")}</div>`;
+
+    // Summen
+    const interactions = (list) => sum("likes", list) + sum("comments", list) + sum("shares", list) + sum("saves", list);
+    const rate = (list) => (sum("views", list) ? `${((100 * interactions(list)) / sum("views", list)).toLocaleString("de-DE", { maximumFractionDigits: 1 })} %` : "–");
+    html += `<h2 class="section-title">Gesamt seit Beginn</h2><div class="tiles">
+      ${tile("Aufrufe", fmt(Math.round(sum("views"))), split("views"))}
+      ${tile("Reichweite", fmt(Math.round(sum("reach"))), split("reach"))}
+      ${tile("Likes", fmt(Math.round(sum("likes"))), split("likes"))}
+      ${tile("Kommentare", fmt(Math.round(sum("comments"))), split("comments"))}
+      ${tile("Geteilt & gespeichert", fmt(Math.round(sum("shares") + sum("saves"))), "")}
+      ${tile("Beiträge", fmt(all.length), loaded.map((p) => `${p === "wort" ? "Wort" : "Zitat"} ${fmt(of(p).length)}`).join(" · "))}
+      ${tile("Interaktionsrate", rate(all), loaded.map((p) => `${p === "wort" ? "Wort" : "Zitat"} ${rate(of(p))}`).join(" · "))}
+    </div>`;
+
+    // Trend: Beiträge brauchen einige Tage, bis ihre Aufrufe gezählt sind. Deshalb zwei abgeschlossene
+    // 7-Tage-Zeiträume vergleichen, die die letzten 3 Tage auslassen (nach Tag der Veröffentlichung).
+    const t = todayIso();
+    const end = shiftIso(t, -3);
+    const inRange = (list, from, to) => list.filter((r) => r.day > from && r.day <= to);
+    const trend = (list) => {
+      const now = sum("views", inRange(list, shiftIso(end, -7), end)), before = sum("views", inRange(list, shiftIso(end, -14), shiftIso(end, -7)));
+      const pct = before ? Math.round((100 * (now - before)) / before) : null;
+      return { now, hint: pct === null ? "Kein Vergleichszeitraum" : `${pct >= 0 ? "▲" : "▼"} ${Math.abs(pct)} % zu den 7 Tagen davor`, warn: pct !== null && pct < 0 };
+    };
+    const tr = [["Beide Apps", all, ""], ...loaded.map((p) => [PROJECTS[p].name, of(p), `accent-${p}`])].map(([l, list, c]) => { const x = trend(list); return tile(`Aufrufe · ${l}`, fmt(Math.round(x.now)), x.hint, `${c}${x.warn ? " warn" : ""}`); });
+    html += `<h2 class="section-title">Entwicklung</h2><p class="muted small" style="margin:-4px 0 10px">Beiträge vom ${shortDay(shiftIso(end, -6))} bis ${shortDay(end)} – die letzten 3 Tage fehlen, weil ihre Aufrufe noch wachsen.</p><div class="tiles">${tr.join("")}</div>`;
+
+    // Verlauf pro Woche (Montag als Wochenbeginn)
+    const monday = (iso) => { const d = parse(iso); return shiftIso(iso, -((d.getUTCDay() + 6) % 7)); };
+    const firstDay = all.reduce((a, r) => (r.day < a ? r.day : a), t);
+    const weeks = [];
+    for (let w = monday(firstDay); w <= t; w = shiftIso(w, 7)) weeks.push(w);
+    const weekly = (list, k = "views") => weeks.map((w) => Math.round(sum(k, list.filter((r) => monday(r.day) === w))));
+    const series = loaded.map((p) => ({ label: PROJECTS[p].name, color: PROJECTS[p].color, data: weekly(of(p)) }));
+    const likeSeries = loaded.map((p) => ({ label: PROJECTS[p].name, color: PROJECTS[p].color, data: weekly(of(p), "likes") }));
+    html += `<h2 class="section-title">Verlauf</h2><div class="charts">
+      ${panel("soca-views", "Aufrufe pro Woche", `Woche ab Montag · nach Tag der Veröffentlichung · seit ${shortDay(firstDay)}`, true, series)}
+      ${panel("soca-likes", "Likes pro Woche", "", true, likeSeries)}
+    </div>`;
+
+    // Plattformen: beide Apps nebeneinander
+    const platforms = [...new Set(all.map((r) => r.platform))].sort((a, b) => sum("views", all.filter((r) => r.platform === b)) - sum("views", all.filter((r) => r.platform === a)));
+    const total = sum("views") || 1;
+    const per = platforms.map((pl) => {
+      const list = all.filter((r) => r.platform === pl);
+      const x = { pl, views: sum("views", list), posts: list.length, likes: sum("likes", list) };
+      loaded.forEach((p) => { x[p] = sum("views", list.filter((r) => r.app === p)); x[`${p}Posts`] = list.filter((r) => r.app === p).length; });
+      return x;
+    });
+    html += `<h2 class="section-title">Plattformen</h2><section class="panel wide"><p class="desc">Aufrufe je Plattform und App · bei X, Facebook und Pinterest zählen Impressionen als Aufrufe</p>
+      ${table([
+        { label: "Plattform", html: (x) => `<span class="dot" style="background:${PLATFORM_COLOR[x.pl] || "#a1a1aa"}"></span>${esc(PLATFORM_NAMES[x.pl] || x.pl)}` },
+        ...loaded.map((p) => ({ label: p === "wort" ? "Wort" : "Zitat", get: (x) => (x[`${p}Posts`] ? fmt(Math.round(x[p])) : "–"), num: true })),
+        { label: "Gesamt", get: (x) => fmt(Math.round(x.views)), num: true },
+        { label: "Anteil", html: (x) => `<span style="white-space:nowrap"><span class="meter"><i style="width:${Math.round((100 * x.views) / total)}%"></i></span> ${Math.round((100 * x.views) / total)} %</span>`, num: true },
+        { label: "Ø je Beitrag", get: (x) => fmt(Math.round(x.views / (x.posts || 1))), num: true },
+        { label: "Likes", get: (x) => fmt(Math.round(x.likes)), num: true },
+      ], per)}</section>`;
+
+    // Top-Beiträge beider Apps
+    const top = [...all].sort((a, b) => num(b.views) - num(a.views)).slice(0, 15);
+    html += `<h2 class="section-title">Top-Beiträge</h2><section class="panel wide"><p class="desc">Die 15 Beiträge mit den meisten Aufrufen · Klick öffnet den Beitrag</p>
+      ${table([
+        { label: "App", html: (x) => `<span class="dot ${x.app}"></span>${x.app === "wort" ? "Wort" : "Zitat"}` },
+        { label: "Datum", get: (x) => shortDay(x.day) },
+        { label: "Plattform", get: (x) => PLATFORM_NAMES[x.platform] || x.platform },
+        { label: "Beitrag", html: (x) => (x.link ? `<a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.text_snippet || "ansehen")}</a>` : esc(x.text_snippet)), clip: true },
+        { label: "Aufrufe", get: (x) => fmt(Math.round(num(x.views))), num: true },
+        { label: "Likes", get: (x) => fmt(Math.round(num(x.likes))), num: true },
+      ], top)}</section>`;
+
+    html += `<p class="muted small" style="margin-top:14px">Kennzahlen kommen alle 2 Stunden aus Buffer und wachsen noch einige Tage nach dem Posten. Details je App unter „Social Media“ bei Wort bzw. Zitat.</p>`;
+    view().innerHTML = html;
+    lineChart("soca-views", weeks.map(shortDay), series);
+    lineChart("soca-likes", weeks.map(shortDay), likeSeries);
+    const btn = $("#soca-refresh");
+    if (btn) btn.onclick = () => renderSocialAll();
+  }
+
   async function socialToday(p) {
     try {
       const rows = await api(p, `social_posts?select=platform,status&day=eq.${todayIso()}`);
@@ -1342,6 +1447,7 @@
   const ROUTES = {
     overview: [null, renderOverview],
     milestones: ["zitat", renderMilestones],
+    "social-all": [null, renderSocialAll],
     "zitat-stats": ["zitat", renderZitatStats],
     "zitat-plan": ["zitat", renderZitatPlan],
     "zitat-suggestions": ["zitat", renderZitatSuggestions],
