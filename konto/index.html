@@ -22,11 +22,82 @@
   .konto .msg.err { color: #e5484d; }
   .konto .done { font-size: 44px; line-height: 1; margin: 8px 0 4px; }
   .konto .hint { margin-top: 26px; }
+
+  /* ---------- Konto-Bereich (ohne Mail-Link) */
+  .dash { max-width: 860px; padding-top: 30px; padding-bottom: 64px; }
+  .k-switch { display: flex; gap: 8px; flex-wrap: wrap; }
+  .k-switch button { display: inline-flex; align-items: center; gap: 9px; font: 500 15px/1 var(--sans); color: var(--soft); background: none;
+                     border: 1px solid var(--line); border-radius: 999px; padding: 7px 16px 7px 7px; cursor: pointer; }
+  .k-switch button img { width: 26px; height: 26px; border-radius: 7px; }
+  .k-switch button[aria-selected="true"] { color: var(--bg); background: var(--text); border-color: var(--text); }
+  .k-sub { color: var(--muted); font-size: 14px; margin: 10px 0 18px; }
+  .k-card { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 24px; min-width: 0; }
+  .k-narrow { max-width: 460px; }
+  .k-card h1 { font: 400 30px/1.2 var(--serif); margin: 4px 0 0; overflow-wrap: anywhere; }
+  .k-card h2 { font: 600 18px/1.3 var(--sans); margin: 0 0 10px; }
+  .k-head { display: flex; gap: 16px; align-items: center; margin-bottom: 8px; }
+  .k-logo { width: 56px; height: 56px; border-radius: 14px; flex: none; }
+  .k-form { display: flex; flex-direction: column; gap: 12px; margin-top: 14px; }
+  .k-form label { font-size: 14px; color: var(--soft); }
+  .k-form input, .k-tools input { width: 100%; font: 16px/1.4 var(--sans); padding: 12px 15px; border-radius: 12px;
+                  border: 1px solid var(--line); background: var(--bg); color: var(--text); margin-top: 6px; }
+  .k-form input:focus, .k-tools input:focus { outline: 2px solid var(--text); outline-offset: 1px; }
+  .k-form .btn { font-size: 16px; padding: 14px 22px; }
+  .k-form .btn[disabled] { opacity: .55; cursor: default; }
+  .k-alt { margin: 14px 0 0; font-size: 15px; color: var(--soft); }
+  .k-done { font-size: 44px; line-height: 1; margin: 4px 0 10px; }
+  .k-gap { margin-top: 22px; }
+  .dash .msg { margin: 4px 0 0; font-size: 15px; }
+  .dash .msg.err { color: #e5484d; }
+  .dash .msg.ok { color: var(--text); }
+  .k-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 18px; }
+  .k-stats div { border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; }
+  .k-stats b { display: block; font: 600 24px/1.1 var(--serif); }
+  .k-stats span { color: var(--soft); font-size: 13px; }
+  .k-wort .k-stats b { color: var(--wort-accent); }
+  .k-zitat .k-stats b { color: var(--zitat-mark); }
+  @media (max-width: 600px) { .k-stats { grid-template-columns: 1fr 1fr; } }
+  .k-tabs { margin: 22px 0 14px; }
+  .k-tools { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .k-tools input { flex: 1 1 260px; margin: 0; }
+  .k-tools .btn { padding: 12px 16px; font-size: 14px; }
+  .k-folders { margin-top: 12px; }
+  .k-favs { display: grid; gap: 12px; margin-top: 6px; }
+  .k-fav { position: relative; border-radius: 18px; padding: 20px 22px; }
+  .k-fav-wort { background: var(--wort-bg); color: var(--wort-text); border: 1px solid var(--wort-line); }
+  .k-fav-wort h3 { font: 600 26px/1.15 var(--serif); margin: 0 36px 4px 0; overflow-wrap: anywhere; }
+  .k-fav-wort h3 a { text-decoration: none; }
+  .k-fav-wort h3 a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+  .k-fav-wort .k-meta, .k-fav-wort .note { color: var(--wort-soft); }
+  .k-fav-wort p { margin: 8px 0 0; }
+  .k-fav-wort .k-ex { font: italic 16px/1.5 var(--serif); color: var(--wort-soft); padding-left: 12px; border-left: 3px solid var(--wort-accent); }
+  .k-fav-zitat { background: var(--zitat-bg); color: var(--zitat-text); border: 1px solid var(--zitat-line); }
+  .k-fav-zitat blockquote { font: 400 20px/1.4 var(--serif); margin: 0 36px 0 0; }
+  .k-fav-zitat .k-author { color: var(--zitat-accent); margin-top: 10px; }
+  .k-fav-zitat .k-meta, .k-fav-zitat .note { color: var(--zitat-muted); font-size: 14.5px; }
+  .k-meta { font-size: 14.5px; }
+  .k-note { font-style: italic; opacity: .85; }
+  .k-foot { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin-top: 12px; }
+  .k-foot .note { font-size: 13px; }
+  .k-tag { font-size: 13px; border: 1px solid currentColor; border-radius: 999px; padding: 2px 10px; opacity: .8; }
+  .k-del { position: absolute; top: 14px; right: 14px; width: 32px; height: 32px; border-radius: 50%; border: 1px solid currentColor;
+           background: none; color: inherit; opacity: .45; cursor: pointer; font-size: 14px; }
+  .k-del:hover { opacity: 1; }
+  .k-empty { padding: 26px 0; }
+  .k-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 720px) { .k-grid { grid-template-columns: 1fr; } }
+  .k-danger { border-color: #e5484d55; }
+  .btn.k-red { background: #e5484d; border-color: #e5484d; color: #fff; }
+  @media print {
+    .top, .foot, .k-switch, .k-sub, .k-tabs, .k-tools, .k-folders, .k-del, .k-profile .k-stats { display: none !important; }
+    .k-fav { break-inside: avoid; }
+  }
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
   <a class="brand" href="/"><span class="icons"><img src="/img/wort-icon.webp" alt=""><img src="/img/zitat-icon.png" alt=""></span>Wort &amp; Zitat des Tages</a>
+  <nav class="nav"><a href="/">Heute</a><a href="/archiv.html">Archiv</a><a href="/apps.html">Apps</a><a href="/meilensteine.html">Meilensteine</a><a href="/updates.html">Updates</a><a href="/konto/" aria-current="page">Konto</a></nav>
 </div></header>
 <main>
 <section class="wrap share konto" id="box">
@@ -38,7 +109,12 @@
   <p class="msg" id="msg" hidden></p>
   <p class="note hint" id="hint" hidden>Der Link gilt nur kurze Zeit und funktioniert einmal. Klappt es nicht, fordere in der App einfach eine neue E-Mail an.</p>
 </section>
+<section class="wrap dash" id="dash" hidden></section>
 </main>
+<footer class="foot"><div class="wrap">
+  <span>© 2026 Wort &amp; Zitat des Tages</span>
+  <nav><a href="/apps.html">Apps</a><a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a></nav>
+</div></footer>
 <script src="/config.js"></script>
 <script>
 // Ziel aller Links aus den Konto-Mails beider Apps (Registrierung bestätigen, Passwort zurücksetzen, E-Mail ändern).
@@ -61,6 +137,10 @@
   }
   var app = APPS[appKey];
   token = token || "";
+
+  // Ohne Mail-Link zeigt die Seite den Konto-Bereich (konto.js).
+  if (!h) return;
+  window.KONTO_LINK = true;
 
   if (!app || !app.cfg || ["signup", "recovery", "email_change"].indexOf(type) < 0 || !/^[A-Za-z0-9_-]{10,}$/.test(token)) {
     $("title").textContent = "Dieser Link ist unvollständig.";
@@ -109,6 +189,10 @@
     $("body").innerHTML = '<div class="done">✓</div>';
     $("hint").hidden = true;
     message("");
+    var more = document.createElement("p");
+    more.className = "note hint";
+    more.innerHTML = 'Oder direkt hier: <a href="/konto/?app=' + appKey + '">im Browser anmelden</a>';
+    $("body").appendChild(more);
   }
   function busy(btn, on, label) { btn.disabled = on; btn.textContent = on ? "Einen Moment …" : label; }
 
@@ -166,5 +250,6 @@
   }
 })();
 </script>
+<script src="/konto/konto.js"></script>
 </body>
 </html>
