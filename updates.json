@@ -1,14 +1,17 @@
 [
   {
     "app": "wort",
-    "version": "2.0.2",
-    "code": 102,
+    "version": "2.0.3",
+    "code": 103,
     "datum": "2026-12-02",
     "titel": "E-Mail-Adresse ändern und einfacheres Passwort-Zurücksetzen",
     "punkte": [
       "Neu im Profil unter „Konto“: E-Mail-Adresse ändern – bestätigt wird per Link an die alte und die neue Adresse",
       "Passwort vergessen: Das neue Passwort legst du jetzt direkt im Browser fest – das klappt auf jedem Gerät",
-      "Neu gestaltete E-Mails für Registrierung, Passwort und E-Mail-Änderung"
+      "Neu gestaltete E-Mails für Registrierung, Passwort und E-Mail-Änderung",
+      "Kompaktere Karten in den Favoriten",
+      "Aufgeräumte Startseite",
+      "Profile werden unten nicht mehr abgeschnitten"
     ]
   },
   {
