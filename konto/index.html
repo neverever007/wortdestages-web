@@ -9,11 +9,19 @@
 <link rel="icon" href="/img/wort-icon.webp" type="image/webp">
 <link rel="stylesheet" href="/style.css">
 <style>
-  .konto { max-width: 520px; text-align: center; }
+  .konto { max-width: 460px; text-align: center; }
   .konto .logo { width: 72px; height: 72px; border-radius: 18px; margin: 8px auto 18px; display: block; }
-  .konto .share-actions { justify-content: center; }
-  .konto .btn { font-size: 1.05rem; padding: 14px 30px; }
-  .konto .hint { margin-top: 22px; }
+  .konto form, .konto .actions { display: flex; flex-direction: column; gap: 12px; margin-top: 22px; text-align: left; }
+  .konto label { font-size: 14px; color: var(--soft); }
+  .konto input { width: 100%; box-sizing: border-box; font: 16px/1.4 var(--sans); padding: 13px 16px; border-radius: 12px;
+                 border: 1px solid var(--line); background: transparent; color: var(--text); margin-top: 6px; }
+  .konto input:focus { outline: 2px solid var(--text); outline-offset: 1px; }
+  .konto .btn { font-size: 16px; padding: 15px 22px; width: 100%; }
+  .konto .btn[disabled] { opacity: .55; cursor: default; }
+  .konto .msg { margin-top: 16px; font-size: 15px; }
+  .konto .msg.err { color: #e5484d; }
+  .konto .done { font-size: 44px; line-height: 1; margin: 8px 0 4px; }
+  .konto .hint { margin-top: 26px; }
 </style>
 </head>
 <body>
@@ -21,37 +29,40 @@
   <a class="brand" href="/"><span class="icons"><img src="/img/wort-icon.webp" alt=""><img src="/img/zitat-icon.png" alt=""></span>Wort &amp; Zitat des Tages</a>
 </div></header>
 <main>
-<section class="wrap share konto">
+<section class="wrap share konto" id="box">
   <img class="logo" id="logo" src="/img/wort-icon-mail.png" alt="">
   <div class="kicker" id="app">Wort &amp; Zitat des Tages</div>
   <h1 id="title">Einen Moment …</h1>
   <p class="note" id="text"></p>
-  <div class="share-actions" id="actions" hidden><a class="btn" id="go" href="#" rel="noopener">Weiter</a></div>
-  <p class="note hint" id="hint" hidden></p>
+  <div id="body"></div>
+  <p class="msg" id="msg" hidden></p>
+  <p class="note hint" id="hint" hidden>Der Link gilt nur kurze Zeit und funktioniert einmal. Klappt es nicht, fordere in der App einfach eine neue E-Mail an.</p>
 </section>
 </main>
+<script src="/config.js"></script>
 <script>
-// Ziel der Links aus den Bestätigungs- und Passwort-Mails beider Apps.
-// Der Einmal-Code steht im #-Teil der Adresse, wird also nie an einen Server geschickt.
-// Erst ein Tipp auf den Knopf löst ihn bei Supabase ein – Link-Prüfer von Mailprogrammen verbrauchen ihn so nicht.
+// Ziel aller Links aus den Konto-Mails beider Apps (Registrierung bestätigen, Passwort zurücksetzen, E-Mail ändern).
+// Alles passiert hier im Browser – kein Sprung in die App nötig, klappt auf jedem Gerät.
+// Der Einmal-Code steht hinter dem #, wird also nie an einen Server geschickt, und wird erst
+// bei einem Klick eingelöst – Link-Prüfer der Mailprogramme verbrauchen ihn so nicht.
 (function () {
   var APPS = {
-    wort: { name: "Wort des Tages", ref: "chlhzrpifkocgjfgdyvo", logo: "/img/wort-icon-mail.png",
-            redirect: { recovery: "wortdestages://reset-password" } },
-    zitat: { name: "Zitat des Tages", ref: "ffprpvzhxertglpxohft", logo: "/img/zitat-icon-mail.png",
-             redirect: {} }
+    wort:  { name: "Wort des Tages",  cfg: (window.WDT_CONFIG || {}).wort,  logo: "/img/wort-icon-mail.png" },
+    zitat: { name: "Zitat des Tages", cfg: (window.WDT_CONFIG || {}).zitat, logo: "/img/zitat-icon-mail.png" }
   };
-  var TEXT = {
-    signup: { title: "E-Mail-Adresse bestätigen", button: "Jetzt bestätigen",
-              text: "Tippe auf den Knopf, um dein Konto bei {app} zu bestätigen. Danach kannst du dich in der App anmelden." },
-    recovery: { title: "Neues Passwort festlegen", button: "Neues Passwort festlegen",
-                text: "Tippe auf den Knopf – auf dem Handy mit der App öffnet sich {app} direkt und du kannst dein neues Passwort eingeben." }
-  };
+  // Kurzform: #wort/passwort/<code>  ·  ältere Mails: #app=wort&type=recovery&t=<code>
+  var ACTIONS = { bestaetigen: "signup", passwort: "recovery", email: "email_change" };
   var $ = function (id) { return document.getElementById(id); };
-  var p = new URLSearchParams(location.hash.slice(1));
-  var app = APPS[p.get("app")], type = p.get("type"), token = p.get("t") || "", t = TEXT[type];
+  var h = location.hash.slice(1), appKey, type, token;
+  if (h.indexOf("=") > -1) {
+    var q = new URLSearchParams(h); appKey = q.get("app"); type = q.get("type"); token = q.get("t");
+  } else {
+    var parts = h.split("/"); appKey = parts[0]; type = ACTIONS[parts[1]]; token = parts[2];
+  }
+  var app = APPS[appKey];
+  token = token || "";
 
-  if (!app || !t || !/^[A-Za-z0-9_-]{10,}$/.test(token)) {
+  if (!app || !app.cfg || ["signup", "recovery", "email_change"].indexOf(type) < 0 || !/^[A-Za-z0-9_-]{10,}$/.test(token)) {
     $("title").textContent = "Dieser Link ist unvollständig.";
     $("text").textContent = "Öffne den Link bitte direkt aus der E-Mail – oder fordere in der App eine neue E-Mail an.";
     return;
@@ -59,21 +70,100 @@
   // Code aus der Adresszeile entfernen (Verlauf, Teilen, Screenshots).
   history.replaceState(null, "", location.pathname);
 
-  var url = "https://" + app.ref + ".supabase.co/auth/v1/verify?token=" + encodeURIComponent(token) +
-            "&type=" + encodeURIComponent(type);
-  if (app.redirect[type]) url += "&redirect_to=" + encodeURIComponent(app.redirect[type]);
-
-  document.title = t.title + " – " + app.name;
   $("logo").src = app.logo;
   $("logo").alt = app.name;
   $("app").textContent = app.name;
-  $("title").textContent = t.title;
-  $("text").textContent = t.text.replace("{app}", app.name);
-  $("go").textContent = t.button;
-  $("go").href = url;
-  $("actions").hidden = false;
   $("hint").hidden = false;
-  $("hint").textContent = "Der Link gilt nur kurze Zeit und funktioniert einmal. Klappt es nicht, fordere in der App einfach eine neue E-Mail an.";
+
+  function api(path, opts, accessToken) {
+    opts = opts || {};
+    opts.headers = { "apikey": app.cfg.key, "Content-Type": "application/json" };
+    if (accessToken) opts.headers.Authorization = "Bearer " + accessToken;
+    return fetch(app.cfg.url + "/auth/v1/" + path, opts).then(function (r) {
+      return r.text().then(function (t) {
+        var j = {}; try { j = t ? JSON.parse(t) : {}; } catch (e) {}
+        if (!r.ok) { var err = new Error(j.msg || j.message || j.error_description || ("Fehler " + r.status)); err.code = j.error_code || r.status; throw err; }
+        return j;
+      });
+    });
+  }
+  function verify() {
+    // Für Registrierungen heißt der Typ beim Einlösen „email“.
+    return api("verify", { method: "POST", body: JSON.stringify({ type: type === "signup" ? "email" : type, token_hash: token }) });
+  }
+  function logout(t) { if (t) api("logout", { method: "POST" }, t).catch(function () {}); }
+  function friendly(e) {
+    var m = String(e && e.message || "");
+    if (/expired|invalid|not found|otp/i.test(m) || e.code === "otp_expired" || e.code === 403) {
+      return "Dieser Link ist abgelaufen oder wurde schon benutzt. Fordere in der App einfach eine neue E-Mail an.";
+    }
+    if (/weak|short|at least|characters/i.test(m)) return "Das Passwort ist zu kurz oder zu einfach. Bitte wähle ein längeres.";
+    if (/same.*password|different from the old/i.test(m)) return "Das neue Passwort muss sich vom alten unterscheiden.";
+    if (/failed to fetch|network/i.test(m)) return "Keine Verbindung. Prüfe dein Internet und versuche es noch einmal.";
+    return "Das hat leider nicht geklappt (" + m + "). Versuche es noch einmal oder fordere eine neue E-Mail an.";
+  }
+  function message(text, isErr) { var m = $("msg"); m.textContent = text; m.className = "msg" + (isErr ? " err" : ""); m.hidden = !text; }
+  function success(title, text) {
+    $("title").textContent = title;
+    $("text").textContent = text;
+    $("body").innerHTML = '<div class="done">✓</div>';
+    $("hint").hidden = true;
+    message("");
+  }
+  function busy(btn, on, label) { btn.disabled = on; btn.textContent = on ? "Einen Moment …" : label; }
+
+  if (type === "recovery") {
+    document.title = "Neues Passwort – " + app.name;
+    $("title").textContent = "Neues Passwort festlegen";
+    $("text").textContent = "Gib dein neues Passwort für " + app.name + " ein. Danach meldest du dich in der App wieder an.";
+    $("body").innerHTML =
+      '<form id="f" novalidate>' +
+      '<label>Neues Passwort<input id="p1" type="password" autocomplete="new-password" minlength="6" required></label>' +
+      '<label>Passwort wiederholen<input id="p2" type="password" autocomplete="new-password" minlength="6" required></label>' +
+      '<button class="btn" id="go" type="submit">Passwort speichern</button></form>';
+    $("f").addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var p1 = $("p1").value, p2 = $("p2").value, btn = $("go");
+      if (p1.length < 6) return message("Das Passwort muss mindestens 6 Zeichen haben.", true);
+      if (p1 !== p2) return message("Die beiden Passwörter stimmen nicht überein.", true);
+      busy(btn, true, "Passwort speichern"); message("");
+      var at;
+      verify()
+        .then(function (s) { at = s.access_token; if (!at) throw new Error("invalid"); return api("user", { method: "PUT", body: JSON.stringify({ password: p1 }) }, at); })
+        .then(function () { logout(at); success("Passwort geändert", "Dein neues Passwort ist gespeichert. Öffne jetzt " + app.name + " und melde dich damit an."); })
+        .catch(function (e) {
+          busy(btn, false, "Passwort speichern");
+          // Code ist nach dem ersten Versuch verbraucht – bei Passwort-Fehlern trotzdem neu anfordern lassen.
+          message(friendly(e), true);
+        });
+    });
+  } else {
+    var isSignup = type === "signup";
+    var label = isSignup ? "E-Mail-Adresse bestätigen" : "Neue E-Mail-Adresse bestätigen";
+    document.title = label + " – " + app.name;
+    $("title").textContent = label;
+    $("text").textContent = isSignup
+      ? "Ein Klick noch – dann ist dein Konto bei " + app.name + " bereit."
+      : "Bestätige die Änderung der E-Mail-Adresse für dein Konto bei " + app.name + ".";
+    $("body").innerHTML = '<div class="actions"><button class="btn" id="go" type="button"></button></div>';
+    $("go").textContent = label;
+    $("go").addEventListener("click", function () {
+      var btn = $("go");
+      busy(btn, true, label); message("");
+      verify()
+        .then(function (s) {
+          logout(s && s.access_token);
+          if (isSignup) {
+            success("Willkommen!", "Deine E-Mail-Adresse ist bestätigt. Öffne jetzt " + app.name + " und melde dich an.");
+          } else if (s && s.access_token) {
+            success("E-Mail-Adresse geändert", "Ab jetzt meldest du dich bei " + app.name + " mit deiner neuen E-Mail-Adresse an.");
+          } else {
+            success("Bestätigt – fast fertig", "Wir haben auch an deine andere E-Mail-Adresse einen Link geschickt. Bestätige ihn ebenfalls, dann ist die Änderung abgeschlossen.");
+          }
+        })
+        .catch(function (e) { busy(btn, false, label); message(friendly(e), true); });
+    });
+  }
 })();
 </script>
 </body>
