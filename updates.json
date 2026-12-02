@@ -1,0 +1,107 @@
+[
+  {
+    "app": "wort",
+    "version": "2.0.1",
+    "code": 101,
+    "datum": "2026-12-02",
+    "titel": "Die neue App: Wort des Tages 2.0",
+    "text": "Wort des Tages wurde komplett neu gebaut – schneller, mit neuem Design in Türkis und vielen Funktionen, die du schon aus Zitat des Tages kennst. Deine Favoriten, verwendeten Wörter und deine Anmeldung werden beim Update automatisch übernommen.",
+    "punkte": [
+      "Quiz des Tages mit 5 Fragen, weitere Quiz-Arten zum Üben und Quiz-Duelle mit Freunden",
+      "Feed: eigenes Wort des Tages und Gedanken zu Wörtern posten, bewerten, mit Reaktionen antworten und Freunde markieren",
+      "Punkte, Ränge, Abzeichen und Serien – mit Ranglisten für Freunde und die ganze Community (Woche, Monat, gesamt)",
+      "Clans: gemeinsam Punkte sammeln und Wochenziele erreichen",
+      "Themenreisen: 7 Tage, ein Thema – jeden Tag ein Wort und eine kleine Aufgabe",
+      "Lexikon mit allen bisherigen Wörtern des Tages – durchsuchbar",
+      "Freitags-Kracher: freitags ein besonders lustiges Wort",
+      "Vorlesen mit einer natürlichen Stimme",
+      "Wochenrückblick, Statistik und „Dein Wortjahr“ als Story zum Teilen",
+      "Privatsphäre-Einstellungen: du bestimmst, wer was von dir sieht",
+      "Widgets und das Wort auf dem Sperrbildschirm",
+      "Neue Datenschutzerklärung für alle neuen Funktionen"
+    ]
+  },
+  {
+    "app": "zitat",
+    "version": "1.4",
+    "code": 8,
+    "datum": "2026-11-29",
+    "titel": "Themenreisen, Zitatjahr und Vorlesen",
+    "punkte": [
+      "Themenreisen: 7 Tage, ein Thema – jeden Tag ein Zitat und eine kleine Aufgabe, zum Abschluss 15 Punkte",
+      "„Dein Zitatjahr“: dein Jahr als Story zum Anschauen und Teilen, mit deinem Zitat des Jahres",
+      "Gedanken direkt auf der Zitatseite – zu jedem Zitat der letzten 7 Tage",
+      "Lieblingsautor wählen, mit Hinweis, wenn er das Zitat des Tages stellt",
+      "Clan-Wochenziele: ein gemeinsames Ziel pro Woche mit Belohnung für alle",
+      "Neue Designs für Zitat-Karten, auch im Story-Format",
+      "Vorlesen mit einer natürlichen Stimme",
+      "Markierungen lassen sich zurücknehmen",
+      "Ohne Konto: Zitatseiten sind jetzt auch im Gastmodus lesbar",
+      "Neu gezeichnete Avatare und viele kleine Verbesserungen",
+      "Fehler behoben: Abmeldung nach längerer Pause („JWT expired“)"
+    ]
+  },
+  {
+    "app": "zitat",
+    "version": "1.3",
+    "code": 7,
+    "datum": "2026-11",
+    "titel": "Clans und Statistik",
+    "punkte": [
+      "Clans: beitreten, ab Rang 5 eigene gründen, gemeinsam Punkte für die Clan-Rangliste sammeln",
+      "Statistik: aktive Tage, Lieblingsautoren, Jahrhunderte deiner Favoriten, Quiz und Duelle",
+      "„Über mich“: ein kurzer Text in deinem Profil",
+      "Suche im Feed, in deinen Favoriten und im Lexikon – nach Zitat, Autor, Stadt oder Person",
+      "Quiz und Duelle übersichtlich an einem Ort"
+    ]
+  },
+  {
+    "app": "zitat",
+    "version": "1.2",
+    "code": 6,
+    "datum": "2026-11",
+    "titel": "Ränge, Abzeichen und Privatsphäre",
+    "punkte": [
+      "50 Ränge und viele Abzeichen – einige davon geheim",
+      "Wochen-, Monats- und Jahressieger in der globalen Rangliste",
+      "Lexikon ab Rang 50: alle bisherigen Zitate des Tages, sortiert nach Autoren",
+      "Lieblingszitat im Profil anpinnen",
+      "Favoriten in Ordnern, auch als öffentliche Sammlung zum Teilen",
+      "Privatsphäre-Einstellungen: wer dein Profil, deine Beiträge und deine Platzierung sieht",
+      "Zitat des Tages auf dem Sperrbildschirm",
+      "Töne beim Merken, im Quiz und beim Punkten (abschaltbar)"
+    ]
+  },
+  {
+    "app": "zitat",
+    "version": "1.1",
+    "code": 5,
+    "datum": "2026-11",
+    "titel": "Verbesserungen nach dem Start",
+    "punkte": [
+      "Verbesserungen und Fehlerbehebungen nach der Veröffentlichung"
+    ]
+  },
+  {
+    "app": "zitat",
+    "version": "1.0",
+    "datum": "2026-11-06",
+    "titel": "Zitat des Tages ist im Play Store",
+    "punkte": [
+      "Jeden Tag ein Zitat großer Köpfe – mit Herkunft, Jahr und kurzer Erklärung",
+      "Favoriten, Feed, Quiz und Freunde"
+    ]
+  },
+  {
+    "app": "wort",
+    "version": "1.1.0",
+    "code": 3,
+    "datum": "2026-08-26",
+    "titel": "Wort des Tages ist im Play Store",
+    "punkte": [
+      "Jeden Tag ein besonderes Wort – mit Bedeutung und Beispiel",
+      "Dein persönliches Wort des Tages",
+      "Favoriten, Statistik und Freunde"
+    ]
+  }
+]

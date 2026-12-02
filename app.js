@@ -138,8 +138,52 @@
     }
   }
 
+  // Update-Informationen: updates.json im Repo, neueste Version oben.
+  // "datum" ist ein Tag (JJJJ-MM-TT) oder nur ein Monat (JJJJ-MM), wenn der genaue Tag nicht bekannt ist.
+  const updDate = (d) => {
+    const [y, m, day] = d.split("-").map(Number);
+    return day ? `${day}. ${MONTHS[m - 1]} ${y}` : `${MONTHS[m - 1]} ${y}`;
+  };
+
+  async function updates() {
+    const el = document.getElementById("updates");
+    let rows;
+    try {
+      const res = await fetch("updates.json", { cache: "no-cache" });
+      if (!res.ok) throw new Error(`${res.status}`);
+      rows = await res.json();
+    } catch {
+      el.innerHTML = failed("Die Update-Informationen");
+      return;
+    }
+    const render = (app) => {
+      const list = rows.filter((r) => !app || r.app === app);
+      const years = [...new Set(list.map((r) => r.datum.slice(0, 4)))];
+      el.innerHTML = years.map((y) => `
+        <h2 class="ms-year">${y}</h2>
+        <ol class="ms-list">${list.filter((r) => r.datum.startsWith(y)).map((r) => {
+          const a = MILESTONE_APPS[r.app] || MILESTONE_APPS.beide;
+          return `
+          <li class="ms ms-${MILESTONE_APPS[r.app] ? r.app : "beide"} upd">
+            <time datetime="${esc(r.datum)}">${updDate(r.datum)}</time>
+            <h3>${esc(r.titel)}</h3>
+            <div class="ms-app"><span class="icons">${a.icons.map((i) => `<img src="${i}" alt="">`).join("")}</span>${a.label} · Version ${esc(r.version)}</div>
+            ${r.text ? `<p>${esc(r.text)}</p>` : ""}
+            ${r.punkte?.length ? `<ul class="upd-list">${r.punkte.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>` : ""}
+          </li>`;
+        }).join("")}</ol>`).join("") || `<p class="skeleton">Noch keine Update-Informationen.</p>`;
+    };
+    const buttons = document.querySelectorAll(".upd-filter button");
+    buttons.forEach((b) => b.addEventListener("click", () => {
+      buttons.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      render(b.dataset.app);
+    }));
+    render("");
+  }
+
   const page = document.body.dataset.page;
-  if (page === "meilensteine") milestones();
+  if (page === "updates") updates();
+  else if (page === "meilensteine") milestones();
   else if (page === "archiv") archive();
   else if (page === "home") home();
 })();
