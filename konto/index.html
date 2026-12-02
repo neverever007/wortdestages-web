@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dein Konto – Wort &amp; Zitat des Tages</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="/img/wort-icon.webp" type="image/webp">
+<link rel="stylesheet" href="/style.css">
+<style>
+  .konto { max-width: 520px; text-align: center; }
+  .konto .logo { width: 72px; height: 72px; border-radius: 18px; margin: 8px auto 18px; display: block; }
+  .konto .share-actions { justify-content: center; }
+  .konto .btn { font-size: 1.05rem; padding: 14px 30px; }
+  .konto .hint { margin-top: 22px; }
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/"><span class="icons"><img src="/img/wort-icon.webp" alt=""><img src="/img/zitat-icon.png" alt=""></span>Wort &amp; Zitat des Tages</a>
+</div></header>
+<main>
+<section class="wrap share konto">
+  <img class="logo" id="logo" src="/img/wort-icon-mail.png" alt="">
+  <div class="kicker" id="app">Wort &amp; Zitat des Tages</div>
+  <h1 id="title">Einen Moment …</h1>
+  <p class="note" id="text"></p>
+  <div class="share-actions" id="actions" hidden><a class="btn" id="go" href="#" rel="noopener">Weiter</a></div>
+  <p class="note hint" id="hint" hidden></p>
+</section>
+</main>
+<script>
+// Ziel der Links aus den Bestätigungs- und Passwort-Mails beider Apps.
+// Der Einmal-Code steht im #-Teil der Adresse, wird also nie an einen Server geschickt.
+// Erst ein Tipp auf den Knopf löst ihn bei Supabase ein – Link-Prüfer von Mailprogrammen verbrauchen ihn so nicht.
+(function () {
+  var APPS = {
+    wort: { name: "Wort des Tages", ref: "chlhzrpifkocgjfgdyvo", logo: "/img/wort-icon-mail.png",
+            redirect: { recovery: "wortdestages://reset-password" } },
+    zitat: { name: "Zitat des Tages", ref: "ffprpvzhxertglpxohft", logo: "/img/zitat-icon-mail.png",
+             redirect: {} }
+  };
+  var TEXT = {
+    signup: { title: "E-Mail-Adresse bestätigen", button: "Jetzt bestätigen",
+              text: "Tippe auf den Knopf, um dein Konto bei {app} zu bestätigen. Danach kannst du dich in der App anmelden." },
+    recovery: { title: "Neues Passwort festlegen", button: "Neues Passwort festlegen",
+                text: "Tippe auf den Knopf – auf dem Handy mit der App öffnet sich {app} direkt und du kannst dein neues Passwort eingeben." }
+  };
+  var $ = function (id) { return document.getElementById(id); };
+  var p = new URLSearchParams(location.hash.slice(1));
+  var app = APPS[p.get("app")], type = p.get("type"), token = p.get("t") || "", t = TEXT[type];
+
+  if (!app || !t || !/^[A-Za-z0-9_-]{10,}$/.test(token)) {
+    $("title").textContent = "Dieser Link ist unvollständig.";
+    $("text").textContent = "Öffne den Link bitte direkt aus der E-Mail – oder fordere in der App eine neue E-Mail an.";
+    return;
+  }
+  // Code aus der Adresszeile entfernen (Verlauf, Teilen, Screenshots).
+  history.replaceState(null, "", location.pathname);
+
+  var url = "https://" + app.ref + ".supabase.co/auth/v1/verify?token=" + encodeURIComponent(token) +
+            "&type=" + encodeURIComponent(type);
+  if (app.redirect[type]) url += "&redirect_to=" + encodeURIComponent(app.redirect[type]);
+
+  document.title = t.title + " – " + app.name;
+  $("logo").src = app.logo;
+  $("logo").alt = app.name;
+  $("app").textContent = app.name;
+  $("title").textContent = t.title;
+  $("text").textContent = t.text.replace("{app}", app.name);
+  $("go").textContent = t.button;
+  $("go").href = url;
+  $("actions").hidden = false;
+  $("hint").hidden = false;
+  $("hint").textContent = "Der Link gilt nur kurze Zeit und funktioniert einmal. Klappt es nicht, fordere in der App einfach eine neue E-Mail an.";
+})();
+</script>
+</body>
+</html>
