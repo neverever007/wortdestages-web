@@ -1,6 +1,38 @@
 [
   {
     "app": "wort",
+    "version": "2.0.4",
+    "code": 104,
+    "datum": "2026-12-03",
+    "titel": "Weihnachten, Clan-Board und Gästebuch",
+    "punkte": [
+      "Weihnachtliche Startseite bis zum 26. Dezember: Lichterkette, Countdown bis Heiligabend und leiser Schneefall auf allen Seiten",
+      "Weihnachtsmütze fürs Profilbild – im Profil ein- und ausschalten",
+      "Grüße vom Team zu Weihnachten und Neujahr",
+      "Neu im Clan: Clan-Board für Mitglieder und ein Gästebuch für alle",
+      "Neue Clan-Titelbilder",
+      "Brieftauben: Briefe öffnen sich nur beim ersten Mal mit Animation",
+      "Nutzungsbedingungen um „Unsere Werte – Unser Fundament“ ergänzt, Datenschutzerklärung aktualisiert"
+    ]
+  },
+  {
+    "app": "zitat",
+    "version": "1.6",
+    "code": 10,
+    "datum": "2026-12-03",
+    "titel": "Weihnachten, Clan-Board und Gästebuch",
+    "punkte": [
+      "Weihnachtliche Startseite bis zum 26. Dezember: Lichterkette, Countdown bis Heiligabend und leiser Schneefall auf allen Seiten",
+      "Weihnachtsmütze fürs Profilbild – im Profil ein- und ausschalten",
+      "Grüße vom Team zu Weihnachten und Neujahr",
+      "Neu im Clan: Clan-Board für Mitglieder und ein Gästebuch für alle",
+      "Neue Clan-Titelbilder",
+      "Brieftauben: Briefe öffnen sich nur beim ersten Mal mit Animation",
+      "Nutzungsbedingungen um „Unsere Werte – Unser Fundament“ ergänzt, Datenschutzerklärung aktualisiert"
+    ]
+  },
+  {
+    "app": "wort",
     "version": "2.0.3",
     "code": 103,
     "datum": "2026-12-02",
