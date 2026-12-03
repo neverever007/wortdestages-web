@@ -1,0 +1,115 @@
+# Wort & Zitat des Tages
+
+> wortdestages.eu zeigt jeden Tag ein besonderes deutsches Wort (mit Bedeutung, Aussprache, Beispielsatz und Synonymen) und ein Zitat großer Köpfe (mit Herkunft und kurzer Erklärung). Dazu gibt es die kostenlosen Android-Apps „Wort des Tages“ und „Zitat des Tages“ – ohne Werbung, mit Erinnerung am Morgen, Favoriten, Quiz und Community.
+
+Sprache: Deutsch. Stand: 2026-12-03. Neue Inhalte erscheinen täglich um Mitternacht (deutsche Zeit).
+
+## Seiten
+
+- [Heute](https://wortdestages.eu/): Wort und Zitat des heutigen Tages
+- [Alle Wörter von A bis Z](https://wortdestages.eu/wort/): alle bisherigen Wörter des Tages mit Bedeutung
+- [Alle Zitate](https://wortdestages.eu/zitat/): alle bisherigen Zitate des Tages
+- [Die Apps](https://wortdestages.eu/apps.html): „Wort des Tages“ und „Zitat des Tages“ im Google Play Store
+- [Update-Informationen](https://wortdestages.eu/updates.html): Neuerungen in jeder App-Version
+- [Vollständige Inhalte als Text](https://wortdestages.eu/llms-full.txt)
+
+## Apps
+
+- [Wort des Tages (Google Play)](https://play.google.com/store/apps/details?id=wort.des.tages): jeden Tag ein seltenes oder schönes deutsches Wort
+- [Zitat des Tages (Google Play)](https://play.google.com/store/apps/details?id=zitat.des.tages): jeden Tag ein Zitat mit Herkunft und Erklärung
+
+## Neueste Wörter
+
+- [Esprit](https://wortdestages.eu/wort/esprit/): Geistreicher Witz, Scharfsinn und lebendiger Charme im Denken und Sprechen.
+- [Firmament](https://wortdestages.eu/wort/firmament/): Gehoben für den Himmel, besonders das sichtbare Himmelsgewölbe mit seinen Sternen.
+- [Zuversicht](https://wortdestages.eu/wort/zuversicht/): Festes Vertrauen darauf, dass sich etwas zum Guten wendet.
+- [Nimbus](https://wortdestages.eu/wort/nimbus/): Heiligenschein; übertragen der besondere Ruhm oder Glanz, der eine Person oder Sache umgibt.
+- [Rorate](https://wortdestages.eu/wort/rorate/): Frühmorgendlicher Adventsgottesdienst, der nur bei Kerzenschein gefeiert wird; benannt nach dem lateinischen Gesang „Rorate caeli“ („Tauet, Himmel“).
+- [Langmut](https://wortdestages.eu/wort/langmut/): Große, ausdauernde Geduld und Nachsicht, auch wenn man herausgefordert wird.
+- [Eisblume](https://wortdestages.eu/wort/eisblume/): Filigranes, blumenartiges Muster aus Eiskristallen, das sich bei strengem Frost an Fensterscheiben bildet.
+- [Geborgenheit](https://wortdestages.eu/wort/geborgenheit/): Gefühl tiefer Sicherheit, Wärme und des Aufgehobenseins – gilt als eines der schönsten und am schwersten übersetzbaren deutschen Wörter.
+- [Vorbote](https://wortdestages.eu/wort/vorbote/): Ein erstes Zeichen, das ein kommendes Ereignis ankündigt.
+- [Sammlung](https://wortdestages.eu/wort/sammlung/): Innere Konzentration und ruhige geistige Ausrichtung.
+- [Stillleben](https://wortdestages.eu/wort/stillleben/): Künstlerische Darstellung unbelebter Gegenstände wie Blumen, Früchte oder Gefäße.
+- [Andacht](https://wortdestages.eu/wort/andacht/): Stille, konzentrierte Besinnung, oft in religiösem Zusammenhang.
+- [Gemütsruhe](https://wortdestages.eu/wort/gemuetsruhe/): Innere Ruhe und seelische Ausgeglichenheit.
+- [Missmut](https://wortdestages.eu/wort/missmut/): Mürrische, gereizte oder unzufriedene Stimmung.
+- [Dämmerstunde](https://wortdestages.eu/wort/daemmerstunde/): Die ruhige Zeit des Übergangs zwischen Tag und Nacht.
+- [Zerknirschung](https://wortdestages.eu/wort/zerknirschung/): Tiefe Reue und beschämtes Bedauern über eigenes Fehlverhalten.
+- [Nebelmeer](https://wortdestages.eu/wort/nebelmeer/): Eine geschlossene Nebeldecke, die von einem höheren Standort wie eine ruhige Fläche wirkt.
+- [Schummerlicht](https://wortdestages.eu/wort/schummerlicht/): Sehr gedämpftes, dämmriges Licht.
+- [Gedenken](https://wortdestages.eu/wort/gedenken/): Bewusstes, ehrendes Erinnern an Menschen oder vergangene Ereignisse.
+- [Besinnung](https://wortdestages.eu/wort/besinnung/): Ruhiges Nachdenken und bewusste Rückkehr zu dem, was einem wichtig ist.
+- [Nestwärme](https://wortdestages.eu/wort/nestwaerme/): Geborgenheit und emotionale Sicherheit innerhalb einer vertrauten Gemeinschaft oder Familie.
+- [Kältestarre](https://wortdestages.eu/wort/kaeltestarre/): Zustand stark verringerter Beweglichkeit bei wechselwarmen Tieren durch niedrige Temperaturen.
+- [Lichterglanz](https://wortdestages.eu/wort/lichterglanz/): Festliches oder eindrucksvolles Leuchten vieler Lichter.
+- [Raureif](https://wortdestages.eu/wort/raureif/): Weiße Eiskristalle, die sich bei Frost aus feuchter Luft auf Oberflächen ablagern.
+- [Erinnerungskultur](https://wortdestages.eu/wort/erinnerungskultur/): Die gesellschaftliche Art und Weise, wie an historische Ereignisse und ihre Bedeutung erinnert wird.
+- [Heimeligkeit](https://wortdestages.eu/wort/heimeligkeit/): Vertraute, gemütliche Atmosphäre, in der man sich zuhause fühlt.
+- [Behaglichkeit](https://wortdestages.eu/wort/behaglichkeit/): Angenehmes Gefühl von Wärme, Komfort und Geborgenheit.
+- [Innigkeit](https://wortdestages.eu/wort/innigkeit/): Tiefe, aufrichtige und gefühlvolle Verbundenheit.
+- [Schwermut](https://wortdestages.eu/wort/schwermut/): Tiefe, stille Traurigkeit oder melancholische Stimmung.
+- [Trübsinn](https://wortdestages.eu/wort/truebsinn/): Anhaltend gedrückte, traurige Stimmung.
+- [Nebelung](https://wortdestages.eu/wort/nebelung/): Eine historische deutsche Bezeichnung für den November, angelehnt an die neblige Jahreszeit.
+- [Allerseelen](https://wortdestages.eu/wort/allerseelen/): Der Gedenktag am 2. November, an dem in der katholischen Tradition der Verstorbenen gedacht wird.
+- [Pietät](https://wortdestages.eu/wort/pietaet/): Respektvolle Rücksicht gegenüber Verstorbenen, Trauernden oder als ehrwürdig empfundenen Dingen.
+- [Schauder](https://wortdestages.eu/wort/schauder/): Ein plötzliches Gefühl von Frösteln, Furcht oder unheimlicher Ergriffenheit.
+- [Helldunkel](https://wortdestages.eu/wort/helldunkel/): Künstlerisches Spiel mit starken Kontrasten zwischen Licht und Schatten.
+- [bonfortionös](https://wortdestages.eu/wort/bonfortionoes/): Außergewöhnlich prächtig, luxuriös oder beeindruckend; beschreibt etwas, das durch seine besondere Qualität, Eleganz oder Großartigkeit hervorsticht.
+- [Chiffre](https://wortdestages.eu/wort/chiffre/): Ein Zeichen, Ausdruck oder Bild mit verschlüsselter oder symbolischer Bedeutung.
+- [Paradox](https://wortdestages.eu/wort/paradox/): Eine Aussage oder Situation, die sich scheinbar widerspricht und dennoch einen Sinn haben kann.
+- [Abstrus](https://wortdestages.eu/wort/abstrus/): Schwer nachvollziehbar, verworren oder abwegig.
+- [Aberwitz](https://wortdestages.eu/wort/aberwitz/): Völlig unsinnige, absurde Idee oder übertriebene Verrücktheit.
+- [Konsterniert](https://wortdestages.eu/wort/konsterniert/): Sichtbar bestürzt, verwirrt oder unangenehm überrascht.
+- [Stoisch](https://wortdestages.eu/wort/stoisch/): Unerschütterlich ruhig und beherrscht, selbst unter Belastung.
+- [Prätentiös](https://wortdestages.eu/wort/praetentioes/): Übertrieben anspruchsvoll oder bemüht bedeutend wirkend.
+- [Apodiktisch](https://wortdestages.eu/wort/apodiktisch/): So bestimmt formuliert, als sei eine Aussage zweifelsfrei und ohne Widerspruch gültig.
+- [Sakrosankt](https://wortdestages.eu/wort/sakrosankt/): Unantastbar, heilig oder über jede Kritik erhaben.
+- [Phantasmagorie](https://wortdestages.eu/wort/phantasmagorie/): Eine verwirrende Folge fantastischer, traumhafter oder gespenstischer Bilder.
+- [Trugbild](https://wortdestages.eu/wort/trugbild/): Eine täuschende Erscheinung oder falsche Vorstellung.
+- [Doppelgänger](https://wortdestages.eu/wort/doppelgaenger/): Eine Person, die einer anderen äußerlich auffallend ähnlich sieht.
+- [Makaber](https://wortdestages.eu/wort/makaber/): Auf unheimliche oder geschmacklos wirkende Weise mit Tod und Schrecken verbunden.
+- [Morbidität](https://wortdestages.eu/wort/morbiditaet/): Eine von Krankheit, Verfall oder düsterer Vergänglichkeit geprägte Wirkung oder Haltung.
+- [Vanitas](https://wortdestages.eu/wort/vanitas/): Ein Motiv der Kunst und Literatur, das die Vergänglichkeit und Nichtigkeit irdischer Dinge betont.
+- [Unruhestand](https://wortdestages.eu/wort/unruhestand/): Lebensphase nach dem Berufsleben, in der jemand sehr aktiv und unternehmungslustig ist.
+- [Memento](https://wortdestages.eu/wort/memento/): Etwas, das an eine Person, ein Ereignis oder die Vergänglichkeit erinnert.
+- [Omen](https://wortdestages.eu/wort/omen/): Ein Zeichen, das als Vorbedeutung für ein kommendes Ereignis gedeutet wird.
+- [Menetekel](https://wortdestages.eu/wort/menetekel/): Ein deutliches Warnzeichen für drohendes Unheil oder eine negative Entwicklung.
+- [Schattenreich](https://wortdestages.eu/wort/schattenreich/): Poetische oder mythologische Bezeichnung für die Welt der Toten oder eine düstere Sphäre.
+- [Irrlicht](https://wortdestages.eu/wort/irrlicht/): Ein geheimnisvoll wirkendes Licht, das nachts über sumpfigem Gelände erscheinen kann.
+- [Nachtmahr](https://wortdestages.eu/wort/nachtmahr/): Ein alter Ausdruck für einen Albtraum oder ein nächtliches Schreckwesen.
+- [Düsternis](https://wortdestages.eu/wort/duesternis/): Tiefe Dunkelheit oder eine bedrückend finstere Stimmung.
+- [Mysterium](https://wortdestages.eu/wort/mysterium/): Etwas Rätselhaftes, Geheimnisvolles oder schwer Erklärbares.
+
+## Neueste Zitate
+
+- [„Lernen ohne zu denken ist vergeblich, Denken ohne zu lernen ist gefährlich.“ – Konfuzius](https://wortdestages.eu/zitat/2026-12-03/)
+- [„Etwas ist faul im Staate Dänemark.“ – William Shakespeare](https://wortdestages.eu/zitat/2026-12-02/)
+- [„Die Grenzen meiner Sprache bedeuten die Grenzen meiner Welt.“ – Ludwig Wittgenstein](https://wortdestages.eu/zitat/2026-12-01/)
+- [„Eine Schwalbe macht noch keinen Sommer.“ – Aristoteles](https://wortdestages.eu/zitat/2026-11-30/)
+- [„Wer überall ist, ist nirgends.“ – Seneca](https://wortdestages.eu/zitat/2026-11-29/)
+- [„Kürze ist des Witzes Seele.“ – William Shakespeare](https://wortdestages.eu/zitat/2026-11-28/)
+- [„Kunst ist schön, macht aber viel Arbeit.“ – Karl Valentin](https://wortdestages.eu/zitat/2026-11-27/)
+- [„Der Mensch ist von Natur aus ein staatenbildendes Lebewesen.“ – Aristoteles](https://wortdestages.eu/zitat/2026-11-26/)
+- [„Die Würfel sind gefallen.“ – Julius Caesar](https://wortdestages.eu/zitat/2026-11-25/)
+- [„Phantasie ist wichtiger als Wissen, denn Wissen ist begrenzt.“ – Albert Einstein](https://wortdestages.eu/zitat/2026-11-24/)
+- [„Ein Freund ist ein Mensch, vor dem man laut denken darf.“ – Ralph Waldo Emerson](https://wortdestages.eu/zitat/2026-11-23/)
+- [„Ich bin ein Berliner.“ – John F. Kennedy](https://wortdestages.eu/zitat/2026-11-22/)
+- [„Drum prüfe, wer sich ewig bindet, ob sich das Herz zum Herzen findet.“ – Friedrich Schiller](https://wortdestages.eu/zitat/2026-11-21/)
+- [„Ein Leben ohne Mops ist möglich, aber sinnlos.“ – Loriot](https://wortdestages.eu/zitat/2026-11-20/)
+- [„Es ist nicht wenig Zeit, die wir haben, sondern es ist viel Zeit, die wir nicht nutzen.“ – Seneca](https://wortdestages.eu/zitat/2026-11-19/)
+- [„Wer immer strebend sich bemüht, den können wir erlösen.“ – Johann Wolfgang von Goethe](https://wortdestages.eu/zitat/2026-11-18/)
+- [„Der Krieg ist der Vater aller Dinge.“ – Heraklit](https://wortdestages.eu/zitat/2026-11-17/)
+- [„Wer nichts als Chemie versteht, versteht auch die nicht recht.“ – Georg Christoph Lichtenberg](https://wortdestages.eu/zitat/2026-11-16/)
+- [„Kennst du das Land, wo die Zitronen blühn?“ – Johann Wolfgang von Goethe](https://wortdestages.eu/zitat/2026-11-15/)
+- [„Alle Menschen werden Brüder.“ – Friedrich Schiller](https://wortdestages.eu/zitat/2026-11-14/)
+- [„Die Nachricht von meinem Tod ist stark übertrieben.“ – Mark Twain](https://wortdestages.eu/zitat/2026-11-13/)
+- [„Ich weiß nicht, ob es besser wird, wenn es anders wird; aber so viel kann ich sagen: Es muss anders werden, wenn es gut werden soll.“ – Georg Christoph Lichtenberg](https://wortdestages.eu/zitat/2026-11-12/)
+- [„Denk ich an Deutschland in der Nacht, dann bin ich um den Schlaf gebracht.“ – Heinrich Heine](https://wortdestages.eu/zitat/2026-11-11/)
+- [„Name ist Schall und Rauch.“ – Johann Wolfgang von Goethe](https://wortdestages.eu/zitat/2026-11-10/)
+- [„Ich habe keine besondere Begabung, sondern bin nur leidenschaftlich neugierig.“ – Albert Einstein](https://wortdestages.eu/zitat/2026-11-09/)
+- [„Ein Pferd! Ein Pferd! Mein Königreich für ein Pferd!“ – William Shakespeare](https://wortdestages.eu/zitat/2026-11-08/)
+- [„Was mich nicht umbringt, macht mich stärker.“ – Friedrich Nietzsche](https://wortdestages.eu/zitat/2026-11-07/)
+- [„Die Möwen sehen alle aus, als ob sie Emma hießen.“ – Christian Morgenstern](https://wortdestages.eu/zitat/2026-11-06/)
+- [„Wer jetzt kein Haus hat, baut sich keines mehr.“ – Rainer Maria Rilke](https://wortdestages.eu/zitat/2026-11-05/)
+- [„Grau, teurer Freund, ist alle Theorie, und grün des Lebens goldner Baum.“ – Johann Wolfgang von Goethe](https://wortdestages.eu/zitat/2026-11-04/)

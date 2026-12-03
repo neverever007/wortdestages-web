@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://wortdestages.eu/</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://wortdestages.eu/archiv.html</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://wortdestages.eu/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://wortdestages.eu/wort/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://wortdestages.eu/zitat/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://wortdestages.eu/archiv.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://wortdestages.eu/apps.html</loc></url>
   <url><loc>https://wortdestages.eu/meilensteine.html</loc></url>
   <url><loc>https://wortdestages.eu/updates.html</loc></url>
@@ -43,6 +45,7 @@
   <url><loc>https://wortdestages.eu/wort/erinnerungskultur/</loc><lastmod>2026-11-09</lastmod></url>
   <url><loc>https://wortdestages.eu/wort/erntemond/</loc><lastmod>2026-08-01</lastmod></url>
   <url><loc>https://wortdestages.eu/wort/eskapade/</loc><lastmod>2026-07-09</lastmod></url>
+  <url><loc>https://wortdestages.eu/wort/esprit/</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://wortdestages.eu/wort/euphorie/</loc><lastmod>2026-07-29</lastmod></url>
   <url><loc>https://wortdestages.eu/wort/feinsinn/</loc><lastmod>2026-06-28</lastmod></url>
   <url><loc>https://wortdestages.eu/wort/finesse/</loc><lastmod>2026-08-28</lastmod></url>
@@ -237,4 +240,5 @@
   <url><loc>https://wortdestages.eu/zitat/2026-11-30/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://wortdestages.eu/zitat/2026-12-01/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://wortdestages.eu/zitat/2026-12-02/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://wortdestages.eu/zitat/2026-12-03/</loc><lastmod>2026-12-03</lastmod></url>
 </urlset>
