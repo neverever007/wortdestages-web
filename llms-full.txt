@@ -10,6 +10,7 @@ Sprache: Deutsch. Stand: 2026-12-03. Neue Inhalte erscheinen täglich um Mittern
 - [Alle Wörter von A bis Z](https://wortdestages.eu/wort/): alle bisherigen Wörter des Tages mit Bedeutung
 - [Alle Zitate](https://wortdestages.eu/zitat/): alle bisherigen Zitate des Tages
 - [Die Apps](https://wortdestages.eu/apps.html): „Wort des Tages“ und „Zitat des Tages“ im Google Play Store
+- [Häufige Fragen](https://wortdestages.eu/faq.html): Antworten rund um Wort, Zitat und die Apps
 - [Update-Informationen](https://wortdestages.eu/updates.html): Neuerungen in jeder App-Version
 - [Vollständige Inhalte als Text](https://wortdestages.eu/llms-full.txt)
 
