@@ -212,7 +212,7 @@ img { max-width: 100%; display: block; }
 .answers { margin-top: 26px; }
 .answers h2 { font-size: 17px; margin: 20px 0 6px; color: var(--text); }
 .answers p { margin: 0; color: var(--soft); line-height: 1.6; }
-.about, .faq { max-width: 760px; margin-top: 44px; }
+.about, .faq { max-width: 760px; margin-top: 28px; }
 .about h2, .faq h2 { font-size: 20px; margin: 0 0 10px; }
 .about p { color: var(--soft); line-height: 1.65; margin: 0; }
 .about a, .answers a { color: var(--text); }
