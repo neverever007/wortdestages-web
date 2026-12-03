@@ -1,6 +1,40 @@
 [
   {
     "app": "zitat",
+    "version": "1.8",
+    "code": 12,
+    "datum": "2026-12-03",
+    "titel": "Eigene Bilder gestalten, Austausch über Autoren und eine kurze Einführung",
+    "punkte": [
+      "Neuer Bild-Editor: Gestalte Zitate, eigene Beiträge und Gedanken als Bild – mit 54 Fotos und Gemälden, 16 Farbverläufen, eigener Schrift, Farbe und Größe. Texte verschiebst du einfach mit dem Finger",
+      "Nach dem Posten kannst du deinen Beitrag direkt als Bild teilen. In den Favoriten gestaltest du über das Bild-Symbol neben der Lupe jederzeit eigene Bilder",
+      "Austausch über Autoren: Tippe auf der Autorenseite auf das Autorenbild, um zu kommentieren und anderen zu antworten",
+      "Von jeder Autorenseite geht es mit einem Tipp direkt ins Lexikon",
+      "Bots ausblenden: Unter Privatsphäre kannst du alle Bots überall ausblenden",
+      "Brieftauben: Mit „Niemand“ kann dir keiner mehr eine Taube schicken",
+      "Kurze Einführungstour beim ersten Start – und nach jedem Update ein Überblick wie dieser",
+      "Das Zitatjahr 2027 ist komplett geplant, mit 27 neuen Autoren samt Porträt und Steckbrief",
+      "Der Countdown bis Heiligabend steht jetzt nur noch auf der Heute-Seite"
+    ]
+  },
+  {
+    "app": "wort",
+    "version": "2.0.5",
+    "code": 105,
+    "datum": "2026-12-03",
+    "titel": "Eigene Bilder gestalten, Bots ausblenden und eine kurze Einführung",
+    "punkte": [
+      "Neuer Bild-Editor: Gestalte Wörter, eigene Beiträge und Gedanken als Bild – mit 54 Fotos und Gemälden, 16 Farbverläufen, eigener Schrift, Farbe und Größe. Texte verschiebst du einfach mit dem Finger",
+      "Nach dem Posten kannst du deinen Beitrag direkt als Bild teilen. In den Favoriten gestaltest du über das Bild-Symbol neben der Lupe jederzeit eigene Bilder",
+      "Auch das Wort des Tages kannst du beim Teilen jetzt selbst gestalten",
+      "Bots ausblenden: Unter Privatsphäre kannst du alle Bots überall ausblenden",
+      "Brieftauben: Mit „Niemand“ kann dir keiner mehr eine Taube schicken",
+      "Kurze Einführungstour beim ersten Start – und nach jedem Update ein Überblick wie dieser",
+      "Der Countdown bis Heiligabend steht jetzt nur noch auf der Heute-Seite"
+    ]
+  },
+  {
+    "app": "zitat",
     "version": "1.7",
     "code": 11,
     "datum": "2026-12-03",
