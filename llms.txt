@@ -2,7 +2,7 @@
 
 > wortdestages.eu zeigt jeden Tag ein besonderes deutsches Wort (mit Bedeutung, Aussprache, Beispielsatz und Synonymen) und ein Zitat großer Köpfe (mit Herkunft und kurzer Erklärung). Dazu gibt es die kostenlosen Android-Apps „Wort des Tages“ und „Zitat des Tages“ – ohne Werbung, mit Erinnerung am Morgen, Favoriten, Quiz und Community.
 
-Sprache: Deutsch. Stand: 2026-12-03. Neue Inhalte erscheinen täglich um Mitternacht (deutsche Zeit).
+Sprache: Deutsch. Stand: 2026-12-04. Neue Inhalte erscheinen täglich um Mitternacht (deutsche Zeit).
 
 ## Seiten
 
@@ -21,6 +21,7 @@ Sprache: Deutsch. Stand: 2026-12-03. Neue Inhalte erscheinen täglich um Mittern
 
 ## Neueste Wörter
 
+- [Barbarazweig](https://wortdestages.eu/wort/barbarazweig/): Zweig (meist vom Kirschbaum), der am 4. Dezember, dem Barbaratag, geschnitten wird und bis Weihnachten im Zimmer blühen soll.
 - [Esprit](https://wortdestages.eu/wort/esprit/): Geistreicher Witz, Scharfsinn und lebendiger Charme im Denken und Sprechen.
 - [Firmament](https://wortdestages.eu/wort/firmament/): Gehoben für den Himmel, besonders das sichtbare Himmelsgewölbe mit seinen Sternen.
 - [Zuversicht](https://wortdestages.eu/wort/zuversicht/): Festes Vertrauen darauf, dass sich etwas zum Guten wendet.
@@ -80,10 +81,10 @@ Sprache: Deutsch. Stand: 2026-12-03. Neue Inhalte erscheinen täglich um Mittern
 - [Irrlicht](https://wortdestages.eu/wort/irrlicht/): Ein geheimnisvoll wirkendes Licht, das nachts über sumpfigem Gelände erscheinen kann.
 - [Nachtmahr](https://wortdestages.eu/wort/nachtmahr/): Ein alter Ausdruck für einen Albtraum oder ein nächtliches Schreckwesen.
 - [Düsternis](https://wortdestages.eu/wort/duesternis/): Tiefe Dunkelheit oder eine bedrückend finstere Stimmung.
-- [Mysterium](https://wortdestages.eu/wort/mysterium/): Etwas Rätselhaftes, Geheimnisvolles oder schwer Erklärbares.
 
 ## Neueste Zitate
 
+- [„Die Zukunft war früher auch besser.“ – Karl Valentin](https://wortdestages.eu/zitat/2026-12-04/)
 - [„Lernen ohne zu denken ist vergeblich, Denken ohne zu lernen ist gefährlich.“ – Konfuzius](https://wortdestages.eu/zitat/2026-12-03/)
 - [„Etwas ist faul im Staate Dänemark.“ – William Shakespeare](https://wortdestages.eu/zitat/2026-12-02/)
 - [„Die Grenzen meiner Sprache bedeuten die Grenzen meiner Welt.“ – Ludwig Wittgenstein](https://wortdestages.eu/zitat/2026-12-01/)
@@ -113,4 +114,3 @@ Sprache: Deutsch. Stand: 2026-12-03. Neue Inhalte erscheinen täglich um Mittern
 - [„Was mich nicht umbringt, macht mich stärker.“ – Friedrich Nietzsche](https://wortdestages.eu/zitat/2026-11-07/)
 - [„Die Möwen sehen alle aus, als ob sie Emma hießen.“ – Christian Morgenstern](https://wortdestages.eu/zitat/2026-11-06/)
 - [„Wer jetzt kein Haus hat, baut sich keines mehr.“ – Rainer Maria Rilke](https://wortdestages.eu/zitat/2026-11-05/)
-- [„Grau, teurer Freund, ist alle Theorie, und grün des Lebens goldner Baum.“ – Johann Wolfgang von Goethe](https://wortdestages.eu/zitat/2026-11-04/)

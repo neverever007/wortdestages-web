@@ -2,7 +2,7 @@
 
 > wortdestages.eu zeigt jeden Tag ein besonderes deutsches Wort (mit Bedeutung, Aussprache, Beispielsatz und Synonymen) und ein Zitat großer Köpfe (mit Herkunft und kurzer Erklärung). Dazu gibt es die kostenlosen Android-Apps „Wort des Tages“ und „Zitat des Tages“ – ohne Werbung, mit Erinnerung am Morgen, Favoriten, Quiz und Community.
 
-Sprache: Deutsch. Stand: 2026-12-03. Neue Inhalte erscheinen täglich um Mitternacht (deutsche Zeit).
+Sprache: Deutsch. Stand: 2026-12-04. Neue Inhalte erscheinen täglich um Mitternacht (deutsche Zeit).
 
 ## Seiten
 
@@ -22,6 +22,19 @@ Sprache: Deutsch. Stand: 2026-12-03. Neue Inhalte erscheinen täglich um Mittern
 
 ## Alle Wörter des Tages
 
+
+### Barbarazweig
+
+URL: https://wortdestages.eu/wort/barbarazweig/  
+Wort des Tages am: 2026-12-04
+
+**Was bedeutet „Barbarazweig“?** „Barbarazweig“ (Substantiv) bedeutet: Zweig (meist vom Kirschbaum), der am 4. Dezember, dem Barbaratag, geschnitten wird und bis Weihnachten im Zimmer blühen soll.
+
+**Wie spricht man „Barbarazweig“ aus?** „Barbarazweig“ spricht man [ˈbaʁbaʁaˌt͡svaɪ̯k] aus.
+
+**Wie verwendet man „Barbarazweig“ in einem Satz?** Zum Beispiel so: „Heute schneiden wir einen Barbarazweig – mal sehen, ob er an Heiligabend blüht.“
+
+**Welche Synonyme gibt es für „Barbarazweig“?** Ähnliche Wörter sind Kirschzweig und Glückszweig.
 
 ### Esprit
 
@@ -2232,6 +2245,15 @@ Wort des Tages am: 2026-06-12
 
 ## Alle Zitate des Tages
 
+
+### „Die Zukunft war früher auch besser.“ – Karl Valentin
+
+URL: https://wortdestages.eu/zitat/2026-12-04/  
+Zitat des Tages am: 2026-12-04
+
+**Von wem stammt das Zitat „Die Zukunft war früher auch besser.“?** Das Zitat stammt von Karl Valentin.
+
+**Was bedeutet das Zitat?** Valentin spielt mit der Sehnsucht nach den guten alten Zeiten – die es so nie gab.
 
 ### „Lernen ohne zu denken ist vergeblich, Denken ohne zu lernen ist gefährlich.“ – Konfuzius
 
