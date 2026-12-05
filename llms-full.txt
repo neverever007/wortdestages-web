@@ -2,7 +2,7 @@
 
 > wortdestages.eu zeigt jeden Tag ein besonderes deutsches Wort (mit Bedeutung, Aussprache, Beispielsatz und Synonymen) und ein Zitat großer Köpfe (mit Herkunft und kurzer Erklärung). Dazu gibt es die kostenlosen Android-Apps „Wort des Tages“ und „Zitat des Tages“ – ohne Werbung, mit Erinnerung am Morgen, Favoriten, Quiz und Community.
 
-Sprache: Deutsch. Stand: 2026-12-04. Neue Inhalte erscheinen täglich um Mitternacht (deutsche Zeit).
+Sprache: Deutsch. Stand: 2026-12-05. Neue Inhalte erscheinen täglich um Mitternacht (deutsche Zeit).
 
 ## Seiten
 
@@ -22,6 +22,19 @@ Sprache: Deutsch. Stand: 2026-12-04. Neue Inhalte erscheinen täglich um Mittern
 
 ## Alle Wörter des Tages
 
+
+### Demut
+
+URL: https://wortdestages.eu/wort/demut/  
+Wort des Tages am: 2026-12-05
+
+**Was bedeutet „Demut“?** „Demut“ (Substantiv) bedeutet: Bescheidene Haltung, die um die eigenen Grenzen weiß und andere achtet.
+
+**Wie spricht man „Demut“ aus?** „Demut“ spricht man [ˈdeːˌmuːt] aus.
+
+**Wie verwendet man „Demut“ in einem Satz?** Zum Beispiel so: „Trotz all ihrer Erfolge sprach sie mit großer Demut über ihre Arbeit.“
+
+**Welche Synonyme gibt es für „Demut“?** Ähnliche Wörter sind Bescheidenheit und Ehrfurcht.
 
 ### Barbarazweig
 
@@ -2245,6 +2258,15 @@ Wort des Tages am: 2026-06-12
 
 ## Alle Zitate des Tages
 
+
+### „Ich bin ein Teil von jener Kraft, die stets das Böse will und stets das Gute schafft.“ – Johann Wolfgang von Goethe
+
+URL: https://wortdestages.eu/zitat/2026-12-05/  
+Zitat des Tages am: 2026-12-05
+
+**Von wem stammt das Zitat „Ich bin ein Teil von jener Kraft, die stets das Böse will und stets das Gute schafft.“?** Das Zitat stammt von Johann Wolfgang von Goethe (Faust I · 1808).
+
+**Was bedeutet das Zitat?** So stellt sich Mephisto vor: Selbst das Böse dient am Ende einem guten Zweck.
 
 ### „Die Zukunft war früher auch besser.“ – Karl Valentin
 
