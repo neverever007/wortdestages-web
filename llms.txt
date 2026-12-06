@@ -2,7 +2,7 @@
 
 > wortdestages.eu zeigt jeden Tag ein besonderes deutsches Wort (mit Bedeutung, Aussprache, Beispielsatz und Synonymen) und ein Zitat großer Köpfe (mit Herkunft und kurzer Erklärung). Dazu gibt es die kostenlosen Android-Apps „Wort des Tages“ und „Zitat des Tages“ – ohne Werbung, mit Erinnerung am Morgen, Favoriten, Quiz und Community.
 
-Sprache: Deutsch. Stand: 2026-12-05. Neue Inhalte erscheinen täglich um Mitternacht (deutsche Zeit).
+Sprache: Deutsch. Stand: 2026-12-06. Neue Inhalte erscheinen täglich um Mitternacht (deutsche Zeit).
 
 ## Seiten
 
@@ -21,6 +21,7 @@ Sprache: Deutsch. Stand: 2026-12-05. Neue Inhalte erscheinen täglich um Mittern
 
 ## Neueste Wörter
 
+- [Freigebigkeit](https://wortdestages.eu/wort/freigebigkeit/): Bereitschaft, gern und großzügig zu geben – wie der heilige Nikolaus, dessen Tag heute ist.
 - [Demut](https://wortdestages.eu/wort/demut/): Bescheidene Haltung, die um die eigenen Grenzen weiß und andere achtet.
 - [Barbarazweig](https://wortdestages.eu/wort/barbarazweig/): Zweig (meist vom Kirschbaum), der am 4. Dezember, dem Barbaratag, geschnitten wird und bis Weihnachten im Zimmer blühen soll.
 - [Esprit](https://wortdestages.eu/wort/esprit/): Geistreicher Witz, Scharfsinn und lebendiger Charme im Denken und Sprechen.
@@ -80,10 +81,10 @@ Sprache: Deutsch. Stand: 2026-12-05. Neue Inhalte erscheinen täglich um Mittern
 - [Menetekel](https://wortdestages.eu/wort/menetekel/): Ein deutliches Warnzeichen für drohendes Unheil oder eine negative Entwicklung.
 - [Schattenreich](https://wortdestages.eu/wort/schattenreich/): Poetische oder mythologische Bezeichnung für die Welt der Toten oder eine düstere Sphäre.
 - [Irrlicht](https://wortdestages.eu/wort/irrlicht/): Ein geheimnisvoll wirkendes Licht, das nachts über sumpfigem Gelände erscheinen kann.
-- [Nachtmahr](https://wortdestages.eu/wort/nachtmahr/): Ein alter Ausdruck für einen Albtraum oder ein nächtliches Schreckwesen.
 
 ## Neueste Zitate
 
+- [„Es gibt nichts Neues unter der Sonne.“ – Bibel](https://wortdestages.eu/zitat/2026-12-06/)
 - [„Ich bin ein Teil von jener Kraft, die stets das Böse will und stets das Gute schafft.“ – Johann Wolfgang von Goethe](https://wortdestages.eu/zitat/2026-12-05/)
 - [„Die Zukunft war früher auch besser.“ – Karl Valentin](https://wortdestages.eu/zitat/2026-12-04/)
 - [„Lernen ohne zu denken ist vergeblich, Denken ohne zu lernen ist gefährlich.“ – Konfuzius](https://wortdestages.eu/zitat/2026-12-03/)
@@ -113,4 +114,3 @@ Sprache: Deutsch. Stand: 2026-12-05. Neue Inhalte erscheinen täglich um Mittern
 - [„Ich habe keine besondere Begabung, sondern bin nur leidenschaftlich neugierig.“ – Albert Einstein](https://wortdestages.eu/zitat/2026-11-09/)
 - [„Ein Pferd! Ein Pferd! Mein Königreich für ein Pferd!“ – William Shakespeare](https://wortdestages.eu/zitat/2026-11-08/)
 - [„Was mich nicht umbringt, macht mich stärker.“ – Friedrich Nietzsche](https://wortdestages.eu/zitat/2026-11-07/)
-- [„Die Möwen sehen alle aus, als ob sie Emma hießen.“ – Christian Morgenstern](https://wortdestages.eu/zitat/2026-11-06/)

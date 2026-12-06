@@ -2,7 +2,7 @@
 
 > wortdestages.eu zeigt jeden Tag ein besonderes deutsches Wort (mit Bedeutung, Aussprache, Beispielsatz und Synonymen) und ein Zitat großer Köpfe (mit Herkunft und kurzer Erklärung). Dazu gibt es die kostenlosen Android-Apps „Wort des Tages“ und „Zitat des Tages“ – ohne Werbung, mit Erinnerung am Morgen, Favoriten, Quiz und Community.
 
-Sprache: Deutsch. Stand: 2026-12-05. Neue Inhalte erscheinen täglich um Mitternacht (deutsche Zeit).
+Sprache: Deutsch. Stand: 2026-12-06. Neue Inhalte erscheinen täglich um Mitternacht (deutsche Zeit).
 
 ## Seiten
 
@@ -22,6 +22,19 @@ Sprache: Deutsch. Stand: 2026-12-05. Neue Inhalte erscheinen täglich um Mittern
 
 ## Alle Wörter des Tages
 
+
+### Freigebigkeit
+
+URL: https://wortdestages.eu/wort/freigebigkeit/  
+Wort des Tages am: 2026-12-06
+
+**Was bedeutet „Freigebigkeit“?** „Freigebigkeit“ (Substantiv) bedeutet: Bereitschaft, gern und großzügig zu geben – wie der heilige Nikolaus, dessen Tag heute ist.
+
+**Wie spricht man „Freigebigkeit“ aus?** „Freigebigkeit“ spricht man [ˈfʁaɪ̯ɡeːbɪçˌkaɪ̯t] aus.
+
+**Wie verwendet man „Freigebigkeit“ in einem Satz?** Zum Beispiel so: „Die Freigebigkeit des Nikolaus ist bis heute sprichwörtlich.“
+
+**Welche Synonyme gibt es für „Freigebigkeit“?** Ähnliche Wörter sind Großzügigkeit und Gebefreude.
 
 ### Demut
 
@@ -2258,6 +2271,15 @@ Wort des Tages am: 2026-06-12
 
 ## Alle Zitate des Tages
 
+
+### „Es gibt nichts Neues unter der Sonne.“ – Bibel
+
+URL: https://wortdestages.eu/zitat/2026-12-06/  
+Zitat des Tages am: 2026-12-06
+
+**Von wem stammt das Zitat „Es gibt nichts Neues unter der Sonne.“?** Das Zitat stammt von Bibel (Prediger 1,9 · um 3. Jh. v. Chr.).
+
+**Was bedeutet das Zitat?** Der Prediger stellt fest: Alles wiederholt sich, auch das scheinbar Neue.
 
 ### „Ich bin ein Teil von jener Kraft, die stets das Böse will und stets das Gute schafft.“ – Johann Wolfgang von Goethe
 
