@@ -2,7 +2,7 @@
 
 > wortdestages.eu zeigt jeden Tag ein besonderes deutsches Wort (mit Bedeutung, Aussprache, Beispielsatz und Synonymen) und ein Zitat großer Köpfe (mit Herkunft und kurzer Erklärung). Dazu gibt es die kostenlosen Android-Apps „Wort des Tages“ und „Zitat des Tages“ – ohne Werbung, mit Erinnerung am Morgen, Favoriten, Quiz und Community.
 
-Sprache: Deutsch. Stand: 2026-12-06. Neue Inhalte erscheinen täglich um Mitternacht (deutsche Zeit).
+Sprache: Deutsch. Stand: 2026-12-07. Neue Inhalte erscheinen täglich um Mitternacht (deutsche Zeit).
 
 ## Seiten
 
@@ -22,6 +22,19 @@ Sprache: Deutsch. Stand: 2026-12-06. Neue Inhalte erscheinen täglich um Mittern
 
 ## Alle Wörter des Tages
 
+
+### Abglanz
+
+URL: https://wortdestages.eu/wort/abglanz/  
+Wort des Tages am: 2026-12-07
+
+**Was bedeutet „Abglanz“?** „Abglanz“ (Substantiv) bedeutet: Widerschein eines Lichts; übertragen ein schwacher Nachklang von etwas Größerem.
+
+**Wie spricht man „Abglanz“ aus?** „Abglanz“ spricht man [ˈapˌɡlant͡s] aus.
+
+**Wie verwendet man „Abglanz“ in einem Satz?** Zum Beispiel so: „Im Schnee lag noch der rötliche Abglanz der untergegangenen Sonne.“
+
+**Welche Synonyme gibt es für „Abglanz“?** Ähnliche Wörter sind Widerschein und Nachklang.
 
 ### Freigebigkeit
 
@@ -2271,6 +2284,15 @@ Wort des Tages am: 2026-06-12
 
 ## Alle Zitate des Tages
 
+
+### „Nicht weil es schwer ist, wagen wir es nicht, sondern weil wir es nicht wagen, ist es schwer.“ – Seneca
+
+URL: https://wortdestages.eu/zitat/2026-12-07/  
+Zitat des Tages am: 2026-12-07
+
+**Von wem stammt das Zitat „Nicht weil es schwer ist, wagen wir es nicht, sondern weil wir es nicht wagen, ist es sc …“?** Das Zitat stammt von Seneca (Briefe an Lucilius · um 62–65 n. Chr.).
+
+**Was bedeutet das Zitat?** Oft hält uns die Angst vor einer Aufgabe zurück, nicht die Aufgabe selbst.
 
 ### „Es gibt nichts Neues unter der Sonne.“ – Bibel
 
