@@ -2,7 +2,7 @@
 
 > wortdestages.eu zeigt jeden Tag ein besonderes deutsches Wort (mit Bedeutung, Aussprache, Beispielsatz und Synonymen) und ein Zitat großer Köpfe (mit Herkunft und kurzer Erklärung). Dazu gibt es die kostenlosen Android-Apps „Wort des Tages“ und „Zitat des Tages“ – ohne Werbung, mit Erinnerung am Morgen, Favoriten, Quiz und Community.
 
-Sprache: Deutsch. Stand: 2026-12-07. Neue Inhalte erscheinen täglich um Mitternacht (deutsche Zeit).
+Sprache: Deutsch. Stand: 2026-12-08. Neue Inhalte erscheinen täglich um Mitternacht (deutsche Zeit).
 
 ## Seiten
 
@@ -22,6 +22,19 @@ Sprache: Deutsch. Stand: 2026-12-07. Neue Inhalte erscheinen täglich um Mittern
 
 ## Alle Wörter des Tages
 
+
+### Sanftmut
+
+URL: https://wortdestages.eu/wort/sanftmut/  
+Wort des Tages am: 2026-12-08
+
+**Was bedeutet „Sanftmut“?** „Sanftmut“ (Substantiv) bedeutet: Milde, friedfertige und geduldige Gesinnung.
+
+**Wie spricht man „Sanftmut“ aus?** „Sanftmut“ spricht man [ˈzanftˌmuːt] aus.
+
+**Wie verwendet man „Sanftmut“ in einem Satz?** Zum Beispiel so: „Mit ruhiger Sanftmut schlichtete er den Streit der Geschwister.“
+
+**Welche Synonyme gibt es für „Sanftmut“?** Ähnliche Wörter sind Milde und Güte.
 
 ### Abglanz
 
@@ -2284,6 +2297,15 @@ Wort des Tages am: 2026-06-12
 
 ## Alle Zitate des Tages
 
+
+### „Sein oder Nichtsein, das ist hier die Frage.“ – William Shakespeare
+
+URL: https://wortdestages.eu/zitat/2026-12-08/  
+Zitat des Tages am: 2026-12-08
+
+**Von wem stammt das Zitat „Sein oder Nichtsein, das ist hier die Frage.“?** Das Zitat stammt von William Shakespeare (Hamlet · um 1601).
+
+**Was bedeutet das Zitat?** Hamlet ringt mit der Frage, ob man Leid ertragen oder dem Leben ein Ende setzen soll.
 
 ### „Nicht weil es schwer ist, wagen wir es nicht, sondern weil wir es nicht wagen, ist es schwer.“ – Seneca
 

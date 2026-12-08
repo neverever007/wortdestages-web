@@ -2,7 +2,7 @@
 
 > wortdestages.eu zeigt jeden Tag ein besonderes deutsches Wort (mit Bedeutung, Aussprache, Beispielsatz und Synonymen) und ein Zitat großer Köpfe (mit Herkunft und kurzer Erklärung). Dazu gibt es die kostenlosen Android-Apps „Wort des Tages“ und „Zitat des Tages“ – ohne Werbung, mit Erinnerung am Morgen, Favoriten, Quiz und Community.
 
-Sprache: Deutsch. Stand: 2026-12-07. Neue Inhalte erscheinen täglich um Mitternacht (deutsche Zeit).
+Sprache: Deutsch. Stand: 2026-12-08. Neue Inhalte erscheinen täglich um Mitternacht (deutsche Zeit).
 
 ## Seiten
 
@@ -21,6 +21,7 @@ Sprache: Deutsch. Stand: 2026-12-07. Neue Inhalte erscheinen täglich um Mittern
 
 ## Neueste Wörter
 
+- [Sanftmut](https://wortdestages.eu/wort/sanftmut/): Milde, friedfertige und geduldige Gesinnung.
 - [Abglanz](https://wortdestages.eu/wort/abglanz/): Widerschein eines Lichts; übertragen ein schwacher Nachklang von etwas Größerem.
 - [Freigebigkeit](https://wortdestages.eu/wort/freigebigkeit/): Bereitschaft, gern und großzügig zu geben – wie der heilige Nikolaus, dessen Tag heute ist.
 - [Demut](https://wortdestages.eu/wort/demut/): Bescheidene Haltung, die um die eigenen Grenzen weiß und andere achtet.
@@ -80,10 +81,10 @@ Sprache: Deutsch. Stand: 2026-12-07. Neue Inhalte erscheinen täglich um Mittern
 - [Memento](https://wortdestages.eu/wort/memento/): Etwas, das an eine Person, ein Ereignis oder die Vergänglichkeit erinnert.
 - [Omen](https://wortdestages.eu/wort/omen/): Ein Zeichen, das als Vorbedeutung für ein kommendes Ereignis gedeutet wird.
 - [Menetekel](https://wortdestages.eu/wort/menetekel/): Ein deutliches Warnzeichen für drohendes Unheil oder eine negative Entwicklung.
-- [Schattenreich](https://wortdestages.eu/wort/schattenreich/): Poetische oder mythologische Bezeichnung für die Welt der Toten oder eine düstere Sphäre.
 
 ## Neueste Zitate
 
+- [„Sein oder Nichtsein, das ist hier die Frage.“ – William Shakespeare](https://wortdestages.eu/zitat/2026-12-08/)
 - [„Nicht weil es schwer ist, wagen wir es nicht, sondern weil wir es nicht wagen, ist es schwer.“ – Seneca](https://wortdestages.eu/zitat/2026-12-07/)
 - [„Es gibt nichts Neues unter der Sonne.“ – Bibel](https://wortdestages.eu/zitat/2026-12-06/)
 - [„Ich bin ein Teil von jener Kraft, die stets das Böse will und stets das Gute schafft.“ – Johann Wolfgang von Goethe](https://wortdestages.eu/zitat/2026-12-05/)
@@ -113,4 +114,3 @@ Sprache: Deutsch. Stand: 2026-12-07. Neue Inhalte erscheinen täglich um Mittern
 - [„Denk ich an Deutschland in der Nacht, dann bin ich um den Schlaf gebracht.“ – Heinrich Heine](https://wortdestages.eu/zitat/2026-11-11/)
 - [„Name ist Schall und Rauch.“ – Johann Wolfgang von Goethe](https://wortdestages.eu/zitat/2026-11-10/)
 - [„Ich habe keine besondere Begabung, sondern bin nur leidenschaftlich neugierig.“ – Albert Einstein](https://wortdestages.eu/zitat/2026-11-09/)
-- [„Ein Pferd! Ein Pferd! Mein Königreich für ein Pferd!“ – William Shakespeare](https://wortdestages.eu/zitat/2026-11-08/)
