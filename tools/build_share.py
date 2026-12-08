@@ -407,7 +407,8 @@ def word_index(words):
     jump = '<nav class="az-jump">' + "".join(f'<a href="#{l}">{l}</a>' for l in groups) + "</nav>"
     blocks = "\n".join(
         f'  <section class="az" id="{l}"><h2>{l}</h2><ul>' + "".join(
-            f'<li><a href="{w["slug"]}/">{esc(w["wort"])}</a> <span>– {esc(w.get("definition"))}</span></li>' for w in ws) + "</ul></section>"
+            f'<li><a href="{w["slug"]}/">{esc(w["wort"])}</a> <span>– {esc(w.get("definition"))}</span>'
+            f' <time class="idx-date" datetime="{w["datum"]}">{day_label(w["datum"])}</time></li>' for w in ws) + "</ul></section>"
         for l, ws in groups.items())
     url = f"{SITE}/wort/"
     head = ld({"@type": "DefinedTermSet", "@id": f"{url}#set", "name": "Wort des Tages – alle Wörter", "url": url, "inLanguage": "de",
@@ -421,9 +422,20 @@ def word_index(words):
 
 
 def quote_index(quotes):
-    quotes = sorted(quotes, key=lambda q: q["day"], reverse=True)
+    # Nach Autor sortiert (A–Z), das Datum steht dabei – aber nicht als Sortierung
+    def key(a):
+        return a.lower().replace("ä", "a").replace("ö", "o").replace("ü", "u")
+    quotes = sorted(quotes, key=lambda q: (key(q["author"]), q["day"]))
+    groups = {}
+    for q in quotes:
+        letter = q["author"][0].upper().replace("Ä", "A").replace("Ö", "O").replace("Ü", "U")
+        groups.setdefault(letter, []).append(q)
+    jump = '<nav class="az-jump">' + "".join(f'<a href="#{l}">{l}</a>' for l in groups) + "</nav>"
     items = "\n".join(
-        f'    <li><a href="{q["day"]}/">„{esc(q["text"])}“</a> <span>– {esc(q["author"])}</span></li>' for q in quotes)
+        f'  <section class="az" id="{l}"><h2>{l}</h2><ul class="quote-index">' + "".join(
+            f'<li><a href="{q["day"]}/">„{esc(q["text"])}“</a> <span>– {esc(q["author"])}</span>'
+            f' <time class="idx-date" datetime="{q["day"]}">{day_label(q["day"])}</time></li>' for q in qs) + "</ul></section>"
+        for l, qs in groups.items())
     url = f"{SITE}/zitat/"
     head = ld({"@type": "CollectionPage", "@id": url, "url": url, "name": "Alle Zitate des Tages", "inLanguage": "de-DE",
                "isPartOf": {"@id": f"{SITE}/#website"},
@@ -433,7 +445,7 @@ def quote_index(quotes):
     text = index_page("zitat", "Alle Zitate des Tages | Zitate großer Köpfe mit Erklärung",
                       f"Alle {len(quotes)} bisherigen Zitate des Tages – von {', '.join(authors[:6])} und vielen mehr, jeweils mit Herkunft und kurzer Erklärung.",
                       f"{len(quotes)} Zitate großer Köpfe, jeweils mit Herkunft und kurzer Erklärung. Jeden Tag kommt eines dazu.",
-                      f'  <ul class="quote-index">\n{items}\n  </ul>', head)
+                      f"  {jump}\n{items}", head)
     (ROOT / "zitat" / "index.html").write_text(text, encoding="utf-8")
 
 
@@ -444,6 +456,11 @@ def between(text, name, content):
         return text
     i, j = text.index(a) + len(a), text.index(b)
     return text[:i] + content + text[j:]
+
+
+def day_label(iso):
+    d = dt.date.fromisoformat(iso)
+    return f"{d.day}. {MONTHS[d.month - 1]} {d.year}"
 
 
 def short_date(iso):

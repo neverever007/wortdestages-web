@@ -229,3 +229,5 @@ img { max-width: 100%; display: block; }
 .quote-index li a { font-weight: 500; font-family: var(--serif); }
 .az li span, .quote-index li span { color: var(--muted); }
 .quote-index { margin-top: 24px; }
+.idx-date { display: block; color: var(--muted); font-size: 13px; margin-top: 2px; font-family: var(--sans, inherit); }
+.az .quote-index { margin-top: 0; }
