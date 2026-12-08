@@ -1,6 +1,25 @@
 [
   {
     "app": "zitat",
+    "version": "1.9",
+    "code": 16,
+    "datum": "2026-12-08",
+    "titel": "Neu: „Erkunden“ mit Videos – zum Liken, Kommentieren und Teilen",
+    "punkte": [
+      "Neuer Reiter „Erkunden“: Kurze Videos über große Denker – wie „Albert Einstein – 9 Gedanken“ und „Die Stoa – 9 Gedanken für ein gelassenes Leben“. Nach oben wischen bringt dich zum nächsten Video",
+      "Antippen hält das Video an, doppelt tippen links oder rechts springt 10 Sekunden zurück oder vor, gedrückt halten spielt doppelt so schnell. Über die Leiste unten spulst du frei",
+      "Videos starten stumm – über das Lautsprecher-Symbol unten links schaltest du den Ton für alle Videos ein",
+      "Rechts neben dem Video: Herz, Kommentare und Teilen. Kommentare kannst du beantworten, liken und melden",
+      "Geht es im Video um einen Autor, führt dich sein Porträt über dem Herz direkt zu seiner Autorenseite",
+      "Gelikte Videos findest du in den Favoriten unter „Videos“",
+      "Videos lassen sich teilen – der Link öffnet das Video auch auf unserer Webseite",
+      "Wechselst du den Reiter, hält das Video sofort an",
+      "Neuer Meldegrund „Urheberrechtsverletzung“ für Beiträge, Profile und Kommentare",
+      "Einige Zitate noch geschützter Autoren haben wir durch gemeinfreie ersetzt"
+    ]
+  },
+  {
+    "app": "zitat",
     "version": "1.8",
     "code": 15,
     "datum": "2026-12-07",
