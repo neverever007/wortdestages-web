@@ -64,7 +64,7 @@
   document.getElementById("title").textContent = title;
   document.title = title + " – Zitat des Tages";
   video.addEventListener("error", missing);
-  video.src = MEDIA + encodeURIComponent(name);
+  video.src = MEDIA + encodeURIComponent(name) + "#t=2"; // zeigt ein Vorschaubild statt Schwarz
 })();
 </script>
 </body>
