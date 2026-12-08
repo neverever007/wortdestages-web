@@ -75,7 +75,11 @@
 (function () {
   var BASE = "https://wortdestages-media.wortdestages.workers.dev/";
   var MEDIA = BASE + "videos/";
-  var name = new URLSearchParams(location.search).get("v") || "";
+  var qs = new URLSearchParams(location.search);
+  var name = qs.get("v") || "";
+  // Upload-Datum als Version: ein ausgetauschtes Video kommt nie aus dem Browser-Zwischenspeicher
+  var ver = qs.get("u") || "";
+  function ask(u) { return u ? "?v=" + encodeURIComponent(u) : ""; }
   // Ohne Parameter: die ganze Sammlung
   if (!name) {
     document.getElementById("list").hidden = false;
@@ -86,11 +90,11 @@
       list.forEach(function (v) {
         var file = v.key.replace(/^videos\//, "");
         var a = document.createElement("a");
-        a.className = "tile"; a.href = "?v=" + encodeURIComponent(file);
+        a.className = "tile"; a.href = "?v=" + encodeURIComponent(file) + (v.uploaded ? "&u=" + encodeURIComponent(v.uploaded) : "");
         var th = document.createElement("div"); th.className = "thumb";
         var vid = document.createElement("video");
         vid.muted = true; vid.preload = "metadata"; vid.setAttribute("playsinline", "");
-        vid.src = MEDIA + encodeURIComponent(file) + "#t=3";
+        vid.src = MEDIA + encodeURIComponent(file) + ask(v.uploaded) + "#t=3";
         var pl = document.createElement("div"); pl.className = "play";
         pl.innerHTML = '<span><svg viewBox="0 0 24 24"><path d="M6 4v16l14-8z"/></svg></span>';
         th.appendChild(vid); th.appendChild(pl);
@@ -119,7 +123,14 @@
   document.getElementById("title").textContent = title;
   document.title = title + " – Zitat des Tages";
   video.addEventListener("error", missing);
-  video.src = MEDIA + encodeURIComponent(name) + "#t=2"; // zeigt ein Vorschaubild statt Schwarz
+  function play(u) { video.src = MEDIA + encodeURIComponent(name) + ask(u) + "#t=2"; }
+  if (ver) { play(ver); return; }
+  // Ohne Version (geteilter Link): aktuelle Version aus der Liste holen
+  fetch(BASE + "videos.json").then(function (r) { return r.json(); }).then(function (list) {
+    var hit = list.filter(function (v) { return v.key === "videos/" + name; })[0];
+    play(hit && hit.uploaded);
+  }).catch(function () { play(""); });
+  return;
 })();
 </script>
 </body>
