@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video – Zitat des Tages</title>
+<meta name="description" content="Ein Video aus der App „Zitat des Tages“ – Gedanken großer Köpfe, kurz erzählt.">
+<meta property="og:title" content="Video – Zitat des Tages">
+<meta property="og:description" content="Ein Video aus der App „Zitat des Tages“ – Gedanken großer Köpfe, kurz erzählt.">
+<meta property="og:type" content="video.other">
+<meta property="og:image" content="https://wortdestages.eu/img/zitat-icon.png">
+<meta property="og:site_name" content="Wort &amp; Zitat des Tages">
+<meta property="og:locale" content="de_DE">
+<meta name="robots" content="noindex">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f4f5">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0c0c0d">
+<link rel="icon" href="../img/zitat-icon.png" type="image/png">
+<link rel="stylesheet" href="../style.css">
+<style>
+  .video-page { max-width: 560px; }
+  .video-page h1 { margin-bottom: 14px; }
+  .player { position: relative; background: #000; border-radius: 18px; overflow: hidden; aspect-ratio: 9 / 16; max-height: 78vh; margin: 0 auto; }
+  .player video { width: 100%; height: 100%; display: block; background: #000; }
+  .video-note { color: var(--muted); font-size: 15px; margin: 14px 0 18px; }
+  .video-page .store { background: var(--zitat-accent); color: #fff; }
+  .video-missing { padding: 40px 0; color: var(--muted); }
+</style>
+</head>
+<body data-page="video">
+<header class="top"><div class="wrap">
+  <a class="brand" href="../index.html"><span class="icons"><img src="../img/wort-icon.webp" alt=""><img src="../img/zitat-icon.png" alt=""></span>Wort &amp; Zitat des Tages</a>
+  <nav class="nav"><a href="../index.html">Heute</a><a href="../archiv.html">Archiv</a><a href="../apps.html">Apps</a><a href="../meilensteine.html">Meilensteine</a><a href="../updates.html">Updates</a><a href="../konto/">Konto</a></nav>
+</div></header>
+<main class="wrap video-page">
+  <h1 id="title">Video</h1>
+  <div id="box" class="player">
+    <video id="video" controls muted playsinline preload="metadata"></video>
+  </div>
+  <p id="missing" class="video-missing" hidden>Dieses Video gibt es nicht (mehr). In der App findest du unter „Erkunden“ alle aktuellen Videos.</p>
+  <p class="video-note">Mehr Videos, Zitate und Kommentare gibt es in der App „Zitat des Tages“ unter „Erkunden“.</p>
+  <a class="store" href="https://play.google.com/store/apps/details?id=zitat.des.tages"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3.5v17l14-8.5z"/></svg> Im Google Play Store</a>
+</main>
+<footer class="foot"><div class="wrap">
+  <span>© 2026 Wort &amp; Zitat des Tages</span>
+  <nav>
+    <a href="../apps.html">Apps</a>
+    <a href="../faq.html">Häufige Fragen</a>
+    <a href="../impressum.html">Impressum</a>
+    <a href="../datenschutz.html">Datenschutz</a>
+  </nav>
+</div></footer>
+<script>
+(function () {
+  var MEDIA = "https://wortdestages-media.wortdestages.workers.dev/videos/";
+  var name = new URLSearchParams(location.search).get("v") || "";
+  var video = document.getElementById("video");
+  function missing() {
+    document.getElementById("box").hidden = true;
+    document.getElementById("missing").hidden = false;
+  }
+  // Nur einfache Dateinamen zulassen – keine Pfade
+  if (!name || name.indexOf("/") >= 0 || name.indexOf("\\") >= 0 || !/\.(mp4|webm|mov|m4v)$/i.test(name)) { missing(); return; }
+  var title = name.replace(/\.[^.]+$/, "");
+  document.getElementById("title").textContent = title;
+  document.title = title + " – Zitat des Tages";
+  video.addEventListener("error", missing);
+  video.src = MEDIA + encodeURIComponent(name);
+})();
+</script>
+</body>
+</html>
