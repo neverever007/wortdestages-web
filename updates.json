@@ -1,6 +1,36 @@
 [
   {
     "app": "zitat",
+    "version": "2.0",
+    "code": 17,
+    "datum": "2026-12-09",
+    "titel": "Ein neues Lexikon, endlose Videos und Zitate zum Kopieren",
+    "punkte": [
+      "Das Lexikon ist neu gestaltet: Die Karte reicht bis ganz nach oben, das Zitat des Tages schwebt als Karte darüber – mit Ort und Zitattext",
+      "Unter den Porträts stehen jetzt die Namen, und unten siehst du, welche Autoren im aktuellen Kartenausschnitt liegen. Ein Tipp darauf zeigt sie als Liste",
+      "Hineinzoomen, Herauszoomen und die ganze Welt erreichst du über eine gemeinsame Leiste",
+      "Erkunden: Die Videos laufen endlos weiter – nach dem letzten kommt wieder das erste",
+      "Neue Fassungen der Videos: ruhigere, tiefere Stimme, gleichmäßige Kamerafahrt ohne Ruckeln, und Jahreszahlen werden richtig gesprochen",
+      "Über das Info-Symbol bei jedem Video erfährst du, wie Bilder, Musik und Stimme entstanden sind",
+      "Lange auf das Zitat des Tages drücken kopiert es in die Zwischenablage",
+      "Deine Favoriten im Profil sind jetzt nach Zeit sortiert – Videos und Zitate gemeinsam, das Neueste zuerst",
+      "Hermann Hesse und Konrad Adenauer sind wieder dabei",
+      "Die Nutzungsbedingungen erklären jetzt auch Videos und KI-Inhalte"
+    ]
+  },
+  {
+    "app": "wort",
+    "version": "2.0.6",
+    "code": 108,
+    "datum": "2026-12-09",
+    "titel": "Wörter kopieren und ein neues Symbol für „Heute“",
+    "punkte": [
+      "Lange auf das Wort des Tages drücken kopiert es in die Zwischenablage",
+      "Der Reiter „Heute“ zeigt jetzt das W aus dem App-Logo"
+    ]
+  },
+  {
+    "app": "zitat",
     "version": "1.9",
     "code": 16,
     "datum": "2026-12-08",
