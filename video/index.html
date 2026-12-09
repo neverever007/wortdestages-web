@@ -19,11 +19,14 @@
 <style>
   /* Einzelnes Video: schmale Spalte so breit wie das Video, Video füllt die Höhe bis zum Bildschirmrand */
   .video-page { max-width: none; padding-top: 14px; padding-bottom: 48px; }
-  .stage { width: var(--vw, 360px); max-width: 100%; margin: 0 auto; }
-  .bar { display: flex; align-items: center; justify-content: space-between; height: 32px; }
+  .stage { width: var(--vw, 360px); max-width: 100%; margin: 0 auto; display: grid; grid-template-columns: 100%; grid-template-areas: "bar" "title" "player" "side"; }
+  .bar { grid-area: bar; display: flex; align-items: center; justify-content: space-between; height: 32px; }
+  .stage h1 { grid-area: title; }
+  .stage .player { grid-area: player; }
+  .side { grid-area: side; }
   .bar .back { margin: 0; font-size: 14px; }
   .video-page h1 { font: 600 17px/1.35 var(--sans); margin: 4px 0 10px; letter-spacing: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-  .player { position: relative; background: #000; border-radius: 16px; overflow: hidden; aspect-ratio: 9 / 16; width: 100%; box-shadow: 0 18px 50px rgba(0,0,0,.35); }
+  .player { position: relative; background: #000; border-radius: 18px; overflow: hidden; aspect-ratio: 9 / 16; width: 100%; }
   .player video { width: 100%; height: 100%; display: block; background: #000; object-fit: cover; }
   .video-note { color: var(--muted); font-size: 14px; line-height: 1.45; margin: 18px 0 14px; text-align: center; }
   .stage .store { display: flex; justify-content: center; }
@@ -33,6 +36,15 @@
   .info { flex: none; width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line); background: transparent; color: var(--soft); cursor: pointer; display: flex; align-items: center; justify-content: center; }
   .info svg { width: 19px; height: 19px; }
   .info:hover { color: var(--text); }
+  /* Große Bildschirme: Video links in voller Höhe, Titel und Text daneben */
+  @media (min-width: 900px) {
+    .video-page { padding-top: 22px; }
+    .stage { width: auto; max-width: none; grid-template-columns: var(--vw, 360px) minmax(260px, 360px); grid-template-rows: auto auto 1fr; grid-template-areas: "player bar" "player title" "player side"; column-gap: 48px; justify-content: center; }
+    .bar { height: 34px; }
+    .video-page h1 { font: 600 32px/1.22 var(--serif); margin: 18px 0 4px; display: block; overflow: visible; }
+    .side .video-note { text-align: left; font-size: 15px; margin: 18px 0 22px; }
+    .stage .store { display: inline-flex; }
+  }
   .video-page .store { background: var(--zitat-accent); color: #fff; }
   .video-missing { padding: 40px 0; color: var(--muted); }
   /* Sammlung */
@@ -75,8 +87,10 @@
       <button id="unmute" class="unmute" type="button" hidden>🔊 Ton einschalten</button>
     </div>
     <p id="missing" class="video-missing" hidden>Dieses Video gibt es nicht (mehr). In der App findest du unter „Erkunden“ alle aktuellen Videos.</p>
-    <p class="video-note">Mehr Videos, Zitate und Kommentare gibt es in der App „Zitat des Tages“ unter „Erkunden“.</p>
-    <a class="store" href="https://play.google.com/store/apps/details?id=zitat.des.tages"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3.5v17l14-8.5z"/></svg> Im Google Play Store</a>
+    <div class="side">
+      <p class="video-note">Mehr Videos, Zitate und Kommentare gibt es in der App „Zitat des Tages“ unter „Erkunden“.</p>
+      <a class="store" href="https://play.google.com/store/apps/details?id=zitat.des.tages"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3.5v17l14-8.5z"/></svg> Im Google Play Store</a>
+    </div>
   </div>
   <dialog id="ai" class="ai">
     <h2>So entstehen unsere Videos</h2>
