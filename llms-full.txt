@@ -2,7 +2,7 @@
 
 > wortdestages.eu zeigt jeden Tag ein besonderes deutsches Wort (mit Bedeutung, Aussprache, Beispielsatz und Synonymen) und ein Zitat großer Köpfe (mit Herkunft und kurzer Erklärung). Dazu gibt es die kostenlosen Android-Apps „Wort des Tages“ und „Zitat des Tages“ – ohne Werbung, mit Erinnerung am Morgen, Favoriten, Quiz und Community.
 
-Sprache: Deutsch. Stand: 2026-12-08. Neue Inhalte erscheinen täglich um Mitternacht (deutsche Zeit).
+Sprache: Deutsch. Stand: 2026-12-09. Neue Inhalte erscheinen täglich um Mitternacht (deutsche Zeit).
 
 ## Seiten
 
@@ -22,6 +22,19 @@ Sprache: Deutsch. Stand: 2026-12-08. Neue Inhalte erscheinen täglich um Mittern
 
 ## Alle Wörter des Tages
 
+
+### Polarlicht
+
+URL: https://wortdestages.eu/wort/polarlicht/  
+Wort des Tages am: 2026-12-09
+
+**Was bedeutet „Polarlicht“?** „Polarlicht“ (Substantiv) bedeutet: Leuchterscheinung am Nachthimmel in Polnähe, entstanden durch Sonnenwind in der Atmosphäre – auch Aurora genannt.
+
+**Wie spricht man „Polarlicht“ aus?** „Polarlicht“ spricht man [poˈlaːɐ̯ˌlɪçt] aus.
+
+**Wie verwendet man „Polarlicht“ in einem Satz?** Zum Beispiel so: „Über Lappland tanzte ein grünes Polarlicht über den Himmel.“
+
+**Welche Synonyme gibt es für „Polarlicht“?** Ähnliche Wörter sind Nordlicht und Aurora.
 
 ### Sanftmut
 
@@ -2297,6 +2310,15 @@ Wort des Tages am: 2026-06-12
 
 ## Alle Zitate des Tages
 
+
+### „Der Mensch ist frei geboren, und überall ist er in Ketten.“ – Jean-Jacques Rousseau
+
+URL: https://wortdestages.eu/zitat/2026-12-09/  
+Zitat des Tages am: 2026-12-09
+
+**Von wem stammt das Zitat „Der Mensch ist frei geboren, und überall ist er in Ketten.“?** Das Zitat stammt von Jean-Jacques Rousseau (Der Gesellschaftsvertrag · 1762).
+
+**Was bedeutet das Zitat?** Rousseau kritisiert eine Gesellschaft, die die natürliche Freiheit des Menschen einschränkt.
 
 ### „Sein oder Nichtsein, das ist hier die Frage.“ – William Shakespeare
 

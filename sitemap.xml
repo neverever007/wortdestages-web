@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://wortdestages.eu/</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://wortdestages.eu/wort/</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://wortdestages.eu/zitat/</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://wortdestages.eu/archiv.html</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://wortdestages.eu/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://wortdestages.eu/wort/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://wortdestages.eu/zitat/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://wortdestages.eu/archiv.html</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://wortdestages.eu/video/</loc></url>
   <url><loc>https://wortdestages.eu/apps.html</loc></url>
   <url><loc>https://wortdestages.eu/faq.html</loc></url>
@@ -128,6 +128,7 @@
   <url><loc>https://wortdestages.eu/wort/phantasmagorie/</loc><lastmod>2026-10-19</lastmod></url>
   <url><loc>https://wortdestages.eu/wort/pietaet/</loc><lastmod>2026-11-01</lastmod></url>
   <url><loc>https://wortdestages.eu/wort/pittoresk/</loc><lastmod>2026-07-15</lastmod></url>
+  <url><loc>https://wortdestages.eu/wort/polarlicht/</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://wortdestages.eu/wort/potzblitz/</loc><lastmod>2026-08-13</lastmod></url>
   <url><loc>https://wortdestages.eu/wort/praetentioes/</loc><lastmod>2026-10-22</lastmod></url>
   <url><loc>https://wortdestages.eu/wort/quintessenz/</loc><lastmod>2026-07-25</lastmod></url>
@@ -253,4 +254,5 @@
   <url><loc>https://wortdestages.eu/zitat/2026-12-06/</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://wortdestages.eu/zitat/2026-12-07/</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://wortdestages.eu/zitat/2026-12-08/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://wortdestages.eu/zitat/2026-12-09/</loc><lastmod>2026-12-09</lastmod></url>
 </urlset>
