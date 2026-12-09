@@ -110,7 +110,7 @@
   </div>
   <dialog id="ai" class="ai">
     <h2>So entstehen unsere Videos</h2>
-    <div class="row"><span>🖼️</span><div><b>Bilder</b>Mit KI erstellt (ChatGPT)</div></div>
+    <div class="row"><span>🖼️</span><div><b>Bilder</b><span id="img-src" style="font-size:inherit;width:auto">Mit KI erstellt (ChatGPT)</span></div></div>
     <div class="row"><span>🎵</span><div><b>Musik</b>Mit KI erstellt (ElevenLabs, lizenziert für kommerzielle Nutzung)</div></div>
     <div class="row"><span>🎙️</span><div><b>Stimme</b>KI-Sprachausgabe (Microsoft Azure)</div></div>
     <p>Die Zitate stammen von den genannten Autoren.</p>
@@ -174,6 +174,7 @@
   ai.addEventListener("click", function (e) { if (e.target === ai) ai.close(); });
   // Quellen des Videos (quellen/<Name>.json), falls vorhanden
   fetch(BASE + "quellen/" + encodeURIComponent(name.replace(/\.[^.]+$/, "")) + ".json").then(function (r) { return r.ok ? r.json() : null; }).then(function (q) {
+    if (q && q.bilder) document.getElementById("img-src").textContent = q.bilder;
     if (!q || !q.eintraege || !q.eintraege.length) return;
     document.getElementById("src-title").textContent = q.titel || "Quellen";
     var ul = document.getElementById("src-list");
