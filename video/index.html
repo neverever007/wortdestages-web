@@ -22,12 +22,15 @@
   .player { position: relative; background: #000; border-radius: 18px; overflow: hidden; aspect-ratio: 9 / 16; max-height: 78vh; margin: 0 auto; }
   .player video { width: 100%; height: 100%; display: block; background: #000; }
   .video-note { color: var(--muted); font-size: 15px; margin: 14px 0 18px; }
-  .video-page { padding-bottom: 56px; }
+  .video-page { padding-top: 34px; padding-bottom: 56px; }
+  .video-list { padding-top: 40px; }
+  .video-list h1 { margin-top: 10px; }
+  .unmute { position: absolute; left: 50%; bottom: 74px; transform: translateX(-50%); border: 0; border-radius: 999px; padding: 10px 18px; background: rgba(0,0,0,.65); color: #fff; font: 600 15px/1 var(--sans); cursor: pointer; }
   .video-page .store { background: var(--zitat-accent); color: #fff; }
   .video-missing { padding: 40px 0; color: var(--muted); }
   /* Sammlung */
   .video-list { max-width: 980px; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 18px; margin: 22px 0 28px; }
+  .video-list .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 18px; margin: 22px 0 22px; padding-bottom: 0; }
   .tile { display: block; text-decoration: none; color: var(--text); }
   .tile .thumb { position: relative; aspect-ratio: 9 / 16; border-radius: 16px; overflow: hidden; background: #000; }
   .tile video { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
@@ -56,7 +59,8 @@
   <a class="back" href="./">← Alle Videos</a>
   <h1 id="title">Video</h1>
   <div id="box" class="player">
-    <video id="video" controls muted playsinline preload="metadata"></video>
+    <video id="video" controls playsinline preload="auto"></video>
+    <button id="unmute" class="unmute" type="button" hidden>🔊 Ton einschalten</button>
   </div>
   <p id="missing" class="video-missing" hidden>Dieses Video gibt es nicht (mehr). In der App findest du unter „Erkunden“ alle aktuellen Videos.</p>
   <p class="video-note">Mehr Videos, Zitate und Kommentare gibt es in der App „Zitat des Tages“ unter „Erkunden“.</p>
@@ -123,7 +127,16 @@
   document.getElementById("title").textContent = title;
   document.title = title + " – Zitat des Tages";
   video.addEventListener("error", missing);
-  function play(u) { video.src = MEDIA + encodeURIComponent(name) + ask(u) + "#t=2"; }
+  // Direkt mit Ton starten; blockiert der Browser das, stumm starten und einen Ton-Knopf zeigen
+  var unmute = document.getElementById("unmute");
+  unmute.addEventListener("click", function () { video.muted = false; unmute.hidden = true; video.play(); });
+  video.addEventListener("volumechange", function () { if (!video.muted) unmute.hidden = true; });
+  function play(u) {
+    video.src = MEDIA + encodeURIComponent(name) + ask(u);
+    video.muted = false;
+    var p = video.play();
+    if (p && p.catch) p.catch(function () { video.muted = true; unmute.hidden = false; video.play().catch(function () {}); });
+  }
   if (ver) { play(ver); return; }
   // Ohne Version (geteilter Link): aktuelle Version aus der Liste holen
   fetch(BASE + "videos.json").then(function (r) { return r.json(); }).then(function (list) {
