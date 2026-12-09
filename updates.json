@@ -2,7 +2,7 @@
   {
     "app": "zitat",
     "version": "2.0",
-    "code": 18,
+    "code": 19,
     "datum": "2026-12-09",
     "titel": "Ein neues Lexikon, Titelbilder für jeden Autor und endlose Videos",
     "punkte": [
@@ -22,7 +22,7 @@
   {
     "app": "wort",
     "version": "2.0.6",
-    "code": 108,
+    "code": 109,
     "datum": "2026-12-09",
     "titel": "Wörter kopieren und ein neues Symbol für „Heute“",
     "punkte": [
