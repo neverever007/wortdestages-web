@@ -19,10 +19,27 @@
 <style>
   .video-page { max-width: 560px; }
   .video-page h1 { margin-bottom: 14px; }
-  .player { position: relative; background: #000; border-radius: 18px; overflow: hidden; aspect-ratio: 9 / 16; max-height: 78vh; margin: 0 auto; }
+  /* Das ganze Video passt in den Bildschirm: Höhe = Platz unter dem Titel (per Skript gemessen) */
+  .player { position: relative; background: #000; border-radius: 18px; overflow: hidden; aspect-ratio: 9 / 16; width: min(100%, calc(var(--ph, 70vh) * 9 / 16)); margin: 0 auto; }
   .player video { width: 100%; height: 100%; display: block; background: #000; }
   .video-note { color: var(--muted); font-size: 15px; margin: 14px 0 18px; }
-  .video-page { padding-top: 34px; padding-bottom: 56px; }
+  .video-page { padding-top: 22px; padding-bottom: 56px; }
+  .video-page .back { margin-bottom: 8px; }
+  .title-row { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 12px; }
+  .title-row h1 { flex: 1; margin: 0; font-size: clamp(22px, 4.6vw, 30px); line-height: 1.25; }
+  .info { flex: none; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line); background: transparent; color: var(--soft); cursor: pointer; display: flex; align-items: center; justify-content: center; margin-top: 2px; }
+  .info svg { width: 20px; height: 20px; }
+  .info:hover { color: var(--text); }
+  dialog.ai { border: 0; border-radius: 20px; padding: 24px 24px 16px; max-width: 380px; width: calc(100% - 40px); background: var(--surface); color: var(--text); box-shadow: 0 20px 60px rgba(0,0,0,.45); }
+  dialog.ai::backdrop { background: rgba(0,0,0,.55); }
+  dialog.ai h2 { margin: 0 0 16px; font-size: 20px; }
+  dialog.ai .row { display: flex; gap: 12px; margin-bottom: 14px; }
+  dialog.ai .row span { font-size: 20px; width: 26px; flex: none; }
+  dialog.ai .row b { display: block; font-size: 15px; }
+  dialog.ai .row div { color: var(--muted); font-size: 14px; line-height: 1.4; }
+  dialog.ai p { color: var(--muted); font-size: 13px; line-height: 1.4; margin: 4px 0 8px; }
+  dialog.ai form { text-align: right; }
+  dialog.ai button { border: 0; background: transparent; color: var(--zitat-accent); font: 600 15px/1 var(--sans); padding: 10px 6px; cursor: pointer; }
   .video-list { padding-top: 40px; }
   .video-list h1 { margin-top: 10px; }
   .unmute { position: absolute; left: 50%; bottom: 74px; transform: translateX(-50%); border: 0; border-radius: 999px; padding: 10px 18px; background: rgba(0,0,0,.65); color: #fff; font: 600 15px/1 var(--sans); cursor: pointer; }
@@ -57,7 +74,18 @@
 </main>
 <main class="wrap video-page" id="single" hidden>
   <a class="back" href="./">← Alle Videos</a>
-  <h1 id="title">Video</h1>
+  <div class="title-row">
+    <h1 id="title">Video</h1>
+    <button id="info" class="info" type="button" aria-label="So entstehen unsere Videos" title="So entstehen unsere Videos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6"/><circle cx="12" cy="7.6" r=".6" fill="currentColor"/></svg></button>
+  </div>
+  <dialog id="ai" class="ai">
+    <h2>So entstehen unsere Videos</h2>
+    <div class="row"><span>🖼️</span><div><b>Bilder</b>Mit KI erstellt (ChatGPT)</div></div>
+    <div class="row"><span>🎵</span><div><b>Musik</b>Mit KI erstellt (ElevenLabs, lizenziert für kommerzielle Nutzung)</div></div>
+    <div class="row"><span>🎙️</span><div><b>Stimme</b>KI-Sprachausgabe (Microsoft Azure)</div></div>
+    <p>Die Zitate stammen von den genannten Autoren.</p>
+    <form method="dialog"><button>Verstanden</button></form>
+  </dialog>
   <div id="box" class="player">
     <video id="video" controls playsinline preload="auto"></video>
     <button id="unmute" class="unmute" type="button" hidden>🔊 Ton einschalten</button>
@@ -117,6 +145,18 @@
   }
   document.getElementById("single").hidden = false;
   var video = document.getElementById("video");
+  var ai = document.getElementById("ai");
+  document.getElementById("info").addEventListener("click", function () { ai.showModal(); });
+  ai.addEventListener("click", function (e) { if (e.target === ai) ai.close(); });
+  // Player so hoch wie der Platz bis zum unteren Bildschirmrand – das ganze Video ohne Scrollen
+  var box = document.getElementById("box");
+  function fit() {
+    var top = box.getBoundingClientRect().top + window.scrollY;
+    var h = Math.max(300, window.innerHeight - top - 16);
+    box.style.setProperty("--ph", h + "px");
+  }
+  fit();
+  window.addEventListener("resize", fit);
   function missing() {
     document.getElementById("box").hidden = true;
     document.getElementById("missing").hidden = false;
