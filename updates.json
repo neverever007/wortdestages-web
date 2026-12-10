@@ -2,12 +2,12 @@
   {
     "app": "zitat",
     "version": "2.0",
-    "code": 21,
-    "datum": "2026-12-09",
+    "code": 22,
+    "datum": "2026-12-10",
     "titel": "Ein neues Lexikon, Zitate in 58 Sprachen und flüssige Videos",
     "punkte": [
       "Zitate übersetzen: Ein Tipp auf das Übersetzen-Symbol zeigt das Zitat in einer von 58 Sprachen – von Englisch bis Koreanisch. Die Übersetzung läuft direkt auf dem Handy",
-      "Neue Videos: „Seneca – 9 Gedanken über die Zeit und das Leben“ und „Julius Caesar – 9 Worte, die Geschichte schrieben“",
+      "Neue Videos: „Seneca – 9 Gedanken über die Zeit und das Leben“, „Julius Caesar – 9 Worte, die Geschichte schrieben“, „Platon – 9 Gedanken, die bis heute wirken“ und „Friedrich Nietzsche – 9 Gedanken mit dem Hammer“",
       "Erkunden: Nach dem Ende eines Videos startet automatisch das nächste",
       "Beim Wischen ist das nächste Video schon geladen – kein schwarzes Bild mehr, sondern sofort das erste Bild",
       "Während du wischst, verblassen Symbole und Texte auf dem Video",
@@ -29,8 +29,8 @@
   {
     "app": "wort",
     "version": "2.0.6",
-    "code": 108,
-    "datum": "2026-12-09",
+    "code": 109,
+    "datum": "2026-12-10",
     "titel": "Wörter kopieren und ein neues Symbol für „Heute“",
     "punkte": [
       "Lange auf das Wort des Tages drücken kopiert es in die Zwischenablage",
