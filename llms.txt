@@ -2,7 +2,7 @@
 
 > wortdestages.eu zeigt jeden Tag ein besonderes deutsches Wort (mit Bedeutung, Aussprache, Beispielsatz und Synonymen) und ein Zitat großer Köpfe (mit Herkunft und kurzer Erklärung). Dazu gibt es die kostenlosen Android-Apps „Wort des Tages“ und „Zitat des Tages“ – ohne Werbung, mit Erinnerung am Morgen, Favoriten, Quiz und Community.
 
-Sprache: Deutsch. Stand: 2026-12-09. Neue Inhalte erscheinen täglich um Mitternacht (deutsche Zeit).
+Sprache: Deutsch. Stand: 2026-12-10. Neue Inhalte erscheinen täglich um Mitternacht (deutsche Zeit).
 
 ## Seiten
 
@@ -21,6 +21,7 @@ Sprache: Deutsch. Stand: 2026-12-09. Neue Inhalte erscheinen täglich um Mittern
 
 ## Neueste Wörter
 
+- [Fügung](https://wortdestages.eu/wort/fuegung/): Ereignis, das wie vom Schicksal gelenkt erscheint; glückliches Zusammentreffen.
 - [Polarlicht](https://wortdestages.eu/wort/polarlicht/): Leuchterscheinung am Nachthimmel in Polnähe, entstanden durch Sonnenwind in der Atmosphäre – auch Aurora genannt.
 - [Sanftmut](https://wortdestages.eu/wort/sanftmut/): Milde, friedfertige und geduldige Gesinnung.
 - [Abglanz](https://wortdestages.eu/wort/abglanz/): Widerschein eines Lichts; übertragen ein schwacher Nachklang von etwas Größerem.
@@ -80,37 +81,36 @@ Sprache: Deutsch. Stand: 2026-12-09. Neue Inhalte erscheinen täglich um Mittern
 - [Vanitas](https://wortdestages.eu/wort/vanitas/): Ein Motiv der Kunst und Literatur, das die Vergänglichkeit und Nichtigkeit irdischer Dinge betont.
 - [Unruhestand](https://wortdestages.eu/wort/unruhestand/): Lebensphase nach dem Berufsleben, in der jemand sehr aktiv und unternehmungslustig ist.
 - [Memento](https://wortdestages.eu/wort/memento/): Etwas, das an eine Person, ein Ereignis oder die Vergänglichkeit erinnert.
-- [Omen](https://wortdestages.eu/wort/omen/): Ein Zeichen, das als Vorbedeutung für ein kommendes Ereignis gedeutet wird.
 
 ## Neueste Zitate
 
+- [„Im Anfang war das Wort.“ – Bibel](https://wortdestages.eu/zitat/2026-12-10/)
 - [„Der Mensch ist frei geboren, und überall ist er in Ketten.“ – Jean-Jacques Rousseau](https://wortdestages.eu/zitat/2026-12-09/)
 - [„Sein oder Nichtsein, das ist hier die Frage.“ – William Shakespeare](https://wortdestages.eu/zitat/2026-12-08/)
 - [„Nicht weil es schwer ist, wagen wir es nicht, sondern weil wir es nicht wagen, ist es schwer.“ – Seneca](https://wortdestages.eu/zitat/2026-12-07/)
-- [„Es gibt nichts Neues unter der Sonne.“ – Bibel](https://wortdestages.eu/zitat/2026-12-06/)
-- [„Ich bin ein Teil von jener Kraft, die stets das Böse will und stets das Gute schafft.“ – Johann Wolfgang von Goethe](https://wortdestages.eu/zitat/2026-12-05/)
-- [„Die Zukunft war früher auch besser.“ – Karl Valentin](https://wortdestages.eu/zitat/2026-12-04/)
+- [„Es geschieht nichts Neues unter der Sonne.“ – Bibel](https://wortdestages.eu/zitat/2026-12-06/)
+- [„Ein Teil von jener Kraft, die stets das Böse will und stets das Gute schafft.“ – Johann Wolfgang von Goethe](https://wortdestages.eu/zitat/2026-12-05/)
+- [„Adam war nur ein Mensch – das erklärt alles. Er wollte den Apfel nicht um des Apfels willen, sondern nur, weil er verboten war.“ – Mark Twain](https://wortdestages.eu/zitat/2026-12-04/)
 - [„Lernen ohne zu denken ist vergeblich, Denken ohne zu lernen ist gefährlich.“ – Konfuzius](https://wortdestages.eu/zitat/2026-12-03/)
-- [„Etwas ist faul im Staate Dänemark.“ – William Shakespeare](https://wortdestages.eu/zitat/2026-12-02/)
+- [„Etwas ist faul im Staate Dänemarks.“ – William Shakespeare](https://wortdestages.eu/zitat/2026-12-02/)
 - [„Die Grenzen meiner Sprache bedeuten die Grenzen meiner Welt.“ – Ludwig Wittgenstein](https://wortdestages.eu/zitat/2026-12-01/)
-- [„Eine Schwalbe macht noch keinen Sommer.“ – Aristoteles](https://wortdestages.eu/zitat/2026-11-30/)
+- [„Eine Schwalbe macht noch keinen Frühling.“ – Aristoteles](https://wortdestages.eu/zitat/2026-11-30/)
 - [„Wer überall ist, ist nirgends.“ – Seneca](https://wortdestages.eu/zitat/2026-11-29/)
 - [„Kürze ist des Witzes Seele.“ – William Shakespeare](https://wortdestages.eu/zitat/2026-11-28/)
-- [„Kunst ist schön, macht aber viel Arbeit.“ – Karl Valentin](https://wortdestages.eu/zitat/2026-11-27/)
+- [„Die Stadt Göttingen, berühmt durch ihre Würste und Universität, gehört dem Könige von Hannover.“ – Heinrich Heine](https://wortdestages.eu/zitat/2026-11-27/)
 - [„Der Mensch ist von Natur aus ein staatenbildendes Lebewesen.“ – Aristoteles](https://wortdestages.eu/zitat/2026-11-26/)
-- [„Die Würfel sind gefallen.“ – Julius Caesar](https://wortdestages.eu/zitat/2026-11-25/)
+- [„Der Würfel ist geworfen.“ – Julius Caesar](https://wortdestages.eu/zitat/2026-11-25/)
 - [„Phantasie ist wichtiger als Wissen, denn Wissen ist begrenzt.“ – Albert Einstein](https://wortdestages.eu/zitat/2026-11-24/)
 - [„Ein Freund ist ein Mensch, vor dem man laut denken darf.“ – Ralph Waldo Emerson](https://wortdestages.eu/zitat/2026-11-23/)
 - [„Ich bin ein Berliner.“ – John F. Kennedy](https://wortdestages.eu/zitat/2026-11-22/)
 - [„Drum prüfe, wer sich ewig bindet, ob sich das Herz zum Herzen findet.“ – Friedrich Schiller](https://wortdestages.eu/zitat/2026-11-21/)
 - [„Sprich nie unter anderthalb Stunden, sonst lohnt es gar nicht erst anzufangen.“ – Kurt Tucholsky](https://wortdestages.eu/zitat/2026-11-20/)
-- [„Es ist nicht wenig Zeit, die wir haben, sondern es ist viel Zeit, die wir nicht nutzen.“ – Seneca](https://wortdestages.eu/zitat/2026-11-19/)
+- [„Wir haben nicht zu wenig Zeit, sondern wir verschwenden viel.“ – Seneca](https://wortdestages.eu/zitat/2026-11-19/)
 - [„Wer immer strebend sich bemüht, den können wir erlösen.“ – Johann Wolfgang von Goethe](https://wortdestages.eu/zitat/2026-11-18/)
 - [„Der Krieg ist der Vater aller Dinge.“ – Heraklit](https://wortdestages.eu/zitat/2026-11-17/)
 - [„Wer nichts als Chemie versteht, versteht auch die nicht recht.“ – Georg Christoph Lichtenberg](https://wortdestages.eu/zitat/2026-11-16/)
 - [„Kennst du das Land, wo die Zitronen blühn?“ – Johann Wolfgang von Goethe](https://wortdestages.eu/zitat/2026-11-15/)
 - [„Alle Menschen werden Brüder.“ – Friedrich Schiller](https://wortdestages.eu/zitat/2026-11-14/)
-- [„Die Nachricht von meinem Tod ist stark übertrieben.“ – Mark Twain](https://wortdestages.eu/zitat/2026-11-13/)
+- [„Die Nachricht von meinem Tod war eine Übertreibung.“ – Mark Twain](https://wortdestages.eu/zitat/2026-11-13/)
 - [„Ich weiß nicht, ob es besser wird, wenn es anders wird; aber so viel kann ich sagen: Es muss anders werden, wenn es gut werden soll.“ – Georg Christoph Lichtenberg](https://wortdestages.eu/zitat/2026-11-12/)
 - [„Denk ich an Deutschland in der Nacht, dann bin ich um den Schlaf gebracht.“ – Heinrich Heine](https://wortdestages.eu/zitat/2026-11-11/)
-- [„Name ist Schall und Rauch.“ – Johann Wolfgang von Goethe](https://wortdestages.eu/zitat/2026-11-10/)

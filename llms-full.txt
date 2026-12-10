@@ -2,7 +2,7 @@
 
 > wortdestages.eu zeigt jeden Tag ein besonderes deutsches Wort (mit Bedeutung, Aussprache, Beispielsatz und Synonymen) und ein Zitat großer Köpfe (mit Herkunft und kurzer Erklärung). Dazu gibt es die kostenlosen Android-Apps „Wort des Tages“ und „Zitat des Tages“ – ohne Werbung, mit Erinnerung am Morgen, Favoriten, Quiz und Community.
 
-Sprache: Deutsch. Stand: 2026-12-09. Neue Inhalte erscheinen täglich um Mitternacht (deutsche Zeit).
+Sprache: Deutsch. Stand: 2026-12-10. Neue Inhalte erscheinen täglich um Mitternacht (deutsche Zeit).
 
 ## Seiten
 
@@ -22,6 +22,19 @@ Sprache: Deutsch. Stand: 2026-12-09. Neue Inhalte erscheinen täglich um Mittern
 
 ## Alle Wörter des Tages
 
+
+### Fügung
+
+URL: https://wortdestages.eu/wort/fuegung/  
+Wort des Tages am: 2026-12-10
+
+**Was bedeutet „Fügung“?** „Fügung“ (Substantiv) bedeutet: Ereignis, das wie vom Schicksal gelenkt erscheint; glückliches Zusammentreffen.
+
+**Wie spricht man „Fügung“ aus?** „Fügung“ spricht man [ˈfyːɡʊŋ] aus.
+
+**Wie verwendet man „Fügung“ in einem Satz?** Zum Beispiel so: „Dass sie sich nach zwanzig Jahren ausgerechnet im Zug trafen, empfanden beide als Fügung.“
+
+**Welche Synonyme gibt es für „Fügung“?** Ähnliche Wörter sind Schicksal und Vorsehung.
 
 ### Polarlicht
 
@@ -2311,6 +2324,15 @@ Wort des Tages am: 2026-06-12
 ## Alle Zitate des Tages
 
 
+### „Im Anfang war das Wort.“ – Bibel
+
+URL: https://wortdestages.eu/zitat/2026-12-10/  
+Zitat des Tages am: 2026-12-10
+
+**Von wem stammt das Zitat „Im Anfang war das Wort.“?** Das Zitat stammt von Bibel (Johannes 1,1 · um 100 n. Chr.).
+
+**Was bedeutet das Zitat?** Der Beginn des Johannesevangeliums: Das göttliche Wort steht am Anfang der Schöpfung.
+
 ### „Der Mensch ist frei geboren, und überall ist er in Ketten.“ – Jean-Jacques Rousseau
 
 URL: https://wortdestages.eu/zitat/2026-12-09/  
@@ -2338,32 +2360,32 @@ Zitat des Tages am: 2026-12-07
 
 **Was bedeutet das Zitat?** Oft hält uns die Angst vor einer Aufgabe zurück, nicht die Aufgabe selbst.
 
-### „Es gibt nichts Neues unter der Sonne.“ – Bibel
+### „Es geschieht nichts Neues unter der Sonne.“ – Bibel
 
 URL: https://wortdestages.eu/zitat/2026-12-06/  
 Zitat des Tages am: 2026-12-06
 
-**Von wem stammt das Zitat „Es gibt nichts Neues unter der Sonne.“?** Das Zitat stammt von Bibel (Prediger 1,9 · um 3. Jh. v. Chr.).
+**Von wem stammt das Zitat „Es geschieht nichts Neues unter der Sonne.“?** Das Zitat stammt von Bibel (Prediger 1,9 · um 3. Jh. v. Chr.).
 
 **Was bedeutet das Zitat?** Der Prediger stellt fest: Alles wiederholt sich, auch das scheinbar Neue.
 
-### „Ich bin ein Teil von jener Kraft, die stets das Böse will und stets das Gute schafft.“ – Johann Wolfgang von Goethe
+### „Ein Teil von jener Kraft, die stets das Böse will und stets das Gute schafft.“ – Johann Wolfgang von Goethe
 
 URL: https://wortdestages.eu/zitat/2026-12-05/  
 Zitat des Tages am: 2026-12-05
 
-**Von wem stammt das Zitat „Ich bin ein Teil von jener Kraft, die stets das Böse will und stets das Gute schafft.“?** Das Zitat stammt von Johann Wolfgang von Goethe (Faust I · 1808).
+**Von wem stammt das Zitat „Ein Teil von jener Kraft, die stets das Böse will und stets das Gute schafft.“?** Das Zitat stammt von Johann Wolfgang von Goethe (Faust I · 1808).
 
 **Was bedeutet das Zitat?** So stellt sich Mephisto vor: Selbst das Böse dient am Ende einem guten Zweck.
 
-### „Die Zukunft war früher auch besser.“ – Karl Valentin
+### „Adam war nur ein Mensch – das erklärt alles. Er wollte den Apfel nicht um des Apfels willen, sondern nur, weil er verboten war.“ – Mark Twain
 
 URL: https://wortdestages.eu/zitat/2026-12-04/  
 Zitat des Tages am: 2026-12-04
 
-**Von wem stammt das Zitat „Die Zukunft war früher auch besser.“?** Das Zitat stammt von Karl Valentin.
+**Von wem stammt das Zitat „Adam war nur ein Mensch – das erklärt alles. Er wollte den Apfel nicht um des Apfels wil …“?** Das Zitat stammt von Mark Twain (Pudd'nhead Wilsons Kalender · 1894).
 
-**Was bedeutet das Zitat?** Valentin spielt mit der Sehnsucht nach den guten alten Zeiten – die es so nie gab.
+**Was bedeutet das Zitat?** Was verboten ist, reizt am meisten.
 
 ### „Lernen ohne zu denken ist vergeblich, Denken ohne zu lernen ist gefährlich.“ – Konfuzius
 
@@ -2374,12 +2396,12 @@ Zitat des Tages am: 2026-12-03
 
 **Was bedeutet das Zitat?** Wissen braucht eigenes Nachdenken – und Nachdenken braucht Wissen als Grundlage.
 
-### „Etwas ist faul im Staate Dänemark.“ – William Shakespeare
+### „Etwas ist faul im Staate Dänemarks.“ – William Shakespeare
 
 URL: https://wortdestages.eu/zitat/2026-12-02/  
 Zitat des Tages am: 2026-12-02
 
-**Von wem stammt das Zitat „Etwas ist faul im Staate Dänemark.“?** Das Zitat stammt von William Shakespeare (Hamlet · um 1601).
+**Von wem stammt das Zitat „Etwas ist faul im Staate Dänemarks.“?** Das Zitat stammt von William Shakespeare (Hamlet (Übers. Schlegel) · um 1601).
 
 **Was bedeutet das Zitat?** Am Hof stimmt etwas nicht – heute für verdächtige Zustände überhaupt.
 
@@ -2392,12 +2414,12 @@ Zitat des Tages am: 2026-12-01
 
 **Was bedeutet das Zitat?** Was wir nicht ausdrücken können, liegt außerhalb dessen, was wir denken und verstehen können.
 
-### „Eine Schwalbe macht noch keinen Sommer.“ – Aristoteles
+### „Eine Schwalbe macht noch keinen Frühling.“ – Aristoteles
 
 URL: https://wortdestages.eu/zitat/2026-11-30/  
 Zitat des Tages am: 2026-11-30
 
-**Von wem stammt das Zitat „Eine Schwalbe macht noch keinen Sommer.“?** Das Zitat stammt von Aristoteles (Nikomachische Ethik · um 340 v. Chr.).
+**Von wem stammt das Zitat „Eine Schwalbe macht noch keinen Frühling.“?** Das Zitat stammt von Aristoteles (Nikomachische Ethik 1098a · um 340 v. Chr.).
 
 **Was bedeutet das Zitat?** Ein einzelner guter Tag macht noch kein glückliches Leben – Glück zeigt sich auf Dauer.
 
@@ -2419,14 +2441,14 @@ Zitat des Tages am: 2026-11-28
 
 **Was bedeutet das Zitat?** Ironisch: Ausgerechnet der Schwätzer Polonius preist die Kürze.
 
-### „Kunst ist schön, macht aber viel Arbeit.“ – Karl Valentin
+### „Die Stadt Göttingen, berühmt durch ihre Würste und Universität, gehört dem Könige von Hannover.“ – Heinrich Heine
 
 URL: https://wortdestages.eu/zitat/2026-11-27/  
 Zitat des Tages am: 2026-11-27
 
-**Von wem stammt das Zitat „Kunst ist schön, macht aber viel Arbeit.“?** Das Zitat stammt von Karl Valentin.
+**Von wem stammt das Zitat „Die Stadt Göttingen, berühmt durch ihre Würste und Universität, gehört dem Könige von Ha …“?** Das Zitat stammt von Heinrich Heine (Die Harzreise · 1826).
 
-**Was bedeutet das Zitat?** Hinter jedem schönen Werk steckt mehr Mühe, als man von außen sieht.
+**Was bedeutet das Zitat?** Heines spöttischer Anfang der Harzreise: Würste und Universität in einem Atemzug.
 
 ### „Der Mensch ist von Natur aus ein staatenbildendes Lebewesen.“ – Aristoteles
 
@@ -2437,12 +2459,12 @@ Zitat des Tages am: 2026-11-26
 
 **Was bedeutet das Zitat?** Der Mensch braucht Gemeinschaft, um sich ganz zu entfalten („zoon politikon“).
 
-### „Die Würfel sind gefallen.“ – Julius Caesar
+### „Der Würfel ist geworfen.“ – Julius Caesar
 
 URL: https://wortdestages.eu/zitat/2026-11-25/  
 Zitat des Tages am: 2026-11-25
 
-**Von wem stammt das Zitat „Die Würfel sind gefallen.“?** Das Zitat stammt von Julius Caesar (beim Überschreiten des Rubikon · 49 v. Chr.).
+**Von wem stammt das Zitat „Der Würfel ist geworfen.“?** Das Zitat stammt von Julius Caesar (Sueton, Caesar 32 · 49 v. Chr.).
 
 **Was bedeutet das Zitat?** Caesar beginnt den Bürgerkrieg – heute für eine Entscheidung, die sich nicht mehr rückgängig machen lässt.
 
@@ -2491,12 +2513,12 @@ Zitat des Tages am: 2026-11-20
 
 **Was bedeutet das Zitat?** Tucholsky macht sich über Redner lustig, die nie zum Ende kommen.
 
-### „Es ist nicht wenig Zeit, die wir haben, sondern es ist viel Zeit, die wir nicht nutzen.“ – Seneca
+### „Wir haben nicht zu wenig Zeit, sondern wir verschwenden viel.“ – Seneca
 
 URL: https://wortdestages.eu/zitat/2026-11-19/  
 Zitat des Tages am: 2026-11-19
 
-**Von wem stammt das Zitat „Es ist nicht wenig Zeit, die wir haben, sondern es ist viel Zeit, die wir nicht nutzen.“?** Das Zitat stammt von Seneca (Von der Kürze des Lebens · um 49 n. Chr.).
+**Von wem stammt das Zitat „Wir haben nicht zu wenig Zeit, sondern wir verschwenden viel.“?** Das Zitat stammt von Seneca (Von der Kürze des Lebens 1,3 · um 49 n. Chr.).
 
 **Was bedeutet das Zitat?** Das Leben ist nicht zu kurz – wir verschwenden nur zu viel davon.
 
@@ -2545,12 +2567,12 @@ Zitat des Tages am: 2026-11-14
 
 **Was bedeutet das Zitat?** Die Vision einer Menschheit, die durch Freude verbunden ist.
 
-### „Die Nachricht von meinem Tod ist stark übertrieben.“ – Mark Twain
+### „Die Nachricht von meinem Tod war eine Übertreibung.“ – Mark Twain
 
 URL: https://wortdestages.eu/zitat/2026-11-13/  
 Zitat des Tages am: 2026-11-13
 
-**Von wem stammt das Zitat „Die Nachricht von meinem Tod ist stark übertrieben.“?** Das Zitat stammt von Mark Twain (1897).
+**Von wem stammt das Zitat „Die Nachricht von meinem Tod war eine Übertreibung.“?** Das Zitat stammt von Mark Twain (Notiz für das New York Journal, 1897 · 1897).
 
 **Was bedeutet das Zitat?** Twain reagierte so auf eine Zeitung, die fälschlich über seinen Tod berichtet hatte.
 
