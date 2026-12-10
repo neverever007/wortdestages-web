@@ -144,9 +144,9 @@ def og_zitat(q, path):
 
 # ---------------------------------------------------------------- Seiten
 
-ORG = {"@type": "Organization", "@id": f"{SITE}/#org", "name": "Wort & Zitat des Tages", "url": f"{SITE}/",
+ORG = {"@type": "Organization", "@id": f"{SITE}/#org", "name": "Wort des Tages & Zitat des Tages", "url": f"{SITE}/",
        "logo": f"{SITE}/img/zitat-icon.png", "sameAs": [STORE["wort"], STORE["zitat"]]}
-SITE_LD = {"@type": "WebSite", "@id": f"{SITE}/#website", "name": "Wort & Zitat des Tages", "url": f"{SITE}/",
+SITE_LD = {"@type": "WebSite", "@id": f"{SITE}/#website", "name": "Wort des Tages & Zitat des Tages", "url": f"{SITE}/",
            "inLanguage": "de-DE", "publisher": {"@id": f"{SITE}/#org"}}
 
 
@@ -185,7 +185,7 @@ def page(kind, url, title, description, date_iso, body, extra_head="", after="")
 <meta name="description" content="{esc(description)}">
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="article">
-<meta property="og:site_name" content="Wort &amp; Zitat des Tages">
+<meta property="og:site_name" content="Wort des Tages &amp; Zitat des Tages">
 <meta property="og:locale" content="de_DE">
 <meta property="og:url" content="{url}">
 <meta property="og:title" content="{esc(title)}">
@@ -198,7 +198,8 @@ def page(kind, url, title, description, date_iso, body, extra_head="", after="")
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f4f5">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0c0c0d">
-<link rel="icon" href="../../img/wort-icon.webp" type="image/webp">
+<link rel="icon" href="../../img/favicon.png" type="image/png" sizes="512x512">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
 <link rel="stylesheet" href="../../style.css">
 {extra_head}</head>
 <body data-page="share">
@@ -361,14 +362,15 @@ def index_page(kind, title, description, intro, items_html, head):
 <meta name="description" content="{esc(description)}">
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Wort &amp; Zitat des Tages">
+<meta property="og:site_name" content="Wort des Tages &amp; Zitat des Tages">
 <meta property="og:locale" content="de_DE">
 <meta property="og:url" content="{url}">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(description)}">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f4f5">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0c0c0d">
-<link rel="icon" href="../img/wort-icon.webp" type="image/webp">
+<link rel="icon" href="../img/favicon.png" type="image/png" sizes="512x512">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
 <link rel="stylesheet" href="../style.css">
 {head}</head>
 <body data-page="index">
