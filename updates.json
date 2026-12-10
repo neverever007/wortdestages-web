@@ -2,7 +2,7 @@
   {
     "app": "zitat",
     "version": "2.0",
-    "code": 22,
+    "code": 23,
     "datum": "2026-12-10",
     "titel": "Ein neues Lexikon, Zitate in 58 Sprachen und flüssige Videos",
     "punkte": [
@@ -11,7 +11,7 @@
       "Erkunden: Nach dem Ende eines Videos startet automatisch das nächste",
       "Beim Wischen ist das nächste Video schon geladen – kein schwarzes Bild mehr, sondern sofort das erste Bild",
       "Während du wischst, verblassen Symbole und Texte auf dem Video",
-      "Im Info-Fenster eines Videos stehen jetzt auch die Quellen der Zitate und woher die Bilder stammen",
+      "Im Info-Fenster eines Videos stehen jetzt auch die Quellen der Zitate, woher die Bilder stammen und wer das Video zusammengestellt und geschnitten hat",
       "Schnellere, ruhigere Übergänge – etwa von einem Video zum Autor oder vom Lexikon zu einem Zitat",
       "Das Lexikon ist neu gestaltet: Die Karte reicht bis ganz nach oben, das Zitat des Tages schwebt als Karte darüber – mit Ort und Zitattext",
       "Unter den Porträts stehen jetzt die Namen, und unten siehst du, welche Autoren im aktuellen Kartenausschnitt liegen. Ein Tipp darauf zeigt sie als Liste",
