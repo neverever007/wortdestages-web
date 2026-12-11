@@ -10,11 +10,13 @@
     wort: {
       key: "wort", name: "Wort des Tages", cfg: CFG.wort, logo: "/img/wort-icon-mail.png",
       nameCol: "name", favId: "word_id", item: "Wort", items: "Wörter",
+      legal: "https://neverever007.github.io/wort-des-tages-website/",
       favSelect: "day,note,position,folder_id,created_at,w:words(id,wort,lautschrift,wortart,definition,beispielsatz,synonyme,datum)"
     },
     zitat: {
       key: "zitat", name: "Zitat des Tages", cfg: CFG.zitat, logo: "/img/zitat-icon-mail.png",
       nameCol: "username", favId: "quote_id", item: "Zitat", items: "Zitate",
+      legal: "https://neverever007.github.io/zitat-des-tages/",
       favSelect: "day,note,position,folder_id,created_at,q:quotes(id,text,author,source,year,explanation)"
     }
   };
@@ -177,10 +179,12 @@
         '<label>E-Mail-Adresse<input id="e" type="email" autocomplete="email" required></label>' +
         '<label>Passwort<input id="p" type="password" autocomplete="new-password" minlength="6" required></label>' +
         '<label>Passwort wiederholen<input id="p2" type="password" autocomplete="new-password" minlength="6" required></label>' +
+        '<label class="k-check"><input id="terms" type="checkbox" required><span>Ich akzeptiere die <a href="' + a.legal + '" target="_blank" rel="noopener">Nutzungsbedingungen</a> ' +
+        'und habe die <a href="' + a.legal + '" target="_blank" rel="noopener">Datenschutzerklärung</a> der App gelesen. (Pflicht)</span></label>' +
+        '<label class="k-check"><input id="mails" type="checkbox"><span>Ihr dürft mir E-Mails über Neuigkeiten und neue Funktionen von ' + a.name + ' schicken. (Freiwillig, jederzeit widerrufbar)</span></label>' +
         '<button class="btn" type="submit">Konto erstellen</button>' +
         '<p class="msg" id="m" hidden></p>' +
-        '<p class="note">Mit der Registrierung akzeptierst du die <a href="/datenschutz.html">Datenschutzerklärung</a>. ' +
-        "Dein Konto gilt danach auch in der App " + a.name + ".</p>" +
+        '<p class="note">Dein Konto gilt danach auch in der App ' + a.name + ".</p>" +
         "</form>" +
         '<p class="k-alt">Schon ein Konto? <a href="#" data-view="login">Anmelden</a></p>';
     } else if (view === "forgot") {
@@ -211,7 +215,14 @@
       if (!validMail(e)) return msg("m", "Bitte gib eine gültige E-Mail-Adresse ein.", true);
       if (!p) return msg("m", "Bitte gib dein Passwort ein.", true);
       busy(btn, true); msg("m", "");
-      auth("token?grant_type=password", { method: "POST", body: JSON.stringify({ email: e, password: p }) })
+      var login = function () { return auth("token?grant_type=password", { method: "POST", body: JSON.stringify({ email: e, password: p }) }); };
+      login()
+        .catch(function (err) {
+          // Konto nur in der anderen App? Dann den Zugang von dort übernehmen und erneut anmelden.
+          if (err.code !== "invalid_credentials") throw err;
+          return request(app().cfg.url + "/functions/v1/konto", { method: "POST", body: JSON.stringify({ action: "uebernehmen", email: e, password: p }) })
+            .then(function (r) { if (r && r.ok) return login(); throw err; }, function () { throw err; });
+        })
         .then(function (s) { saveSession(s); tab = "favoriten"; render(); })
         .catch(function (err) { busy(btn, false); msg("m", friendly(err), true); });
     });
@@ -231,11 +242,20 @@
       if (!validMail(e)) return msg("m", "Bitte gib eine gültige E-Mail-Adresse ein.", true);
       if (p.length < 6) return msg("m", "Das Passwort muss mindestens 6 Zeichen haben.", true);
       if (p !== p2) return msg("m", "Die beiden Passwörter stimmen nicht überein.", true);
+      if (!$("terms").checked) return msg("m", "Bitte stimme den Nutzungsbedingungen zu.", true);
+      var mails = $("mails").checked;
       busy(btn, true); msg("m", "");
       anonRpc("username_available", { p_name: u })
         .then(function (free) {
           if (free === false) throw new Error("Dieser Benutzername ist schon vergeben.");
-          return auth("signup", { method: "POST", body: JSON.stringify({ email: e, password: p, data: { username: u } }) });
+          // Gibt es die Adresse schon (hier oder in der anderen App)? Dann zur Anmeldung schicken.
+          return request(app().cfg.url + "/functions/v1/konto", { method: "POST", body: JSON.stringify({ action: "pruefen", email: e }) })
+            .catch(function () { return null; });
+        })
+        .then(function (k) {
+          if (k && k.hier) throw new Error("Mit dieser E-Mail-Adresse gibt es schon ein Konto. Melde dich einfach an.");
+          if (k && k.partner) throw new Error("Mit dieser E-Mail-Adresse hast du schon ein Konto bei „" + k.partnerName + "“. Melde dich in der App mit denselben Zugangsdaten an – dein Zugang gilt für beide Apps.");
+          return auth("signup", { method: "POST", body: JSON.stringify({ email: e, password: p, data: { username: u, terms_accepted: true, terms_version: "2026-12", marketing_emails: mails } }) });
         })
         .then(function (r) {
           if (r && r.access_token) { saveSession(r); tab = "konto"; render(); return; }
@@ -465,8 +485,8 @@
 
       '<section class="k-card k-danger"><h2>Konto löschen</h2>' +
       '<p class="note">Löscht dein Konto bei ' + a.name + " mit allen Favoriten, Punkten, Beiträgen und Freundschaften – endgültig. " +
-      "Dein Konto bei " + (appKey === "wort" ? "Zitat des Tages" : "Wort des Tages") + " bleibt davon unberührt.</p>" +
-      '<form id="fd" class="k-form" novalidate><label>Zur Bestätigung <b>LÖSCHEN</b> eingeben<input id="dc" autocomplete="off"></label>' +
+      "Danach bekommst du eine E-Mail, die die Löschung bestätigt.</p>" +
+      '<form id="fd" class="k-form" novalidate><div id="dz"></div><label>Zur Bestätigung <b>LÖSCHEN</b> eingeben<input id="dc" autocomplete="off"></label>' +
       '<button class="btn k-red" type="submit">Konto endgültig löschen</button><p class="msg" id="md" hidden></p></form></section>' +
       "</div>";
 
@@ -516,15 +536,45 @@
         .catch(function (e) { busy(btn, false); msg("mp", friendly(e), true); });
     });
 
+    // Wurde das Konto auch in der anderen App schon benutzt, darf man wählen, wo gelöscht wird.
+    var other = APPS[appKey === "wort" ? "zitat" : "wort"].name;
+    function konto(action, body) {
+      return token().then(function (t) {
+        var b = { action: action }; for (var k in (body || {})) b[k] = body[k];
+        return request(a.cfg.url + "/functions/v1/konto", { method: "POST", body: JSON.stringify(b) }, t);
+      });
+    }
+    konto("partner_info").then(function (i) {
+      if (!i || !i.partner || !$("dz")) return;
+      $("dz").innerHTML = '<p class="note">Du nutzt dein Konto auch bei ' + esc(other) + ". Was soll gelöscht werden?</p>" +
+        [["hier", "Nur " + a.name], ["partner", "Nur " + other], ["beide", "Beide Apps"]].map(function (o, n) {
+          return '<label class="k-check"><input type="radio" name="dz" value="' + o[0] + '"' + (n ? "" : " checked") + "><span>" + esc(o[1]) + "</span></label>";
+        }).join("");
+    }).catch(function () {});
+
     onSubmit("fd", function (btn) {
       if ($("dc").value.trim().toUpperCase() !== "LÖSCHEN") return msg("md", "Bitte gib zur Bestätigung LÖSCHEN ein.", true);
-      if (!confirm("Konto bei " + a.name + " wirklich endgültig löschen? Das lässt sich nicht rückgängig machen.")) return;
+      var sel = root.querySelector('input[name="dz"]:checked');
+      var ziel = sel ? sel.value : "hier";
+      var wo = ziel === "beide" ? a.name + " und " + other : (ziel === "partner" ? other : a.name);
+      if (!confirm("Konto bei " + wo + " wirklich endgültig löschen? Das lässt sich nicht rückgängig machen.")) return;
       busy(btn, true); msg("md", "");
-      rpc("delete_my_account")
-        .then(function () {
+      konto("loeschen", { ziel: ziel })
+        .catch(function (e) {
+          // Server-Funktion nicht erreichbar: nur hier löschen, wie bisher (ohne Bestätigungsmail)
+          if (ziel !== "hier") throw e;
+          return rpc("delete_my_account").then(function () { return { hier: true, mail: false }; });
+        })
+        .then(function (r) {
+          var post = r && r.mail ? " Eine Bestätigung ist per E-Mail unterwegs." : "";
+          if (r && !r.hier) {
+            busy(btn, false); $("dc").value = "";
+            if ($("dz")) $("dz").innerHTML = "";
+            return msg("md", "Dein Konto bei " + other + " wurde gelöscht." + post);
+          }
           saveSession(null); data = null;
           shell('<section class="k-card k-narrow"><div class="k-done">✓</div><h1>Konto gelöscht</h1>' +
-            '<p class="note">Dein Konto bei ' + a.name + " und alle zugehörigen Daten wurden gelöscht. Danke, dass du dabei warst!</p>" +
+            '<p class="note">Dein Konto bei ' + esc(wo) + " und alle zugehörigen Daten wurden gelöscht." + post + " Danke, dass du dabei warst!</p>" +
             '<p class="k-alt"><a href="/">Zur Startseite</a></p></section>');
         })
         .catch(function (e) { busy(btn, false); msg("md", friendly(e), true); });

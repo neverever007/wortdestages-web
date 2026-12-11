@@ -80,6 +80,9 @@
   .k-note { font-style: italic; opacity: .85; }
   .k-foot { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin-top: 12px; }
   .k-foot .note { font-size: 13px; }
+  .k-check { display: flex; gap: 10px; align-items: flex-start; font-size: 14.5px; line-height: 1.45; cursor: pointer; }
+  .k-check input { width: 18px; height: 18px; margin: 2px 0 0; flex: none; accent-color: currentColor; }
+  .open-app { margin-top: 18px; }
   .k-tag { font-size: 13px; border: 1px solid currentColor; border-radius: 999px; padding: 2px 10px; opacity: .8; }
   .k-del { position: absolute; top: 14px; right: 14px; width: 32px; height: 32px; border-radius: 50%; border: 1px solid currentColor;
            background: none; color: inherit; opacity: .45; cursor: pointer; font-size: 14px; }
@@ -124,8 +127,11 @@
 // bei einem Klick eingelöst – Link-Prüfer der Mailprogramme verbrauchen ihn so nicht.
 (function () {
   var APPS = {
-    wort:  { name: "Wort des Tages",  cfg: (window.WDT_CONFIG || {}).wort,  logo: "/img/wort-icon-mail.png" },
-    zitat: { name: "Zitat des Tages", cfg: (window.WDT_CONFIG || {}).zitat, logo: "/img/zitat-icon-mail.png" }
+    wort:  { name: "Wort des Tages",  cfg: (window.WDT_CONFIG || {}).wort,  logo: "/img/wort-icon-mail.png",
+             scheme: "wortdestages", pkg: "wort.des.tages", store: "https://play.google.com/store/apps/details?id=wort.des.tages" },
+    zitat: { name: "Zitat des Tages", cfg: (window.WDT_CONFIG || {}).zitat, logo: "/img/zitat-icon-mail.png",
+             // „App öffnen“ nach der Bestätigung: die App meldet sich mit dem Schlüssel direkt an
+             scheme: "zitatdestages", pkg: "zitat.des.tages", store: "https://wortdestages.eu/zitat-app" }
   };
   // Kurzform: #wort/passwort/<code>  ·  ältere Mails: #app=wort&type=recovery&t=<code>
   var ACTIONS = { bestaetigen: "signup", passwort: "recovery", email: "email_change" };
@@ -195,6 +201,23 @@
     more.innerHTML = 'Oder direkt hier: <a href="/konto/?app=' + appKey + '">im Browser anmelden</a>';
     $("body").appendChild(more);
   }
+  // Android: öffnet die App (nur diese, per Paketname) und gibt ihr den Anmeldeschlüssel mit.
+  // Ohne App führt der Link in den Play Store. Auf anderen Geräten: Hinweis statt Knopf.
+  function openAppButton(refreshToken) {
+    var android = /Android/i.test(navigator.userAgent);
+    var box = document.createElement("div");
+    box.className = "actions open-app";
+    if (android) {
+      var url = "intent://bestaetigt?rt=" + encodeURIComponent(refreshToken) +
+        "#Intent;scheme=" + app.scheme + ";package=" + app.pkg +
+        ";S.browser_fallback_url=" + encodeURIComponent(app.store) + ";end";
+      box.innerHTML = '<a class="btn" id="openApp" href="' + url + '">App öffnen</a>';
+    } else {
+      box.innerHTML = '<p class="note">Öffne ' + app.name + ' auf deinem Handy – die App meldet dich automatisch an.</p>';
+    }
+    var done = $("body").querySelector(".done");
+    done.parentNode.insertBefore(box, done.nextSibling);
+  }
   function busy(btn, on, label) { btn.disabled = on; btn.textContent = on ? "Einen Moment …" : label; }
 
   if (type === "recovery") {
@@ -237,9 +260,15 @@
       busy(btn, true, label); message("");
       verify()
         .then(function (s) {
+          if (isSignup && app.pkg && s && s.refresh_token) {
+            // Sitzung nicht beenden: die App übernimmt sie über „App öffnen“
+            success("Willkommen!", "Deine E-Mail-Adresse ist bestätigt. Öffne jetzt " + app.name + " – du bist dort direkt angemeldet.");
+            openAppButton(s.refresh_token);
+            return;
+          }
           logout(s && s.access_token);
           if (isSignup) {
-            success("Willkommen!", "Deine E-Mail-Adresse ist bestätigt. Öffne jetzt " + app.name + " und melde dich an.");
+            success("Willkommen!", "Deine E-Mail-Adresse ist bestätigt. Öffne jetzt " + app.name + " – du wirst dort automatisch angemeldet.");
           } else if (s && s.access_token) {
             success("E-Mail-Adresse geändert", "Ab jetzt meldest du dich bei " + app.name + " mit deiner neuen E-Mail-Adresse an.");
           } else {
