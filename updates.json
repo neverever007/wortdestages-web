@@ -2,12 +2,17 @@
   {
     "app": "zitat",
     "version": "2.0",
-    "code": 23,
-    "datum": "2026-12-10",
+    "code": 24,
+    "datum": "2026-12-11",
     "titel": "Ein neues Lexikon, Zitate in 58 Sprachen und flüssige Videos",
     "punkte": [
       "Zitate übersetzen: Ein Tipp auf das Übersetzen-Symbol zeigt das Zitat in einer von 58 Sprachen – von Englisch bis Koreanisch. Die Übersetzung läuft direkt auf dem Handy",
-      "Neue Videos: „Seneca – 9 Gedanken über die Zeit und das Leben“, „Julius Caesar – 9 Worte, die Geschichte schrieben“, „Platon – 9 Gedanken, die bis heute wirken“ und „Friedrich Nietzsche – 9 Gedanken mit dem Hammer“",
+      "Neue Videos: „Seneca – 9 Gedanken über die Zeit und das Leben“, „Julius Caesar – 9 Worte, die Geschichte schrieben“, „Platon – 9 Gedanken, die bis heute wirken“, „Friedrich Nietzsche – 9 Gedanken mit dem Hammer“, „Jesus von Nazaret – 9 Worte, die die Welt veränderten“, „Kaiser Wilhelm I. – 9 Worte des ersten deutschen Kaisers“ und „Blackbeard – 9 Sätze des gefürchtetsten Piraten“",
+      "Erkunden: Sobald du den Reiter öffnest, startet das Video – oder läuft dort weiter, wo du warst",
+      "Beim Spulen zeigt ein Vorschaubild, was an dieser Stelle des Videos zu sehen ist. Alle anderen Symbole treten so lange zurück",
+      "Kein Ladekreis mehr auf den Videos – er erscheint nur noch, wenn die Verbindung länger hakt",
+      "Neu: Schlafmodus – das Mond-Symbol über dem Lautsprecher macht den Bildschirm ganz dunkel, das Video läuft weiter. Ein Tipp weckt ihn wieder auf",
+      "„Im Lexikon“ auf einer Autorenseite zeigt jetzt direkt seinen Ort auf der Karte – nah herangezoomt, mit seinem ganzen Land",
       "Erkunden: Nach dem Ende eines Videos startet automatisch das nächste",
       "Beim Wischen ist das nächste Video schon geladen – kein schwarzes Bild mehr, sondern sofort das erste Bild",
       "Während du wischst, verblassen Symbole und Texte auf dem Video",
@@ -29,12 +34,13 @@
   {
     "app": "wort",
     "version": "2.0.6",
-    "code": 109,
-    "datum": "2026-12-10",
+    "code": 110,
+    "datum": "2026-12-11",
     "titel": "Wörter kopieren und ein neues Symbol für „Heute“",
     "punkte": [
       "Lange auf das Wort des Tages drücken kopiert es in die Zwischenablage",
-      "Der Reiter „Heute“ zeigt jetzt das W aus dem App-Logo"
+      "Der Reiter „Heute“ zeigt jetzt das W aus dem App-Logo",
+      "Die erste Nutzerin der App trägt jetzt das Abzeichen „Erstnutzer“ in ihrem Profil"
     ]
   },
   {
