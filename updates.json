@@ -2,7 +2,7 @@
   {
     "app": "zitat",
     "version": "2.0",
-    "code": 24,
+    "code": 25,
     "datum": "2026-12-11",
     "titel": "Ein neues Lexikon, Zitate in 58 Sprachen und flüssige Videos",
     "punkte": [
@@ -28,7 +28,8 @@
       "Lange auf das Zitat des Tages drücken kopiert es in die Zwischenablage",
       "Deine Favoriten im Profil sind jetzt nach Zeit sortiert – Videos und Zitate gemeinsam, das Neueste zuerst",
       "Hermann Hesse und Konrad Adenauer sind wieder dabei",
-      "Die Nutzungsbedingungen erklären jetzt auch Videos und KI-Inhalte"
+      "Die Nutzungsbedingungen erklären jetzt auch Videos und KI-Inhalte",
+      "Die App ist nur noch halb so groß: Hintergrundfotos und Titelbilder der Autoren werden erst geladen, wenn du sie ansiehst – danach bleiben sie auf dem Handy"
     ]
   },
   {
