@@ -2,7 +2,7 @@
 
 > wortdestages.eu zeigt jeden Tag ein besonderes deutsches Wort (mit Bedeutung, Aussprache, Beispielsatz und Synonymen) und ein Zitat großer Köpfe (mit Herkunft und kurzer Erklärung). Dazu gibt es die kostenlosen Android-Apps „Wort des Tages“ und „Zitat des Tages“ – ohne Werbung, mit Erinnerung am Morgen, Favoriten, Quiz und Community.
 
-Sprache: Deutsch. Stand: 2026-12-10. Neue Inhalte erscheinen täglich um Mitternacht (deutsche Zeit).
+Sprache: Deutsch. Stand: 2026-12-11. Neue Inhalte erscheinen täglich um Mitternacht (deutsche Zeit).
 
 ## Seiten
 
@@ -21,6 +21,7 @@ Sprache: Deutsch. Stand: 2026-12-10. Neue Inhalte erscheinen täglich um Mittern
 
 ## Neueste Wörter
 
+- [Weihrauch](https://wortdestages.eu/wort/weihrauch/): Duftendes Harz des Weihrauchbaums, das bei Gottesdiensten verbrannt wird; eine der Gaben der Weisen aus dem Morgenland.
 - [Fügung](https://wortdestages.eu/wort/fuegung/): Ereignis, das wie vom Schicksal gelenkt erscheint; glückliches Zusammentreffen.
 - [Polarlicht](https://wortdestages.eu/wort/polarlicht/): Leuchterscheinung am Nachthimmel in Polnähe, entstanden durch Sonnenwind in der Atmosphäre – auch Aurora genannt.
 - [Sanftmut](https://wortdestages.eu/wort/sanftmut/): Milde, friedfertige und geduldige Gesinnung.
@@ -80,10 +81,10 @@ Sprache: Deutsch. Stand: 2026-12-10. Neue Inhalte erscheinen täglich um Mittern
 - [Morbidität](https://wortdestages.eu/wort/morbiditaet/): Eine von Krankheit, Verfall oder düsterer Vergänglichkeit geprägte Wirkung oder Haltung.
 - [Vanitas](https://wortdestages.eu/wort/vanitas/): Ein Motiv der Kunst und Literatur, das die Vergänglichkeit und Nichtigkeit irdischer Dinge betont.
 - [Unruhestand](https://wortdestages.eu/wort/unruhestand/): Lebensphase nach dem Berufsleben, in der jemand sehr aktiv und unternehmungslustig ist.
-- [Memento](https://wortdestages.eu/wort/memento/): Etwas, das an eine Person, ein Ereignis oder die Vergänglichkeit erinnert.
 
 ## Neueste Zitate
 
+- [„Der Mensch strebt nicht nach Glück; nur der Engländer tut das.“ – Friedrich Nietzsche](https://wortdestages.eu/zitat/2026-12-11/)
 - [„Im Anfang war das Wort.“ – Bibel](https://wortdestages.eu/zitat/2026-12-10/)
 - [„Der Mensch ist frei geboren, und überall ist er in Ketten.“ – Jean-Jacques Rousseau](https://wortdestages.eu/zitat/2026-12-09/)
 - [„Sein oder Nichtsein, das ist hier die Frage.“ – William Shakespeare](https://wortdestages.eu/zitat/2026-12-08/)
@@ -113,4 +114,3 @@ Sprache: Deutsch. Stand: 2026-12-10. Neue Inhalte erscheinen täglich um Mittern
 - [„Alle Menschen werden Brüder.“ – Friedrich Schiller](https://wortdestages.eu/zitat/2026-11-14/)
 - [„Die Nachricht von meinem Tod war eine Übertreibung.“ – Mark Twain](https://wortdestages.eu/zitat/2026-11-13/)
 - [„Ich weiß nicht, ob es besser wird, wenn es anders wird; aber so viel kann ich sagen: Es muss anders werden, wenn es gut werden soll.“ – Georg Christoph Lichtenberg](https://wortdestages.eu/zitat/2026-11-12/)
-- [„Denk ich an Deutschland in der Nacht, dann bin ich um den Schlaf gebracht.“ – Heinrich Heine](https://wortdestages.eu/zitat/2026-11-11/)

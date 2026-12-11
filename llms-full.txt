@@ -2,7 +2,7 @@
 
 > wortdestages.eu zeigt jeden Tag ein besonderes deutsches Wort (mit Bedeutung, Aussprache, Beispielsatz und Synonymen) und ein Zitat großer Köpfe (mit Herkunft und kurzer Erklärung). Dazu gibt es die kostenlosen Android-Apps „Wort des Tages“ und „Zitat des Tages“ – ohne Werbung, mit Erinnerung am Morgen, Favoriten, Quiz und Community.
 
-Sprache: Deutsch. Stand: 2026-12-10. Neue Inhalte erscheinen täglich um Mitternacht (deutsche Zeit).
+Sprache: Deutsch. Stand: 2026-12-11. Neue Inhalte erscheinen täglich um Mitternacht (deutsche Zeit).
 
 ## Seiten
 
@@ -22,6 +22,19 @@ Sprache: Deutsch. Stand: 2026-12-10. Neue Inhalte erscheinen täglich um Mittern
 
 ## Alle Wörter des Tages
 
+
+### Weihrauch
+
+URL: https://wortdestages.eu/wort/weihrauch/  
+Wort des Tages am: 2026-12-11
+
+**Was bedeutet „Weihrauch“?** „Weihrauch“ (Substantiv) bedeutet: Duftendes Harz des Weihrauchbaums, das bei Gottesdiensten verbrannt wird; eine der Gaben der Weisen aus dem Morgenland.
+
+**Wie spricht man „Weihrauch“ aus?** „Weihrauch“ spricht man [ˈvaɪ̯ˌʁaʊ̯x] aus.
+
+**Wie verwendet man „Weihrauch“ in einem Satz?** Zum Beispiel so: „Beim Betreten der Kirche lag noch ein Hauch von Weihrauch in der Luft.“
+
+**Welche Synonyme gibt es für „Weihrauch“?** Ähnliche Wörter sind Olibanum und Räucherwerk.
 
 ### Fügung
 
@@ -2323,6 +2336,15 @@ Wort des Tages am: 2026-06-12
 
 ## Alle Zitate des Tages
 
+
+### „Der Mensch strebt nicht nach Glück; nur der Engländer tut das.“ – Friedrich Nietzsche
+
+URL: https://wortdestages.eu/zitat/2026-12-11/  
+Zitat des Tages am: 2026-12-11
+
+**Von wem stammt das Zitat „Der Mensch strebt nicht nach Glück; nur der Engländer tut das.“?** Das Zitat stammt von Friedrich Nietzsche (Götzen-Dämmerung, Sprüche und Pfeile 12 · 1889).
+
+**Was bedeutet das Zitat?** Nietzsches Spott über das englische Nützlichkeitsdenken, das alles am Glück misst.
 
 ### „Im Anfang war das Wort.“ – Bibel
 
