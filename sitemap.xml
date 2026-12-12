@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://wortdestages.eu/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://wortdestages.eu/wort/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://wortdestages.eu/zitat/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://wortdestages.eu/archiv.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://wortdestages.eu/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://wortdestages.eu/wort/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://wortdestages.eu/zitat/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://wortdestages.eu/archiv.html</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://wortdestages.eu/video/</loc></url>
   <url><loc>https://wortdestages.eu/apps.html</loc></url>
   <url><loc>https://wortdestages.eu/faq.html</loc></url>
@@ -115,6 +115,7 @@
   <url><loc>https://wortdestages.eu/wort/musse/</loc><lastmod>2026-07-02</lastmod></url>
   <url><loc>https://wortdestages.eu/wort/mysterium/</loc><lastmod>2026-10-05</lastmod></url>
   <url><loc>https://wortdestages.eu/wort/nachhall/</loc><lastmod>2026-09-24</lastmod></url>
+  <url><loc>https://wortdestages.eu/wort/nachsicht/</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://wortdestages.eu/wort/nachtmahr/</loc><lastmod>2026-10-07</lastmod></url>
   <url><loc>https://wortdestages.eu/wort/nebelmeer/</loc><lastmod>2026-11-17</lastmod></url>
   <url><loc>https://wortdestages.eu/wort/nebelung/</loc><lastmod>2026-11-03</lastmod></url>
@@ -259,4 +260,5 @@
   <url><loc>https://wortdestages.eu/zitat/2026-12-09/</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://wortdestages.eu/zitat/2026-12-10/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://wortdestages.eu/zitat/2026-12-11/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://wortdestages.eu/zitat/2026-12-12/</loc><lastmod>2026-12-12</lastmod></url>
 </urlset>

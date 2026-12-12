@@ -2,7 +2,7 @@
 
 > wortdestages.eu zeigt jeden Tag ein besonderes deutsches Wort (mit Bedeutung, Aussprache, Beispielsatz und Synonymen) und ein Zitat großer Köpfe (mit Herkunft und kurzer Erklärung). Dazu gibt es die kostenlosen Android-Apps „Wort des Tages“ und „Zitat des Tages“ – ohne Werbung, mit Erinnerung am Morgen, Favoriten, Quiz und Community.
 
-Sprache: Deutsch. Stand: 2026-12-11. Neue Inhalte erscheinen täglich um Mitternacht (deutsche Zeit).
+Sprache: Deutsch. Stand: 2026-12-12. Neue Inhalte erscheinen täglich um Mitternacht (deutsche Zeit).
 
 ## Seiten
 
@@ -22,6 +22,19 @@ Sprache: Deutsch. Stand: 2026-12-11. Neue Inhalte erscheinen täglich um Mittern
 
 ## Alle Wörter des Tages
 
+
+### Nachsicht
+
+URL: https://wortdestages.eu/wort/nachsicht/  
+Wort des Tages am: 2026-12-12
+
+**Was bedeutet „Nachsicht“?** „Nachsicht“ (Substantiv) bedeutet: Verständnisvolle Bereitschaft, Fehler oder Schwächen anderer zu verzeihen.
+
+**Wie spricht man „Nachsicht“ aus?** „Nachsicht“ spricht man [ˈnaːxˌzɪçt] aus.
+
+**Wie verwendet man „Nachsicht“ in einem Satz?** Zum Beispiel so: „Ich bitte um Nachsicht – die Plätzchen sind diesmal etwas dunkel geraten.“
+
+**Welche Synonyme gibt es für „Nachsicht“?** Ähnliche Wörter sind Verständnis und Milde.
 
 ### Weihrauch
 
@@ -2336,6 +2349,15 @@ Wort des Tages am: 2026-06-12
 
 ## Alle Zitate des Tages
 
+
+### „Wie deine Gedanken beschaffen sind, so wird auch deine Seele werden; denn die Seele wird von den Gedanken gefärbt.“ – Marc Aurel
+
+URL: https://wortdestages.eu/zitat/2026-12-12/  
+Zitat des Tages am: 2026-12-12
+
+**Von wem stammt das Zitat „Wie deine Gedanken beschaffen sind, so wird auch deine Seele werden; denn die Seele wird …“?** Das Zitat stammt von Marc Aurel (Selbstbetrachtungen 5,16 · um 170–180 n. Chr.).
+
+**Was bedeutet das Zitat?** Wie wir denken, prägt, wie wir uns fühlen.
 
 ### „Der Mensch strebt nicht nach Glück; nur der Engländer tut das.“ – Friedrich Nietzsche
 
