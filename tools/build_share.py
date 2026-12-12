@@ -229,6 +229,7 @@ def page(kind, url, title, description, date_iso, body, extra_head="", after="")
   <nav>
     <a href="../../apps.html">Apps</a>
     <a href="../../faq.html">Häufige Fragen</a>
+    <a href="../../ueber-uns.html">Über uns</a>
     <a href="../../impressum.html">Impressum</a>
     <a href="../../datenschutz.html">Datenschutz</a>
   </nav>
@@ -391,6 +392,7 @@ def index_page(kind, title, description, intro, items_html, head):
   <nav>
     <a href="../apps.html">Apps</a>
     <a href="../faq.html">Häufige Fragen</a>
+    <a href="../ueber-uns.html">Über uns</a>
     <a href="../impressum.html">Impressum</a>
     <a href="../datenschutz.html">Datenschutz</a>
   </nav>
@@ -533,6 +535,7 @@ Sprache: Deutsch. Stand: {TODAY.isoformat()}. Neue Inhalte erscheinen täglich u
 - [Alle Zitate]({SITE}/zitat/): alle bisherigen Zitate des Tages
 - [Die Apps]({SITE}/apps.html): „Wort des Tages“ und „Zitat des Tages“ im Google Play Store
 - [Häufige Fragen]({SITE}/faq.html): Antworten rund um Wort, Zitat und die Apps
+- [Über uns]({SITE}/ueber-uns.html): Wer hinter den Apps steht, ihre christlichen Werte und wie sie mit Claude Code entstehen
 - [Update-Informationen]({SITE}/updates.html): Neuerungen in jeder App-Version
 - [Vollständige Inhalte als Text]({SITE}/llms-full.txt)
 
@@ -561,7 +564,7 @@ Sprache: Deutsch. Stand: {TODAY.isoformat()}. Neue Inhalte erscheinen täglich u
 def sitemap():
     today = TODAY.isoformat()
     urls = [(f"{SITE}/", today), (f"{SITE}/wort/", today), (f"{SITE}/zitat/", today), (f"{SITE}/archiv.html", today),
-            (f"{SITE}/video/", None), (f"{SITE}/apps.html", None), (f"{SITE}/faq.html", None), (f"{SITE}/meilensteine.html", None), (f"{SITE}/updates.html", None)]
+            (f"{SITE}/video/", None), (f"{SITE}/apps.html", None), (f"{SITE}/faq.html", None), (f"{SITE}/ueber-uns.html", None), (f"{SITE}/meilensteine.html", None), (f"{SITE}/updates.html", None)]
     for kind in ("wort", "zitat"):
         for f in sorted((ROOT / kind).glob("*/index.html")):
             m = re.search(r'<time datetime="([\d-]+)"', f.read_text(encoding="utf-8"))
