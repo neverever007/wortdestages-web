@@ -11,6 +11,7 @@ Sprache: Deutsch. Stand: 2026-12-12. Neue Inhalte erscheinen täglich um Mittern
 - [Alle Zitate](https://wortdestages.eu/zitat/): alle bisherigen Zitate des Tages
 - [Die Apps](https://wortdestages.eu/apps.html): „Wort des Tages“ und „Zitat des Tages“ im Google Play Store
 - [Häufige Fragen](https://wortdestages.eu/faq.html): Antworten rund um Wort, Zitat und die Apps
+- [Über uns](https://wortdestages.eu/ueber-uns.html): Wer hinter den Apps steht, ihre christlichen Werte und wie sie mit Claude Code entstehen
 - [Update-Informationen](https://wortdestages.eu/updates.html): Neuerungen in jeder App-Version
 - [Vollständige Inhalte als Text](https://wortdestages.eu/llms-full.txt)
 
