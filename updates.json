@@ -1,6 +1,31 @@
 [
   {
     "app": "zitat",
+    "version": "2.0.1",
+    "code": 28,
+    "datum": "2026-12-13",
+    "titel": "Autoren im Video und zuverlässigere Google-Anmeldung",
+    "punkte": [
+      "Erkunden: Das Porträt über „Gefällt mir“ zeigt jetzt immer den Autor, der im Video gerade zu Wort kommt – in Videos mit mehreren Autoren wechselt es mit",
+      "Ein Tipp auf das Porträt führt zur Autorenseite – mit den Zitaten dieses Autors",
+      "Neue Autoren im Lexikon, darunter Kleopatra, Euklid, Galen, Zenon von Kition und Ptahhotep",
+      "Die Anmeldung mit Google klappt zuverlässiger und meldet verständlich, wenn etwas schiefgeht",
+      "„Über uns“ steht jetzt an erster Stelle unter „Rechtliches“"
+    ]
+  },
+  {
+    "app": "wort",
+    "version": "2.0.7",
+    "code": 113,
+    "datum": "2026-12-13",
+    "titel": "Zuverlässigere Google-Anmeldung",
+    "punkte": [
+      "Die Anmeldung mit Google klappt zuverlässiger und meldet verständlich, wenn etwas schiefgeht",
+      "„Über uns“ steht jetzt an erster Stelle unter „Rechtliches“"
+    ]
+  },
+  {
+    "app": "zitat",
     "version": "2.0",
     "code": 27,
     "datum": "2026-12-12",
