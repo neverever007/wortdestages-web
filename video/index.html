@@ -17,10 +17,11 @@
 <link rel="icon" href="../img/favicon.png" type="image/png" sizes="512x512">
 <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
 <link rel="stylesheet" href="../style.css">
+<script src="/zaehler.js"></script>
 <style>
   /* Einzelnes Video: schmale Spalte so breit wie das Video, Video füllt die Höhe bis zum Bildschirmrand */
   .video-page { max-width: none; padding-top: 14px; padding-bottom: 48px; }
-  .stage { width: var(--vw, 360px); max-width: 100%; margin: 0 auto; display: grid; grid-template-columns: 100%; grid-template-areas: "bar" "title" "player" "side"; }
+  .stage { width: var(--vw, 360px); max-width: 100%; margin: 0 auto; display: grid; grid-template-columns: 100%; grid-template-areas: "bar" "title" "views" "player" "side"; }
   .bar { grid-area: bar; display: flex; align-items: center; justify-content: space-between; height: 32px; }
   .stage h1 { grid-area: title; }
   .stage .player { grid-area: player; }
@@ -40,7 +41,7 @@
   /* Große Bildschirme: Video links in voller Höhe, Titel und Text daneben */
   @media (min-width: 900px) {
     .video-page { padding-top: 22px; }
-    .stage { width: auto; max-width: none; grid-template-columns: var(--vw, 360px) minmax(260px, 360px); grid-template-rows: auto auto 1fr; grid-template-areas: "player bar" "player title" "player side"; column-gap: 48px; justify-content: center; }
+    .stage { width: auto; max-width: none; grid-template-columns: var(--vw, 360px) minmax(260px, 360px); grid-template-rows: auto auto auto 1fr; grid-template-areas: "player bar" "player title" "player views" "player side"; column-gap: 48px; justify-content: center; }
     .bar { height: 34px; }
     .video-page h1 { font: 600 32px/1.22 var(--serif); margin: 18px 0 4px; display: block; overflow: visible; }
     .side .video-note { text-align: left; font-size: 15px; margin: 18px 0 22px; }
@@ -58,7 +59,11 @@
   .tile .play span { width: 54px; height: 54px; border-radius: 50%; background: rgba(0,0,0,.45); display: flex; align-items: center; justify-content: center; }
   .tile .play svg { width: 26px; height: 26px; fill: #fff; margin-left: 3px; }
   .tile h2 { font-size: 16px; line-height: 1.35; margin: 10px 2px 2px; font-weight: 600; }
-  .tile time { color: var(--muted); font-size: 13px; margin: 0 2px; }
+  .tile time, .tile .views { color: var(--muted); font-size: 13px; margin: 0 2px; }
+  .tile .meta { display: flex; flex-wrap: wrap; gap: 0 6px; }
+  .tile .views::before { content: "·"; margin-right: 6px; }
+  .tile .meta .views:first-child::before { content: none; }
+  .views-line { grid-area: views; color: var(--muted); font-size: 14px; margin: -4px 0 10px; }
   .back { display: inline-block; color: var(--soft); text-decoration: none; }
   .back:hover { color: var(--text); }
   /* Info-Fenster: wie die Videos entstehen, dazu die Quellen des Videos */
@@ -82,7 +87,7 @@
 <body data-page="video">
 <header class="top"><div class="wrap">
   <a class="brand" href="../index.html"><span class="icons"><img src="../img/wort-icon.webp" alt=""><img src="../img/zitat-icon.png" alt=""></span>Wort &amp; Zitat des Tages</a>
-  <nav class="nav"><a href="../index.html">Heute</a><a href="../archiv.html">Archiv</a><a href="./" aria-current="page">Videos</a><a href="../apps.html">Apps</a><a href="../meilensteine.html">Meilensteine</a><a href="../updates.html">Updates</a><a href="../konto/">Konto</a></nav>
+  <nav class="nav"><a href="../index.html">Heute</a><a href="./" aria-current="page">Videos</a><a href="../apps.html">Apps</a><a href="../meilensteine.html">Meilensteine</a><a href="../updates.html">Updates</a><a href="../archiv.html">Archiv</a><a href="../konto/">Konto</a></nav>
 </div></header>
 <main class="wrap video-list" id="list" hidden>
   <div class="kicker">Zitat des Tages</div>
@@ -99,6 +104,7 @@
       <button id="info" class="info" type="button" aria-label="So entstehen unsere Videos" title="So entstehen unsere Videos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6"/><circle cx="12" cy="7.6" r=".6" fill="currentColor"/></svg></button>
     </div>
     <h1 id="title">Video</h1>
+    <p id="views" class="views-line" hidden></p>
     <div id="box" class="player">
       <video id="video" controls playsinline preload="auto"></video>
       <button id="unmute" class="unmute" type="button" hidden>🔊 Ton einschalten</button>
@@ -110,7 +116,7 @@
     </div>
   </div>
   <dialog id="ai" class="ai">
-    <h2>So entstehen unsere Videos</h2>
+    <h2 tabindex="-1" autofocus>So entstehen unsere Videos</h2>
     <div id="ai-rows">
     <div class="row"><span>🖼️</span><div><b>Bilder</b><span id="img-src" style="font-size:inherit;width:auto">Mit KI erstellt (ChatGPT)</span></div></div>
     <div class="row"><span>🎵</span><div><b>Musik</b>Mit KI erstellt (ElevenLabs, lizenziert für kommerzielle Nutzung)</div></div>
@@ -141,6 +147,11 @@
   // Upload-Datum als Version: ein ausgetauschtes Video kommt nie aus dem Browser-Zwischenspeicher
   var ver = qs.get("u") || "";
   function ask(u) { return u ? "?v=" + encodeURIComponent(u) : ""; }
+  // Aufrufe je Video (anonym gezählt, siehe zaehler.js)
+  function viewsText(n) { return n.toLocaleString("de-DE") + (n === 1 ? " Aufruf" : " Aufrufe"); }
+  var viewsReq = (window.wdtRpc ? window.wdtRpc("video_views") : Promise.resolve([])).then(function (rows) {
+    var m = {}; (rows || []).forEach(function (r) { m[r.video] = Number(r.views) || 0; }); return m;
+  }).catch(function () { return {}; });
   // Ohne Parameter: die ganze Sammlung
   if (!name) {
     document.getElementById("list").hidden = false;
@@ -161,11 +172,15 @@
         th.appendChild(vid); th.appendChild(pl);
         var h = document.createElement("h2"); h.textContent = v.title;
         a.appendChild(th); a.appendChild(h);
+        var meta = document.createElement("div"); meta.className = "meta";
         if (v.uploaded) {
           var d = new Date(v.uploaded), t = document.createElement("time");
           t.dateTime = v.uploaded; t.textContent = d.toLocaleDateString("de-DE", { day: "numeric", month: "long", year: "numeric" });
-          a.appendChild(t);
+          meta.appendChild(t);
         }
+        var vs = document.createElement("span"); vs.className = "views"; vs.hidden = true; meta.appendChild(vs);
+        viewsReq.then(function (m) { vs.textContent = viewsText(m[file] || 0); vs.hidden = false; });
+        a.appendChild(meta);
         grid.appendChild(a);
       });
       if (!list.length) document.getElementById("list-missing").hidden = false;
@@ -175,7 +190,7 @@
   document.getElementById("single").hidden = false;
   var video = document.getElementById("video");
   var ai = document.getElementById("ai");
-  document.getElementById("info").addEventListener("click", function () { ai.showModal(); });
+  document.getElementById("info").addEventListener("click", function () { ai.showModal(); ai.scrollTop = 0; });
   ai.addEventListener("click", function (e) { if (e.target === ai) ai.close(); });
   // Quellen des Videos (quellen/<Name>.json), falls vorhanden
   fetch(BASE + "quellen/" + encodeURIComponent(name.replace(/\.[^.]+$/, "")) + ".json").then(function (r) { return r.ok ? r.json() : null; }).then(function (q) {
@@ -220,6 +235,15 @@
   document.getElementById("title").textContent = title;
   document.title = title + " – Zitat des Tages";
   video.addEventListener("error", missing);
+  var viewsEl = document.getElementById("views"), counted = false;
+  viewsReq.then(function (m) { viewsEl.dataset.n = m[name] || 0; viewsEl.textContent = viewsText(m[name] || 0); viewsEl.hidden = false; });
+  video.addEventListener("playing", function () {
+    if (counted) return; counted = true;
+    var key = "wdt-video-" + name;
+    try { if (sessionStorage.getItem(key)) return; sessionStorage.setItem(key, "1"); } catch (e) {}
+    if (window.wdtCount) window.wdtCount("count_video_view", { p_video: name });
+    viewsReq.then(function () { var n = Number(viewsEl.dataset.n || 0) + 1; viewsEl.dataset.n = n; viewsEl.textContent = viewsText(n); });
+  });
   // Direkt mit Ton starten; blockiert der Browser das, stumm starten und einen Ton-Knopf zeigen
   var unmute = document.getElementById("unmute");
   unmute.addEventListener("click", function () { video.muted = false; unmute.hidden = true; video.play(); });

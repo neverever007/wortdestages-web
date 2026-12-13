@@ -1442,12 +1442,41 @@
     });
   }
 
+  // ---------------------------------------------------------------- Webseite (anonyme Aufrufe aus zaehler.js)
+
+  async function renderWebsite() {
+    const s = await rpc("zitat", "admin_site_views", { p_days: 60 });
+    if (!s) throw new Error("Keine Berechtigung für die Webseiten-Statistik.");
+    const days = s.days || [];
+    const sum = (n) => days.slice(-n).reduce((a, d) => a + Number(d.views || 0), 0);
+    const today = days.length ? Number(days[days.length - 1].views || 0) : 0;
+    const c = PROJECTS.zitat.color;
+    view().innerHTML = head("Webseite", "Aufrufe von wortdestages.eu – anonym gezählt, ohne Cookies") + `
+      <div class="tiles">
+        ${tile("Aufrufe heute", fmt(today), "", "accent-zitat")}
+        ${tile("Aufrufe (7 Tage)", fmt(sum(7)), "", "accent-zitat")}
+        ${tile("Aufrufe (30 Tage)", fmt(sum(30)), "", "accent-zitat")}
+        ${tile("Aufrufe gesamt", fmt(s.total), "seit Beginn der Zählung", "accent-zitat")}
+      </div>
+      <h2 class="section-title">Verlauf (60 Tage)</h2><div class="charts">
+        ${panel("web-days", "Seitenaufrufe pro Tag", "Jeder Aufruf einer Seite zählt einmal", true)}
+      </div>
+      <div class="charts">
+        <section class="panel"><h3>Meistbesuchte Seiten</h3><p class="desc">Letzte 60 Tage</p>
+          ${table([{ label: "Seite", get: (x) => x.page, clip: true }, { label: "Aufrufe", get: (x) => fmt(x.views), num: true }], s.pages || [])}</section>
+        <section class="panel"><h3>Videoaufrufe auf der Webseite</h3><p class="desc">Gesamt · einmal pro Video und Besuch</p>
+          ${table([{ label: "Video", get: (x) => x.video.replace(/\.[^.]+$/, ""), clip: true }, { label: "Aufrufe", get: (x) => fmt(x.views), num: true }], s.videos || [])}</section>
+      </div>`;
+    barChart("web-days", days.map((d) => shortDay(d.day)), days.map((d) => Number(d.views || 0)), c, "Aufrufe");
+  }
+
   // ---------------------------------------------------------------- Navigation
 
   const ROUTES = {
     overview: [null, renderOverview],
     milestones: ["zitat", renderMilestones],
     "social-all": [null, renderSocialAll],
+    website: ["zitat", renderWebsite],
     "zitat-stats": ["zitat", renderZitatStats],
     "zitat-plan": ["zitat", renderZitatPlan],
     "zitat-suggestions": ["zitat", renderZitatSuggestions],
