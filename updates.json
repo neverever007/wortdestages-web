@@ -1,6 +1,16 @@
 [
   {
     "app": "zitat",
+    "version": "2.0.2",
+    "code": 29,
+    "datum": "2026-12-13",
+    "titel": "Aufrufe der Videos",
+    "punkte": [
+      "Erkunden: Wie oft ein Video angeschaut wird, wird jetzt anonym gezählt – ohne Bezug zu deinem Konto oder Gerät. Die Aufrufe siehst du in der Videosammlung auf wortdestages.eu"
+    ]
+  },
+  {
+    "app": "zitat",
     "version": "2.0.1",
     "code": 28,
     "datum": "2026-12-13",
