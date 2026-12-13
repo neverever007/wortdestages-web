@@ -2,7 +2,7 @@
 
 > wortdestages.eu zeigt jeden Tag ein besonderes deutsches Wort (mit Bedeutung, Aussprache, Beispielsatz und Synonymen) und ein Zitat großer Köpfe (mit Herkunft und kurzer Erklärung). Dazu gibt es die kostenlosen Android-Apps „Wort des Tages“ und „Zitat des Tages“ – ohne Werbung, mit Erinnerung am Morgen, Favoriten, Quiz und Community.
 
-Sprache: Deutsch. Stand: 2026-12-12. Neue Inhalte erscheinen täglich um Mitternacht (deutsche Zeit).
+Sprache: Deutsch. Stand: 2026-12-13. Neue Inhalte erscheinen täglich um Mitternacht (deutsche Zeit).
 
 ## Seiten
 
@@ -23,6 +23,19 @@ Sprache: Deutsch. Stand: 2026-12-12. Neue Inhalte erscheinen täglich um Mittern
 
 ## Alle Wörter des Tages
 
+
+### Lichtblick
+
+URL: https://wortdestages.eu/wort/lichtblick/  
+Wort des Tages am: 2026-12-13
+
+**Was bedeutet „Lichtblick“?** „Lichtblick“ (Substantiv) bedeutet: Erfreulicher Moment oder Hoffnungsschimmer in einer trüben Zeit – passend zum Luciatag, dem Fest des Lichts.
+
+**Wie spricht man „Lichtblick“ aus?** „Lichtblick“ spricht man [ˈlɪçtˌblɪk] aus.
+
+**Wie verwendet man „Lichtblick“ in einem Satz?** Zum Beispiel so: „Der Besuch der Enkel war der Lichtblick in einer grauen Woche.“
+
+**Welche Synonyme gibt es für „Lichtblick“?** Ähnliche Wörter sind Hoffnungsschimmer und Silberstreif.
 
 ### Nachsicht
 
@@ -2350,6 +2363,15 @@ Wort des Tages am: 2026-06-12
 
 ## Alle Zitate des Tages
 
+
+### „Die Botschaft hör ich wohl, allein mir fehlt der Glaube.“ – Johann Wolfgang von Goethe
+
+URL: https://wortdestages.eu/zitat/2026-12-13/  
+Zitat des Tages am: 2026-12-13
+
+**Von wem stammt das Zitat „Die Botschaft hör ich wohl, allein mir fehlt der Glaube.“?** Das Zitat stammt von Johann Wolfgang von Goethe (Faust I · 1808).
+
+**Was bedeutet das Zitat?** Faust am Ostermorgen: Er hört die Osterbotschaft, kann aber nicht mehr glauben.
 
 ### „Wie deine Gedanken beschaffen sind, so wird auch deine Seele werden; denn die Seele wird von den Gedanken gefärbt.“ – Marc Aurel
 
