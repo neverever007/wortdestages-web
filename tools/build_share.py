@@ -471,7 +471,7 @@ def day_label(iso):
 
 def short_date(iso):
     d = dt.date.fromisoformat(iso)
-    return f"{d.day}. {MONTHS[d.month - 1]}"
+    return f"{d.day}. {MONTHS[d.month - 1]} {d.year}"
 
 
 def home(words, quotes):
