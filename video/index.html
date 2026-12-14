@@ -142,7 +142,22 @@
 (function () {
   var BASE = "https://wortdestages-media.wortdestages.workers.dev/";
   var MEDIA = BASE + "videos/";
+  // Kurze Links: video/?harald-blauzahn  (Teil des Titels vor „–“, ohne Umlaute und Sonderzeichen).
+  // Alte Links (?v=<Dateiname>&u=<Datum>) funktionieren weiter und werden in der Adresszeile gekürzt.
+  function slugOf(t) {
+    return String(t).split(" – ")[0].toLowerCase().replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss")
+      .normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+  }
+  function fullSlug(t) { return slugOf(String(t).replace(/ – /g, " ")); }
+  // Eindeutiger Kurzname je Video: Teil vor „–“, bei Gleichheit der ganze Titel (gleiche Regel wie in der App)
+  function slugs(list) {
+    var count = {}; list.forEach(function (v) { var s = slugOf(v.title || v.key); count[s] = (count[s] || 0) + 1; });
+    var m = {}; list.forEach(function (v) { var s = slugOf(v.title || v.key); m[v.key] = count[s] > 1 ? fullSlug(v.title || v.key) : s; });
+    return m;
+  }
   var qs = new URLSearchParams(location.search);
+  var raw = location.search.replace(/^\?/, "");
+  var slug = (!qs.has("v") && raw && raw.indexOf("=") < 0) ? decodeURIComponent(raw.split("&")[0]) : "";
   var name = qs.get("v") || "";
   // Upload-Datum als Version: ein ausgetauschtes Video kommt nie aus dem Browser-Zwischenspeicher
   var ver = qs.get("u") || "";
@@ -153,16 +168,17 @@
     var m = {}; (rows || []).forEach(function (r) { m[r.video] = Number(r.views) || 0; }); return m;
   }).catch(function () { return {}; });
   // Ohne Parameter: die ganze Sammlung
-  if (!name) {
+  if (!name && !slug) {
     document.getElementById("list").hidden = false;
     document.title = "Videosammlung – Zitat des Tages";
     var grid = document.getElementById("grid");
     fetch(BASE + "videos.json").then(function (r) { return r.json(); }).then(function (list) {
       list.sort(function (a, b) { return (b.uploaded || "").localeCompare(a.uploaded || ""); });
+      var sl = slugs(list);
       list.forEach(function (v) {
         var file = v.key.replace(/^videos\//, "");
         var a = document.createElement("a");
-        a.className = "tile"; a.href = "?v=" + encodeURIComponent(file) + (v.uploaded ? "&u=" + encodeURIComponent(v.uploaded) : "");
+        a.className = "tile"; a.href = "?" + sl[v.key];
         var th = document.createElement("div"); th.className = "thumb";
         var vid = document.createElement("video");
         vid.muted = true; vid.preload = "metadata"; vid.setAttribute("playsinline", "");
@@ -188,6 +204,16 @@
     return;
   }
   document.getElementById("single").hidden = false;
+  if (slug) {
+    fetch(BASE + "videos.json").then(function (r) { return r.json(); }).then(function (list) {
+      var sl = slugs(list), hit = list.filter(function (v) { return sl[v.key] === slug; })[0];
+      if (!hit) { show("", ""); return; }
+      show(hit.key.replace(/^videos\//, ""), hit.uploaded || "");
+    }).catch(function () { show("", ""); });
+  } else {
+    show(name, ver, true);
+  }
+  function show(name, ver, shorten) {
   var video = document.getElementById("video");
   var ai = document.getElementById("ai");
   document.getElementById("info").addEventListener("click", function () { ai.showModal(); ai.scrollTop = 0; });
@@ -212,15 +238,20 @@
     document.getElementById("src-note").textContent = q.hinweis || "";
     document.getElementById("src").hidden = false;
   }).catch(function () {});
-  // Spaltenbreite aus dem Platz bis zum unteren Bildschirmrand: das ganze Video ohne Scrollen
+  // Spaltenbreite aus dem Platz bis zum unteren Bildschirmrand: das ganze Video ohne Scrollen.
+  // Die Höhe wird einmal gemessen; beim Scrollen blendet der Handy-Browser seine Leiste aus und die Höhe
+  // wächst – das Video soll dabei NICHT größer werden. Neu gerechnet wird nur, wenn sich die Breite ändert (Drehen).
   var box = document.getElementById("box"), stage = document.getElementById("stage");
-  function fit() {
+  var lastW = 0, baseH = 0;
+  function fit(force) {
+    var w = window.innerWidth;
     var vh = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+    if (force === true || w !== lastW || !baseH) { baseH = vh; lastW = w; } else { baseH = Math.min(baseH, vh); }
     var top = box.getBoundingClientRect().top + window.scrollY;
-    var h = Math.max(320, vh - top - 14);
+    var h = Math.max(320, baseH - top - 14);
     stage.style.setProperty("--vw", Math.floor(h * 9 / 16) + "px");
   }
-  fit();
+  fit(true);
   window.addEventListener("resize", fit);
   window.addEventListener("load", fit);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
@@ -232,6 +263,13 @@
   // Nur einfache Dateinamen zulassen – keine Pfade
   if (!name || name.indexOf("/") >= 0 || name.indexOf("\\") >= 0 || !/\.(mp4|webm|mov|m4v)$/i.test(name)) { missing(); return; }
   var title = name.replace(/\.[^.]+$/, "");
+  // Adresszeile auf den kurzen Link umstellen (alte, lange Links)
+  if (shorten && window.history && history.replaceState) {
+    history.replaceState(null, "", location.pathname + "?" + slugOf(title));
+    fetch(BASE + "videos.json").then(function (r) { return r.json(); }).then(function (list) {
+      var sl = slugs(list); if (sl["videos/" + name]) history.replaceState(null, "", location.pathname + "?" + sl["videos/" + name]);
+    }).catch(function () {});
+  }
   document.getElementById("title").textContent = title;
   document.title = title + " – Zitat des Tages";
   video.addEventListener("error", missing);
@@ -260,7 +298,7 @@
     var hit = list.filter(function (v) { return v.key === "videos/" + name; })[0];
     play(hit && hit.uploaded);
   }).catch(function () { play(""); });
-  return;
+  }
 })();
 </script>
 </body>
