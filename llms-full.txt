@@ -2,7 +2,7 @@
 
 > wortdestages.eu zeigt jeden Tag ein besonderes deutsches Wort (mit Bedeutung, Aussprache, Beispielsatz und Synonymen) und ein Zitat großer Köpfe (mit Herkunft und kurzer Erklärung). Dazu gibt es die kostenlosen Android-Apps „Wort des Tages“ und „Zitat des Tages“ – ohne Werbung, mit Erinnerung am Morgen, Favoriten, Quiz und Community.
 
-Sprache: Deutsch. Stand: 2026-12-13. Neue Inhalte erscheinen täglich um Mitternacht (deutsche Zeit).
+Sprache: Deutsch. Stand: 2026-12-14. Neue Inhalte erscheinen täglich um Mitternacht (deutsche Zeit).
 
 ## Seiten
 
@@ -23,6 +23,19 @@ Sprache: Deutsch. Stand: 2026-12-13. Neue Inhalte erscheinen täglich um Mittern
 
 ## Alle Wörter des Tages
 
+
+### Heimweh
+
+URL: https://wortdestages.eu/wort/heimweh/  
+Wort des Tages am: 2026-12-14
+
+**Was bedeutet „Heimweh“?** „Heimweh“ (Substantiv) bedeutet: Schmerzliche Sehnsucht nach dem Zuhause und vertrauten Menschen.
+
+**Wie spricht man „Heimweh“ aus?** „Heimweh“ spricht man [ˈhaɪ̯mˌveː] aus.
+
+**Wie verwendet man „Heimweh“ in einem Satz?** Zum Beispiel so: „In der Adventszeit bekam sie im Ausland jedes Jahr Heimweh.“
+
+**Welche Synonyme gibt es für „Heimweh“?** Ähnliche Wörter sind Sehnsucht und Heimatsehnsucht.
 
 ### Lichtblick
 
@@ -2363,6 +2376,15 @@ Wort des Tages am: 2026-06-12
 
 ## Alle Zitate des Tages
 
+
+### „Ich sehe oft um Mitternacht, wenn ich mein Werk getan und niemand mehr im Hause wacht, die Stern am Himmel an.“ – Matthias Claudius
+
+URL: https://wortdestages.eu/zitat/2026-12-14/  
+Zitat des Tages am: 2026-12-14
+
+**Von wem stammt das Zitat „Ich sehe oft um Mitternacht, wenn ich mein Werk getan und niemand mehr im Hause wacht, d …“?** Das Zitat stammt von Matthias Claudius (Die Sternseherin Lise · 1780).
+
+**Was bedeutet das Zitat?** Ein stiller Blick in den Winterhimmel nach getaner Arbeit.
 
 ### „Die Botschaft hör ich wohl, allein mir fehlt der Glaube.“ – Johann Wolfgang von Goethe
 

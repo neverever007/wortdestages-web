@@ -2,7 +2,7 @@
 
 > wortdestages.eu zeigt jeden Tag ein besonderes deutsches Wort (mit Bedeutung, Aussprache, Beispielsatz und Synonymen) und ein Zitat großer Köpfe (mit Herkunft und kurzer Erklärung). Dazu gibt es die kostenlosen Android-Apps „Wort des Tages“ und „Zitat des Tages“ – ohne Werbung, mit Erinnerung am Morgen, Favoriten, Quiz und Community.
 
-Sprache: Deutsch. Stand: 2026-12-13. Neue Inhalte erscheinen täglich um Mitternacht (deutsche Zeit).
+Sprache: Deutsch. Stand: 2026-12-14. Neue Inhalte erscheinen täglich um Mitternacht (deutsche Zeit).
 
 ## Seiten
 
@@ -22,6 +22,7 @@ Sprache: Deutsch. Stand: 2026-12-13. Neue Inhalte erscheinen täglich um Mittern
 
 ## Neueste Wörter
 
+- [Heimweh](https://wortdestages.eu/wort/heimweh/): Schmerzliche Sehnsucht nach dem Zuhause und vertrauten Menschen.
 - [Lichtblick](https://wortdestages.eu/wort/lichtblick/): Erfreulicher Moment oder Hoffnungsschimmer in einer trüben Zeit – passend zum Luciatag, dem Fest des Lichts.
 - [Nachsicht](https://wortdestages.eu/wort/nachsicht/): Verständnisvolle Bereitschaft, Fehler oder Schwächen anderer zu verzeihen.
 - [Weihrauch](https://wortdestages.eu/wort/weihrauch/): Duftendes Harz des Weihrauchbaums, das bei Gottesdiensten verbrannt wird; eine der Gaben der Weisen aus dem Morgenland.
@@ -81,10 +82,10 @@ Sprache: Deutsch. Stand: 2026-12-13. Neue Inhalte erscheinen täglich um Mittern
 - [Trugbild](https://wortdestages.eu/wort/trugbild/): Eine täuschende Erscheinung oder falsche Vorstellung.
 - [Doppelgänger](https://wortdestages.eu/wort/doppelgaenger/): Eine Person, die einer anderen äußerlich auffallend ähnlich sieht.
 - [Makaber](https://wortdestages.eu/wort/makaber/): Auf unheimliche oder geschmacklos wirkende Weise mit Tod und Schrecken verbunden.
-- [Morbidität](https://wortdestages.eu/wort/morbiditaet/): Eine von Krankheit, Verfall oder düsterer Vergänglichkeit geprägte Wirkung oder Haltung.
 
 ## Neueste Zitate
 
+- [„Ich sehe oft um Mitternacht, wenn ich mein Werk getan und niemand mehr im Hause wacht, die Stern am Himmel an.“ – Matthias Claudius](https://wortdestages.eu/zitat/2026-12-14/)
 - [„Die Botschaft hör ich wohl, allein mir fehlt der Glaube.“ – Johann Wolfgang von Goethe](https://wortdestages.eu/zitat/2026-12-13/)
 - [„Wie deine Gedanken beschaffen sind, so wird auch deine Seele werden; denn die Seele wird von den Gedanken gefärbt.“ – Marc Aurel](https://wortdestages.eu/zitat/2026-12-12/)
 - [„Der Mensch strebt nicht nach Glück; nur der Engländer tut das.“ – Friedrich Nietzsche](https://wortdestages.eu/zitat/2026-12-11/)
@@ -114,4 +115,3 @@ Sprache: Deutsch. Stand: 2026-12-13. Neue Inhalte erscheinen täglich um Mittern
 - [„Der Krieg ist der Vater aller Dinge.“ – Heraklit](https://wortdestages.eu/zitat/2026-11-17/)
 - [„Wer nichts als Chemie versteht, versteht auch die nicht recht.“ – Georg Christoph Lichtenberg](https://wortdestages.eu/zitat/2026-11-16/)
 - [„Kennst du das Land, wo die Zitronen blühn?“ – Johann Wolfgang von Goethe](https://wortdestages.eu/zitat/2026-11-15/)
-- [„Alle Menschen werden Brüder.“ – Friedrich Schiller](https://wortdestages.eu/zitat/2026-11-14/)
