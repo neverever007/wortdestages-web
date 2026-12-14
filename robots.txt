@@ -3,8 +3,8 @@
 
 User-agent: *
 Allow: /
-Disallow: /admin/
-Disallow: /konto/
+# /admin/ und /konto/ sind NICHT gesperrt, sondern tragen „noindex“ – nur so sieht Google das und nimmt sie
+# aus dem Index (eine Sperre hier führte zu „Indexiert, obwohl durch robots.txt-Datei blockiert“).
 
 # Ausdrücklich erlaubt: KI-Suche und Antwortmaschinen
 User-agent: GPTBot
@@ -21,8 +21,6 @@ User-agent: Bingbot
 User-agent: CCBot
 User-agent: meta-externalagent
 Allow: /
-Disallow: /admin/
-Disallow: /konto/
 
 Sitemap: https://wortdestages.eu/sitemap.xml
 # Überblick für Sprachmodelle: https://wortdestages.eu/llms.txt
