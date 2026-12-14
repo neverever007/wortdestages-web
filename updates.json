@@ -1,6 +1,29 @@
 [
   {
     "app": "zitat",
+    "version": "2.0.4",
+    "code": 31,
+    "datum": "2026-12-14",
+    "titel": "Neue Autoren und ruhiges Erkunden",
+    "punkte": [
+      "Neue Autoren: Homer, Leonardo da Vinci, Marco Polo, Alexander der Große, das Gilgamesch-Epos und Vergil – mit Bild, Titelbild, Ort auf der Karte und Zitaten",
+      "Erkunden: Der Bildschirm geht nicht mehr aus, solange du Videos schaust – auch nicht bei pausiertem Video",
+      "Autoren ohne Porträt zeigen jetzt ein passendes Symbol, z. B. eine Pyramide bei Ptahhotep oder einen Globus bei Strabon"
+    ]
+  },
+  {
+    "app": "wort",
+    "version": "2.0.9",
+    "code": 115,
+    "datum": "2026-12-14",
+    "titel": "Wörter übersetzen und neues Symbol",
+    "punkte": [
+      "Übersetzen: Ein Tipp auf das Übersetzen-Symbol zeigt das Wort mit Bedeutung und Beispiel in über 50 Sprachen – direkt auf dem Handy, ohne Server",
+      "Neues App-Symbol im Stil von Zitat des Tages"
+    ]
+  },
+  {
+    "app": "zitat",
     "version": "2.0.3",
     "code": 30,
     "datum": "2026-12-14",
