@@ -1499,7 +1499,14 @@
           .forEach((r) => out.push({ ...r, app: p, key: `${p}|${r.platform}|${r.post_id}`, n: Number(r.comments) || 0 }));
       } catch (e) { errors.push({ app: p, error: e.message }); }
     }));
-    return { rows: out, errors };
+    // Echte Kommentare mit Text (YouTube direkt über die API), Tabelle social_comments
+    const texts = [];
+    await Promise.all(Object.keys(PROJECTS).filter(loggedIn).map(async (p) => {
+      try { (await api(p, `social_comments?select=*&order=published_at.desc&limit=200`)).forEach((r) => texts.push({ ...r, app: r.app || p })); }
+      catch { /* Tabelle fehlt in dieser App noch */ }
+    }));
+    const direct = new Set(texts.map((t) => `${t.app}|${t.platform}`));
+    return { rows: out.filter((r) => !direct.has(`${r.app}|${r.platform}`)), texts, errors };
   }
   const socialNew = (r, seen) => seen ? Math.max(0, r.n - (seen[r.key] || 0)) : 0;
 
@@ -1509,7 +1516,8 @@
     const social = await fetchSocialComments();
     const sseen = socialSeen();
     const n = rows.filter((r) => !r.error && !r.is_me && r.created_at > seen).length
-      + social.rows.reduce((a, r) => a + socialNew(r, sseen), 0);
+      + social.rows.reduce((a, r) => a + socialNew(r, sseen), 0)
+      + social.texts.filter((t) => !t.is_mine && t.published_at > seen).length;
     const el = document.querySelector('[data-badge="comments"]');
     if (el) el.textContent = n ? String(n) : "";
   }
@@ -1527,12 +1535,23 @@
     const sseen = socialSeen();
     social.rows.forEach((r) => { r.neu = socialNew(r, sseen); });
     social.rows.sort((a, b) => (b.neu > 0) - (a.neu > 0) || String(b.sent_at || b.day).localeCompare(String(a.sent_at || a.day)));
-    const socialNeu = social.rows.reduce((a, r) => a + r.neu, 0);
-    const socialStand = social.rows.reduce((m, r) => (r.updated_at > m ? r.updated_at : m), "");
+    const textNeu = social.texts.filter((t) => !t.is_mine && t.published_at > seen);
+    const socialNeu = social.rows.reduce((a, r) => a + r.neu, 0) + textNeu.length;
+    const textHtml = social.texts.length ? `<div class="crows ctexts">${social.texts.slice(0, 60).map((t) => {
+      const neu = !t.is_mine && t.published_at > seen;
+      return `<a class="crow ctext${neu ? " is-new" : ""}${t.is_mine ? " is-me" : ""}" href="${esc(t.link)}" target="_blank" rel="noopener" title="Kommentar auf ${esc(PLATFORM_NAMES[t.platform] || t.platform)} öffnen">
+        <span class="c-app" title="${esc(PROJECTS[t.app]?.name || t.app)}"><span class="dot ${t.app}"></span></span>
+        <span class="c-pl">${esc(PLATFORM_NAMES[t.platform] || t.platform)}</span>
+        <span class="c-body"><span class="c-who">${neu ? `<i class="c-new"></i>` : ""}${t.is_mine ? "Du" : esc(t.author || "?")}${t.parent_id ? ` <span class="muted">· Antwort</span>` : ""}</span> ${esc(t.text || "")}
+          <span class="c-ctx">${esc(t.post_title || "")}</span></span>
+        <span class="c-day">${dateTime(t.published_at)}</span>
+        <span class="c-go">↗</span></a>`; }).join("")}</div>` : "";
+    const socialStand = [...social.rows, ...social.texts].reduce((m, r) => (r.updated_at > m ? r.updated_at : m), "");
     const socialHtml = `<h2 class="sec-title">Social Media</h2>
-      <p class="muted small sec-sub">Beiträge mit Kommentaren · Zahlen täglich aus Buffer${socialStand ? `, Stand ${dateTime(socialStand)}` : ""} · antworten direkt auf der Plattform</p>`
+      <p class="muted small sec-sub">Alle 2 Stunden aktualisiert${socialStand ? ` · Stand ${dateTime(socialStand)}` : ""} · Klick öffnet den Kommentar, dort antworten</p>`
       + social.errors.map((e) => `<div class="note-box">${esc(PROJECTS[e.app].name)}: ${esc(e.error)}</div>`).join("")
-      + (social.rows.length ? `<div class="crows">${social.rows.map((r) => {
+      + textHtml
+      + (social.rows.length ? `<p class="muted small sec-sub">Weitere Plattformen – nur Anzahl, Text über Buffer nicht abrufbar:</p><div class="crows">${social.rows.map((r) => {
         const inner = `
         <span class="c-app" title="${esc(PROJECTS[r.app].name)}"><span class="dot ${r.app}"></span></span>
         <span class="c-pl">${esc(PLATFORM_NAMES[r.platform] || r.platform)}</span>
@@ -1541,7 +1560,7 @@
         <span class="c-n">${r.neu ? `<i class="c-new" title="${fmt(r.neu)} neu seit dem letzten Besuch"></i>` : ""}${fmt(r.n)} ${r.n === 1 ? "Kommentar" : "Kommentare"}</span>
         <span class="c-go">${r.link ? "↗" : ""}</span>`;
         return r.link ? `<a class="crow${r.neu ? " is-new" : ""}" href="${esc(r.link)}" target="_blank" rel="noopener" title="Beitrag öffnen">${inner}</a>` : `<div class="crow">${inner}</div>`;
-      }).join("")}</div>` : `<p class="empty">Noch keine Kommentare auf Social Media.</p>`)
+      }).join("")}</div>` : (social.texts.length ? "" : `<p class="empty">Noch keine Kommentare auf Social Media.</p>`))
       + `<h2 class="sec-title">In den Apps</h2>`;
     const errors = all.filter((r) => r.error);
     const rows = all.filter((r) => !r.error).sort((a, b) => b.created_at.localeCompare(a.created_at));

@@ -254,3 +254,11 @@ a.crow:hover { background: var(--surface-2); }
 .pill { display: inline-block; font: 500 11px/1 var(--sans); border-radius: 999px; padding: 3px 8px; margin-left: 6px; background: var(--surface-2); color: var(--muted); }
 .pill.ok { color: var(--good); background: none; padding-left: 0; }
 .reply { display: grid; gap: 8px; }
+.ctexts { margin-bottom: 14px; }
+.crow.ctext { grid-template-columns: 14px 78px minmax(0, 1fr) auto 14px; align-items: start; }
+.c-body { min-width: 0; color: var(--soft); }
+.crow.is-new .c-body { color: var(--text); }
+.c-who { font-weight: 600; color: var(--text); margin-right: 4px; }
+.c-ctx { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.crow.is-me { opacity: .6; }
+@media (max-width: 640px) { .crow.ctext { grid-template-columns: 14px minmax(0, 1fr); } .crow.ctext .c-body { grid-column: 1 / 3; } }
