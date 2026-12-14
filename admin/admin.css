@@ -238,3 +238,4 @@ td.soc.dup a { color: inherit; }
 .pill.new { background: var(--zitat-strong); color: #fff; }
 .pill.ok { color: #2fae74; }
 .reply { display: grid; gap: 8px; }
+.sec-title { font-size: 17px; margin: 22px 0 6px; }

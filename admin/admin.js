@@ -1487,10 +1487,29 @@
     return out;
   }
 
+  // Social Media: Kommentarzahlen je Beitrag kommen täglich aus Buffer (Tabelle social_metrics).
+  // Die Texte selbst liefert Buffer nicht – deshalb Link zum Beitrag, „neu“ = Zahl gestiegen seit dem letzten Besuch.
+  const SOCIAL_SEEN = "wdt-admin-social-comments-seen";
+  const socialSeen = () => { try { return JSON.parse(localStorage.getItem(SOCIAL_SEEN)) || null; } catch { return null; } };
+  async function fetchSocialComments() {
+    const out = [], errors = [];
+    await Promise.all(Object.keys(PROJECTS).filter(loggedIn).map(async (p) => {
+      try {
+        (await api(p, `social_metrics?select=post_id,platform,day,sent_at,link,text_snippet,comments,updated_at&app=eq.${p}&comments=gt.0&order=day.desc`))
+          .forEach((r) => out.push({ ...r, app: p, key: `${p}|${r.platform}|${r.post_id}`, n: Number(r.comments) || 0 }));
+      } catch (e) { errors.push({ app: p, error: e.message }); }
+    }));
+    return { rows: out, errors };
+  }
+  const socialNew = (r, seen) => seen ? Math.max(0, r.n - (seen[r.key] || 0)) : 0;
+
   async function loadCommentBadge() {
     const seen = commentsSeen();
     const rows = await fetchComments(60);
-    const n = rows.filter((r) => !r.error && !r.is_me && r.created_at > seen).length;
+    const social = await fetchSocialComments();
+    const sseen = socialSeen();
+    const n = rows.filter((r) => !r.error && !r.is_me && r.created_at > seen).length
+      + social.rows.reduce((a, r) => a + socialNew(r, sseen), 0);
     const el = document.querySelector('[data-badge="comments"]');
     if (el) el.textContent = n ? String(n) : "";
   }
@@ -1504,7 +1523,24 @@
     const title = "Kommentare";
     view().innerHTML = head(title, "Beide Apps · neueste zuerst") + loading();
     const seen = commentsSeen();
-    const all = await fetchComments();
+    const [all, social] = await Promise.all([fetchComments(), fetchSocialComments()]);
+    const sseen = socialSeen();
+    social.rows.forEach((r) => { r.neu = socialNew(r, sseen); });
+    social.rows.sort((a, b) => (b.neu > 0) - (a.neu > 0) || String(b.sent_at || b.day).localeCompare(String(a.sent_at || a.day)));
+    const socialNeu = social.rows.reduce((a, r) => a + r.neu, 0);
+    const socialStand = social.rows.reduce((m, r) => (r.updated_at > m ? r.updated_at : m), "");
+    const socialHtml = `<h2 class="sec-title">Social Media</h2>
+      <p class="muted small">Alle Beiträge mit Kommentaren auf Instagram, Facebook, TikTok, Threads, X und Pinterest (über Buffer)${socialStand ? ` · Stand ${dateTime(socialStand)}` : ""}.
+      Die Zahlen werden einmal täglich geholt; den Text der Kommentare liefert Buffer nicht – ein Klick öffnet den Beitrag, dort kannst du antworten.</p>`
+      + social.errors.map((e) => `<div class="note-box">${esc(PROJECTS[e.app].name)}: ${esc(e.error)}</div>`).join("")
+      + (social.rows.length ? `<div class="list">${social.rows.map((r) => `
+      <article class="item comment${r.neu ? " is-new" : ""}">
+        <div class="meta"><span class="dot ${r.app}"></span> ${esc(PROJECTS[r.app].name)} · <span class="dot" style="background:${PLATFORM_COLOR[r.platform] || "#a1a1aa"}"></span>${esc(PLATFORM_NAMES[r.platform] || r.platform)} · gepostet ${r.day ? shortDay(r.day) : "–"}
+          <span class="pill">💬 ${fmt(r.n)}</span>${r.neu ? `<b class="pill new">+${fmt(r.neu)} neu</b>` : ""}</div>
+        <div class="body">${esc((r.text_snippet || "").slice(0, 200))}${(r.text_snippet || "").length > 200 ? "…" : ""}</div>
+        <div class="actions">${r.link ? `<a class="btn small primary" href="${esc(r.link)}" target="_blank" rel="noopener">Beitrag öffnen & antworten ↗</a>` : `<span class="muted small">Kein Link vorhanden</span>`}</div>
+      </article>`).join("")}</div>` : `<p class="empty">Noch keine Kommentare auf Social Media.</p>`)
+      + `<h2 class="sec-title">In den Apps</h2>`;
     const errors = all.filter((r) => r.error);
     const rows = all.filter((r) => !r.error).sort((a, b) => b.created_at.localeCompare(a.created_at));
     // Beantwortet = nach dem Kommentar hat das Admin-Konto am selben Ziel geschrieben
@@ -1521,7 +1557,9 @@
       if (r.kind === "author") return `👤 Autorenseite <b>${esc(r.target_label)}</b> (Austausch)`;
       return `💬 Beitrag von <b>${esc(r.target_owner || "?")}</b>: <span class="quote-ctx">„${esc(r.target_label)}${r.target_label.length >= 160 ? "…" : ""}“</span>`;
     };
-    view().innerHTML = head(title, `${rows.length} Kommentare · ${fresh ? `<b>${fresh} neu</b>` : "nichts Neues"} seit dem letzten Besuch`)
+    const neuGesamt = fresh + socialNeu;
+    view().innerHTML = head(title, `Social Media & Apps · ${neuGesamt ? `<b>${neuGesamt} neu</b>` : "nichts Neues"} seit dem letzten Besuch`)
+      + socialHtml
       + errors.map((e) => `<div class="note-box">${esc(PROJECTS[e.app].name)}: ${esc(e.error)}</div>`).join("")
       + (rows.length ? `<div class="list">${rows.map((r, i) => {
         const isNew = !r.is_me && r.created_at > seen;
@@ -1535,8 +1573,9 @@
         ${r.is_me ? "" : `<div class="actions"><button class="btn small" data-reply>Antworten</button></div>
         <form class="reply" hidden><textarea maxlength="500" placeholder="Antwort an ${esc(r.user_name || "")} …" required></textarea>
           <div class="actions"><button class="btn small primary" type="submit">Senden</button><button class="btn small ghost" type="button" data-cancel>Abbrechen</button></div></form>`}
-      </article>`; }).join("")}</div>` : `<p class="empty">Noch keine Kommentare.</p>`);
+      </article>`; }).join("")}</div>` : `<p class="empty">Noch keine Kommentare in den Apps.</p>`);
     localStorage.setItem(COMMENTS_SEEN, new Date().toISOString());
+    if (!social.errors.length) localStorage.setItem(SOCIAL_SEEN, JSON.stringify(Object.fromEntries(social.rows.map((r) => [r.key, r.n]))));
     const badge = document.querySelector('[data-badge="comments"]'); if (badge) badge.textContent = "";
     view().querySelectorAll(".item.comment").forEach((el) => {
       const r = rows[Number(el.dataset.i)];
