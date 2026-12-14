@@ -1530,16 +1530,18 @@
     const socialNeu = social.rows.reduce((a, r) => a + r.neu, 0);
     const socialStand = social.rows.reduce((m, r) => (r.updated_at > m ? r.updated_at : m), "");
     const socialHtml = `<h2 class="sec-title">Social Media</h2>
-      <p class="muted small">Alle Beiträge mit Kommentaren auf Instagram, Facebook, TikTok, Threads, X und Pinterest (über Buffer)${socialStand ? ` · Stand ${dateTime(socialStand)}` : ""}.
-      Die Zahlen werden einmal täglich geholt; den Text der Kommentare liefert Buffer nicht – ein Klick öffnet den Beitrag, dort kannst du antworten.</p>`
+      <p class="muted small sec-sub">Beiträge mit Kommentaren · Zahlen täglich aus Buffer${socialStand ? `, Stand ${dateTime(socialStand)}` : ""} · antworten direkt auf der Plattform</p>`
       + social.errors.map((e) => `<div class="note-box">${esc(PROJECTS[e.app].name)}: ${esc(e.error)}</div>`).join("")
-      + (social.rows.length ? `<div class="list">${social.rows.map((r) => `
-      <article class="item comment${r.neu ? " is-new" : ""}">
-        <div class="meta"><span class="dot ${r.app}"></span> ${esc(PROJECTS[r.app].name)} · <span class="dot" style="background:${PLATFORM_COLOR[r.platform] || "#a1a1aa"}"></span>${esc(PLATFORM_NAMES[r.platform] || r.platform)} · gepostet ${r.day ? shortDay(r.day) : "–"}
-          <span class="pill">💬 ${fmt(r.n)}</span>${r.neu ? `<b class="pill new">+${fmt(r.neu)} neu</b>` : ""}</div>
-        <div class="body">${esc((r.text_snippet || "").slice(0, 200))}${(r.text_snippet || "").length > 200 ? "…" : ""}</div>
-        <div class="actions">${r.link ? `<a class="btn small primary" href="${esc(r.link)}" target="_blank" rel="noopener">Beitrag öffnen & antworten ↗</a>` : `<span class="muted small">Kein Link vorhanden</span>`}</div>
-      </article>`).join("")}</div>` : `<p class="empty">Noch keine Kommentare auf Social Media.</p>`)
+      + (social.rows.length ? `<div class="crows">${social.rows.map((r) => {
+        const inner = `
+        <span class="c-app" title="${esc(PROJECTS[r.app].name)}"><span class="dot ${r.app}"></span></span>
+        <span class="c-pl">${esc(PLATFORM_NAMES[r.platform] || r.platform)}</span>
+        <span class="c-text">${esc(r.text_snippet || "–")}</span>
+        <span class="c-day">${r.day ? shortDay(r.day) : ""}</span>
+        <span class="c-n">${r.neu ? `<i class="c-new" title="${fmt(r.neu)} neu seit dem letzten Besuch"></i>` : ""}${fmt(r.n)} ${r.n === 1 ? "Kommentar" : "Kommentare"}</span>
+        <span class="c-go">${r.link ? "↗" : ""}</span>`;
+        return r.link ? `<a class="crow${r.neu ? " is-new" : ""}" href="${esc(r.link)}" target="_blank" rel="noopener" title="Beitrag öffnen">${inner}</a>` : `<div class="crow">${inner}</div>`;
+      }).join("")}</div>` : `<p class="empty">Noch keine Kommentare auf Social Media.</p>`)
       + `<h2 class="sec-title">In den Apps</h2>`;
     const errors = all.filter((r) => r.error);
     const rows = all.filter((r) => !r.error).sort((a, b) => b.created_at.localeCompare(a.created_at));
@@ -1567,10 +1569,10 @@
         return `
       <article class="item comment${isNew ? " is-new" : ""}${r.is_me ? " is-me" : ""}" data-i="${i}">
         <div class="meta"><span class="dot ${r.app}"></span> ${esc(PROJECTS[r.app].name)} · ${kindLabel(r)} · ${dateTime(r.created_at)}
-          ${isNew ? `<b class="pill new">Neu</b>` : ""}${answered ? `<span class="pill ok">✓ beantwortet</span>` : ""}${r.parent_id ? `<span class="pill">Antwort</span>` : ""}</div>
+          ${isNew ? `<i class="c-new" title="Neu seit dem letzten Besuch"></i>` : ""}${answered ? `<span class="pill ok">✓ beantwortet</span>` : ""}${r.parent_id ? `<span class="pill">Antwort</span>` : ""}</div>
         <div class="meta">${context(r)}</div>
         <div class="body"><b>${r.is_me ? "Du" : esc(r.user_name || "?")}:</b> ${esc(r.text)}</div>
-        ${r.is_me ? "" : `<div class="actions"><button class="btn small" data-reply>Antworten</button></div>
+        ${r.is_me ? "" : `<div class="actions"><button class="btn small ghost" data-reply>Antworten</button></div>
         <form class="reply" hidden><textarea maxlength="500" placeholder="Antwort an ${esc(r.user_name || "")} …" required></textarea>
           <div class="actions"><button class="btn small primary" type="submit">Senden</button><button class="btn small ghost" type="button" data-cancel>Abbrechen</button></div></form>`}
       </article>`; }).join("")}</div>` : `<p class="empty">Noch keine Kommentare in den Apps.</p>`);
