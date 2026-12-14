@@ -227,3 +227,14 @@ td.soc.dup a { color: inherit; }
 .ms-app { display: block; color: var(--muted); font-size: 12.5px; margin-top: 2px; }
 .ms-body p { margin: 8px 0 0; color: var(--soft); font-size: 14px; line-height: 1.45; white-space: pre-wrap; }
 @media (max-width: 560px) { .ms-row { grid-template-columns: 1fr; gap: 4px; } }
+
+/* Kommentare */
+.item.comment.is-new { border-color: var(--zitat-strong); box-shadow: 0 0 0 1px var(--zitat-strong) inset; }
+.item.comment.is-me { opacity: .7; }
+.item.comment .dot { display: inline-block; vertical-align: middle; }
+.item.comment .quote-ctx { font-style: italic; }
+.item.comment a { color: inherit; }
+.pill { display: inline-block; font: 600 11px/1 var(--sans); border-radius: 999px; padding: 3px 8px; margin-left: 6px; background: var(--surface-2); color: var(--muted); }
+.pill.new { background: var(--zitat-strong); color: #fff; }
+.pill.ok { color: #2fae74; }
+.reply { display: grid; gap: 8px; }

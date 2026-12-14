@@ -1470,10 +1470,105 @@
     barChart("web-days", days.map((d) => shortDay(d.day)), days.map((d) => Number(d.views || 0)), c, "Aufrufe");
   }
 
+
+  // ---------------------------------------------------------------- Kommentare (beide Apps)
+  // Neueste Kommentare an Beiträgen, Videos und Autoren. „Neu“ = seit dem letzten Besuch dieser Seite
+  // (auf diesem Gerät gemerkt). Antworten gehen direkt unter dem Admin-Konto der jeweiligen App raus.
+
+  const COMMENTS_SEEN = "wdt-admin-comments-seen";
+  const commentsSeen = () => localStorage.getItem(COMMENTS_SEEN) || "1970-01-01T00:00:00Z";
+
+  async function fetchComments(limit = 150) {
+    const out = [];
+    await Promise.all(Object.keys(PROJECTS).filter(loggedIn).map(async (p) => {
+      try { (await rpc(p, "admin_comments", { p_limit: limit })).forEach((r) => out.push({ ...r, app: p })); }
+      catch (e) { out.push({ app: p, error: e.message }); }
+    }));
+    return out;
+  }
+
+  async function loadCommentBadge() {
+    const seen = commentsSeen();
+    const rows = await fetchComments(60);
+    const n = rows.filter((r) => !r.error && !r.is_me && r.created_at > seen).length;
+    const el = document.querySelector('[data-badge="comments"]');
+    if (el) el.textContent = n ? String(n) : "";
+  }
+
+  // Kurzname eines Videos wie auf wortdestages.eu/video/ (Teil vor „–“, ohne Umlaute)
+  const videoSlug = (t) => t.split(" – ")[0].toLowerCase()
+    .replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss")
+    .normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+  async function renderComments() {
+    const title = "Kommentare";
+    view().innerHTML = head(title, "Beide Apps · neueste zuerst") + loading();
+    const seen = commentsSeen();
+    const all = await fetchComments();
+    const errors = all.filter((r) => r.error);
+    const rows = all.filter((r) => !r.error).sort((a, b) => b.created_at.localeCompare(a.created_at));
+    // Beantwortet = nach dem Kommentar hat das Admin-Konto am selben Ziel geschrieben
+    const key = (r) => `${r.app}|${r.kind}|${r.target}`;
+    const lastMine = {};
+    rows.filter((r) => r.is_me).forEach((r) => { if (!lastMine[key(r)] || r.created_at > lastMine[key(r)]) lastMine[key(r)] = r.created_at; });
+    const fresh = rows.filter((r) => !r.is_me && r.created_at > seen).length;
+    const kindLabel = (r) => r.kind === "video" ? "Video" : r.kind === "author" ? "Autor" : "Beitrag";
+    const context = (r) => {
+      if (r.kind === "video") {
+        const t = r.target_label.replace(/^videos\//, "").replace(/\.[^.]+$/, "");
+        return `🎬 <a href="https://wortdestages.eu/video/?${videoSlug(t)}" target="_blank" rel="noopener">${esc(t)} ↗</a>`;
+      }
+      if (r.kind === "author") return `👤 Autorenseite <b>${esc(r.target_label)}</b> (Austausch)`;
+      return `💬 Beitrag von <b>${esc(r.target_owner || "?")}</b>: <span class="quote-ctx">„${esc(r.target_label)}${r.target_label.length >= 160 ? "…" : ""}“</span>`;
+    };
+    view().innerHTML = head(title, `${rows.length} Kommentare · ${fresh ? `<b>${fresh} neu</b>` : "nichts Neues"} seit dem letzten Besuch`)
+      + errors.map((e) => `<div class="note-box">${esc(PROJECTS[e.app].name)}: ${esc(e.error)}</div>`).join("")
+      + (rows.length ? `<div class="list">${rows.map((r, i) => {
+        const isNew = !r.is_me && r.created_at > seen;
+        const answered = !r.is_me && lastMine[key(r)] > r.created_at;
+        return `
+      <article class="item comment${isNew ? " is-new" : ""}${r.is_me ? " is-me" : ""}" data-i="${i}">
+        <div class="meta"><span class="dot ${r.app}"></span> ${esc(PROJECTS[r.app].name)} · ${kindLabel(r)} · ${dateTime(r.created_at)}
+          ${isNew ? `<b class="pill new">Neu</b>` : ""}${answered ? `<span class="pill ok">✓ beantwortet</span>` : ""}${r.parent_id ? `<span class="pill">Antwort</span>` : ""}</div>
+        <div class="meta">${context(r)}</div>
+        <div class="body"><b>${r.is_me ? "Du" : esc(r.user_name || "?")}:</b> ${esc(r.text)}</div>
+        ${r.is_me ? "" : `<div class="actions"><button class="btn small" data-reply>Antworten</button></div>
+        <form class="reply" hidden><textarea maxlength="500" placeholder="Antwort an ${esc(r.user_name || "")} …" required></textarea>
+          <div class="actions"><button class="btn small primary" type="submit">Senden</button><button class="btn small ghost" type="button" data-cancel>Abbrechen</button></div></form>`}
+      </article>`; }).join("")}</div>` : `<p class="empty">Noch keine Kommentare.</p>`);
+    localStorage.setItem(COMMENTS_SEEN, new Date().toISOString());
+    const badge = document.querySelector('[data-badge="comments"]'); if (badge) badge.textContent = "";
+    view().querySelectorAll(".item.comment").forEach((el) => {
+      const r = rows[Number(el.dataset.i)];
+      const form = el.querySelector("form.reply");
+      if (!form) return;
+      const ta = form.querySelector("textarea");
+      el.querySelector("[data-reply]").onclick = () => {
+        form.hidden = false;
+        if (!ta.value && r.user_name && r.kind === "post") ta.value = `@${r.user_name} `;
+        ta.focus();
+      };
+      form.querySelector("[data-cancel]").onclick = () => { form.hidden = true; };
+      form.onsubmit = async (ev) => {
+        ev.preventDefault();
+        const text = ta.value.trim(); if (!text) return;
+        form.querySelectorAll("button").forEach((b) => { b.disabled = true; });
+        try {
+          if (r.kind === "video") await rpc(r.app, "add_video_comment", { p_video: r.target, p_text: text, p_parent: r.parent_id || r.id });
+          else if (r.kind === "author") await rpc(r.app, "add_author_comment", { p_author: r.target, p_text: text, p_parent: r.parent_id || r.id });
+          else await rpc(r.app, "add_comment", { p_post: Number(r.target), p_text: text });
+          toast("Antwort gesendet");
+          await renderComments();
+        } catch (e) { toast(e.message, true); form.querySelectorAll("button").forEach((b) => { b.disabled = false; }); }
+      };
+    });
+  }
+
   // ---------------------------------------------------------------- Navigation
 
   const ROUTES = {
     overview: [null, renderOverview],
+    comments: [null, renderComments],
     milestones: ["zitat", renderMilestones],
     "social-all": [null, renderSocialAll],
     website: ["zitat", renderWebsite],
@@ -1518,6 +1613,7 @@
     route();
     loadStats("zitat");
     loadStats("wort");
+    loadCommentBadge().catch(() => {});
   }
 
   function showLogin(msg = "") {
@@ -1572,6 +1668,7 @@
   $("#refresh").addEventListener("click", async () => {
     stats.zitat = stats.wort = null;
     await route();
+    loadCommentBadge().catch(() => {});
     toast("Aktualisiert");
   });
 
