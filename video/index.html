@@ -163,7 +163,9 @@
   var ver = qs.get("u") || "";
   function ask(u) { return u ? "?v=" + encodeURIComponent(u) : ""; }
   // Vorschaubild eines Videos (vorschau/<Titel>.jpg, erzeugt von medien/vorschaubilder.py beim Hochladen)
-  function poster(file, u) { return BASE + "vorschau/" + encodeURIComponent(file.replace(/\.[^.]+$/, "")) + ".jpg" + ask(u); }
+  // POSTER_STAND erhöhen, wenn Vorschaubilder neu gestaltet wurden (sonst zeigen Browser bis zu einen Tag die alten)
+  var POSTER_STAND = 2;
+  function poster(file, u) { return BASE + "vorschau/" + encodeURIComponent(file.replace(/\.[^.]+$/, "")) + ".jpg" + (ask(u) || "?") + "&p=" + POSTER_STAND; }
   // Aufrufe je Video (anonym gezählt, siehe zaehler.js)
   function viewsText(n) { return n.toLocaleString("de-DE") + (n === 1 ? " Aufruf" : " Aufrufe"); }
   var viewsReq = (window.wdtRpc ? window.wdtRpc("video_views") : Promise.resolve([])).then(function (rows) {
