@@ -2,7 +2,7 @@
 
 > wortdestages.eu zeigt jeden Tag ein besonderes deutsches Wort (mit Bedeutung, Aussprache, Beispielsatz und Synonymen) und ein Zitat großer Köpfe (mit Herkunft und kurzer Erklärung). Dazu gibt es die kostenlosen Android-Apps „Wort des Tages“ und „Zitat des Tages“ – ohne Werbung, mit Erinnerung am Morgen, Favoriten, Quiz und Community.
 
-Sprache: Deutsch. Stand: 2026-12-14. Neue Inhalte erscheinen täglich um Mitternacht (deutsche Zeit).
+Sprache: Deutsch. Stand: 2026-12-15. Neue Inhalte erscheinen täglich um Mitternacht (deutsche Zeit).
 
 ## Seiten
 
@@ -23,6 +23,19 @@ Sprache: Deutsch. Stand: 2026-12-14. Neue Inhalte erscheinen täglich um Mittern
 
 ## Alle Wörter des Tages
 
+
+### Bratapfel
+
+URL: https://wortdestages.eu/wort/bratapfel/  
+Wort des Tages am: 2026-12-15
+
+**Was bedeutet „Bratapfel“?** „Bratapfel“ (Substantiv) bedeutet: Im Ofen gebackener Apfel, oft mit Nüssen, Rosinen und Zimt gefüllt – ein Klassiker der Winterzeit.
+
+**Wie spricht man „Bratapfel“ aus?** „Bratapfel“ spricht man [ˈbʁaːtˌʔapfl̩] aus.
+
+**Wie verwendet man „Bratapfel“ in einem Satz?** Zum Beispiel so: „Der Duft von Bratäpfeln zog durch das ganze Haus.“
+
+**Welche Synonyme gibt es für „Bratapfel“?** Ähnliche Wörter sind Ofenapfel und Backapfel.
 
 ### Heimweh
 
@@ -2376,6 +2389,15 @@ Wort des Tages am: 2026-06-12
 
 ## Alle Zitate des Tages
 
+
+### „Ein jeder Engel ist schrecklich.“ – Rainer Maria Rilke
+
+URL: https://wortdestages.eu/zitat/2026-12-15/  
+Zitat des Tages am: 2026-12-15
+
+**Von wem stammt das Zitat „Ein jeder Engel ist schrecklich.“?** Das Zitat stammt von Rainer Maria Rilke (Duineser Elegien · 1923).
+
+**Was bedeutet das Zitat?** Das Erhabene übersteigt den Menschen so sehr, dass es ihn erschreckt.
 
 ### „Ich sehe oft um Mitternacht, wenn ich mein Werk getan und niemand mehr im Hause wacht, die Stern am Himmel an.“ – Matthias Claudius
 
