@@ -1,6 +1,17 @@
 [
   {
     "app": "zitat",
+    "version": "2.0.5",
+    "code": 32,
+    "datum": "2026-12-15",
+    "titel": "Erkunden läuft wieder rund",
+    "punkte": [
+      "Erkunden: Kein schwarzes Bild und kein Standbild mehr, wenn neue Videos hinzukommen – Bild und Ton gehören immer zum selben Video",
+      "Erkunden: Ausgetauschte Videos werden sauber neu geladen statt mit der alten Fassung vermischt"
+    ]
+  },
+  {
+    "app": "zitat",
     "version": "2.0.4",
     "code": 31,
     "datum": "2026-12-14",
