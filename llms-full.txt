@@ -2,7 +2,7 @@
 
 > wortdestages.eu zeigt jeden Tag ein besonderes deutsches Wort (mit Bedeutung, Aussprache, Beispielsatz und Synonymen) und ein Zitat großer Köpfe (mit Herkunft und kurzer Erklärung). Dazu gibt es die kostenlosen Android-Apps „Wort des Tages“ und „Zitat des Tages“ – ohne Werbung, mit Erinnerung am Morgen, Favoriten, Quiz und Community.
 
-Sprache: Deutsch. Stand: 2026-12-15. Neue Inhalte erscheinen täglich um Mitternacht (deutsche Zeit).
+Sprache: Deutsch. Stand: 2026-12-16. Neue Inhalte erscheinen täglich um Mitternacht (deutsche Zeit).
 
 ## Seiten
 
@@ -23,6 +23,19 @@ Sprache: Deutsch. Stand: 2026-12-15. Neue Inhalte erscheinen täglich um Mittern
 
 ## Alle Wörter des Tages
 
+
+### Klausur
+
+URL: https://wortdestages.eu/wort/klausur/  
+Wort des Tages am: 2026-12-16
+
+**Was bedeutet „Klausur“?** „Klausur“ (Substantiv) bedeutet: Abgeschiedenheit, Rückzug zum ungestörten Nachdenken; auch der abgeschlossene Bereich eines Klosters oder eine Prüfung.
+
+**Wie spricht man „Klausur“ aus?** „Klausur“ spricht man [klaʊ̯ˈzuːɐ̯] aus.
+
+**Wie verwendet man „Klausur“ in einem Satz?** Zum Beispiel so: „Vor dem Jahreswechsel ging er für zwei Tage in Klausur, um Bilanz zu ziehen.“
+
+**Welche Synonyme gibt es für „Klausur“?** Ähnliche Wörter sind Abgeschiedenheit und Rückzug.
 
 ### Bratapfel
 
@@ -2389,6 +2402,15 @@ Wort des Tages am: 2026-06-12
 
 ## Alle Zitate des Tages
 
+
+### „Morgen kommt der Weihnachtsmann, kommt mit seinen Gaben.“ – August Heinrich Hoffmann von Fallersleben
+
+URL: https://wortdestages.eu/zitat/2026-12-16/  
+Zitat des Tages am: 2026-12-16
+
+**Von wem stammt das Zitat „Morgen kommt der Weihnachtsmann, kommt mit seinen Gaben.“?** Das Zitat stammt von August Heinrich Hoffmann von Fallersleben (Der Traum (Kinderlied) · 1835).
+
+**Was bedeutet das Zitat?** Das bekannte Kinderlied voller Vorfreude auf Weihnachten.
 
 ### „Ein jeder Engel ist schrecklich.“ – Rainer Maria Rilke
 

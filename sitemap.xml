@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://wortdestages.eu/</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://wortdestages.eu/wort/</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://wortdestages.eu/zitat/</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://wortdestages.eu/archiv.html</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://wortdestages.eu/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://wortdestages.eu/wort/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://wortdestages.eu/zitat/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://wortdestages.eu/archiv.html</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://wortdestages.eu/video/</loc></url>
   <url><loc>https://wortdestages.eu/apps.html</loc></url>
   <url><loc>https://wortdestages.eu/faq.html</loc></url>
@@ -85,6 +85,7 @@
   <url><loc>https://wortdestages.eu/wort/kapriole/</loc><lastmod>2026-08-26</lastmod></url>
   <url><loc>https://wortdestages.eu/wort/kinkerlitzchen/</loc><lastmod>2026-08-14</lastmod></url>
   <url><loc>https://wortdestages.eu/wort/klandestin/</loc><lastmod>2026-07-16</lastmod></url>
+  <url><loc>https://wortdestages.eu/wort/klausur/</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://wortdestages.eu/wort/kleinod/</loc><lastmod>2026-07-03</lastmod></url>
   <url><loc>https://wortdestages.eu/wort/kniff/</loc><lastmod>2026-08-23</lastmod></url>
   <url><loc>https://wortdestages.eu/wort/kokolores/</loc><lastmod>2026-06-22</lastmod></url>
@@ -268,4 +269,5 @@
   <url><loc>https://wortdestages.eu/zitat/2026-12-13/</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://wortdestages.eu/zitat/2026-12-14/</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://wortdestages.eu/zitat/2026-12-15/</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://wortdestages.eu/zitat/2026-12-16/</loc><lastmod>2026-12-16</lastmod></url>
 </urlset>
