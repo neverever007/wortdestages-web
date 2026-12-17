@@ -2,7 +2,7 @@
 
 > wortdestages.eu zeigt jeden Tag ein besonderes deutsches Wort (mit Bedeutung, Aussprache, Beispielsatz und Synonymen) und ein Zitat großer Köpfe (mit Herkunft und kurzer Erklärung). Dazu gibt es die kostenlosen Android-Apps „Wort des Tages“ und „Zitat des Tages“ – ohne Werbung, mit Erinnerung am Morgen, Favoriten, Quiz und Community.
 
-Sprache: Deutsch. Stand: 2026-12-16. Neue Inhalte erscheinen täglich um Mitternacht (deutsche Zeit).
+Sprache: Deutsch. Stand: 2026-12-17. Neue Inhalte erscheinen täglich um Mitternacht (deutsche Zeit).
 
 ## Seiten
 
@@ -22,6 +22,7 @@ Sprache: Deutsch. Stand: 2026-12-16. Neue Inhalte erscheinen täglich um Mittern
 
 ## Neueste Wörter
 
+- [weltgewandt](https://wortdestages.eu/wort/weltgewandt/): Sicher, gewandt und erfahren im Umgang mit Menschen und unterschiedlichen Situationen.
 - [Klausur](https://wortdestages.eu/wort/klausur/): Abgeschiedenheit, Rückzug zum ungestörten Nachdenken; auch der abgeschlossene Bereich eines Klosters oder eine Prüfung.
 - [Bratapfel](https://wortdestages.eu/wort/bratapfel/): Im Ofen gebackener Apfel, oft mit Nüssen, Rosinen und Zimt gefüllt – ein Klassiker der Winterzeit.
 - [Heimweh](https://wortdestages.eu/wort/heimweh/): Schmerzliche Sehnsucht nach dem Zuhause und vertrauten Menschen.
@@ -81,10 +82,10 @@ Sprache: Deutsch. Stand: 2026-12-16. Neue Inhalte erscheinen täglich um Mittern
 - [Apodiktisch](https://wortdestages.eu/wort/apodiktisch/): So bestimmt formuliert, als sei eine Aussage zweifelsfrei und ohne Widerspruch gültig.
 - [Sakrosankt](https://wortdestages.eu/wort/sakrosankt/): Unantastbar, heilig oder über jede Kritik erhaben.
 - [Phantasmagorie](https://wortdestages.eu/wort/phantasmagorie/): Eine verwirrende Folge fantastischer, traumhafter oder gespenstischer Bilder.
-- [Trugbild](https://wortdestages.eu/wort/trugbild/): Eine täuschende Erscheinung oder falsche Vorstellung.
 
 ## Neueste Zitate
 
+- [„Freude, schöner Götterfunken, Tochter aus Elysium.“ – Friedrich Schiller](https://wortdestages.eu/zitat/2026-12-17/)
 - [„Morgen kommt der Weihnachtsmann, kommt mit seinen Gaben.“ – August Heinrich Hoffmann von Fallersleben](https://wortdestages.eu/zitat/2026-12-16/)
 - [„Ein jeder Engel ist schrecklich.“ – Rainer Maria Rilke](https://wortdestages.eu/zitat/2026-12-15/)
 - [„Ich sehe oft um Mitternacht, wenn ich mein Werk getan und niemand mehr im Hause wacht, die Stern am Himmel an.“ – Matthias Claudius](https://wortdestages.eu/zitat/2026-12-14/)
@@ -114,4 +115,3 @@ Sprache: Deutsch. Stand: 2026-12-16. Neue Inhalte erscheinen täglich um Mittern
 - [„Sprich nie unter anderthalb Stunden, sonst lohnt es gar nicht erst anzufangen.“ – Kurt Tucholsky](https://wortdestages.eu/zitat/2026-11-20/)
 - [„Wir haben nicht zu wenig Zeit, sondern wir verschwenden viel.“ – Seneca](https://wortdestages.eu/zitat/2026-11-19/)
 - [„Wer immer strebend sich bemüht, den können wir erlösen.“ – Johann Wolfgang von Goethe](https://wortdestages.eu/zitat/2026-11-18/)
-- [„Der Krieg ist der Vater aller Dinge.“ – Heraklit](https://wortdestages.eu/zitat/2026-11-17/)

@@ -2,7 +2,7 @@
 
 > wortdestages.eu zeigt jeden Tag ein besonderes deutsches Wort (mit Bedeutung, Aussprache, Beispielsatz und Synonymen) und ein Zitat großer Köpfe (mit Herkunft und kurzer Erklärung). Dazu gibt es die kostenlosen Android-Apps „Wort des Tages“ und „Zitat des Tages“ – ohne Werbung, mit Erinnerung am Morgen, Favoriten, Quiz und Community.
 
-Sprache: Deutsch. Stand: 2026-12-16. Neue Inhalte erscheinen täglich um Mitternacht (deutsche Zeit).
+Sprache: Deutsch. Stand: 2026-12-17. Neue Inhalte erscheinen täglich um Mitternacht (deutsche Zeit).
 
 ## Seiten
 
@@ -23,6 +23,19 @@ Sprache: Deutsch. Stand: 2026-12-16. Neue Inhalte erscheinen täglich um Mittern
 
 ## Alle Wörter des Tages
 
+
+### weltgewandt
+
+URL: https://wortdestages.eu/wort/weltgewandt/  
+Wort des Tages am: 2026-12-17
+
+**Was bedeutet „weltgewandt“?** „weltgewandt“ (Adjektiv) bedeutet: Sicher, gewandt und erfahren im Umgang mit Menschen und unterschiedlichen Situationen.
+
+**Wie spricht man „weltgewandt“ aus?** „weltgewandt“ spricht man [ˈvɛltɡəˌvant] aus.
+
+**Wie verwendet man „weltgewandt“ in einem Satz?** Zum Beispiel so: „Die weltgewandte Gastgeberin fand für jeden Gast das passende Gesprächsthema.“
+
+**Welche Synonyme gibt es für „weltgewandt“?** Ähnliche Wörter sind weltmännisch und souverän.
 
 ### Klausur
 
@@ -2402,6 +2415,15 @@ Wort des Tages am: 2026-06-12
 
 ## Alle Zitate des Tages
 
+
+### „Freude, schöner Götterfunken, Tochter aus Elysium.“ – Friedrich Schiller
+
+URL: https://wortdestages.eu/zitat/2026-12-17/  
+Zitat des Tages am: 2026-12-17
+
+**Von wem stammt das Zitat „Freude, schöner Götterfunken, Tochter aus Elysium.“?** Das Zitat stammt von Friedrich Schiller (An die Freude · 1786).
+
+**Was bedeutet das Zitat?** Schillers Ode, von Beethoven in der 9. Sinfonie vertont – heute die Europahymne.
 
 ### „Morgen kommt der Weihnachtsmann, kommt mit seinen Gaben.“ – August Heinrich Hoffmann von Fallersleben
 
