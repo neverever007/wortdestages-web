@@ -963,7 +963,9 @@
     zitat: ["instagram", "facebook", "tiktok", "youtube", "threads", "x"],
     wort: ["youtube", "tiktok", "instagram", "facebook", "pinterest", "threads", "x"],
   };
-  const PLATFORM_NAMES = { instagram: "Instagram", facebook: "Facebook", tiktok: "TikTok", youtube: "YouTube", threads: "Threads", x: "X", pinterest: "Pinterest" };
+  const PLATFORM_NAMES = { instagram: "Instagram", facebook: "Facebook", tiktok: "TikTok", youtube: "YouTube", threads: "Threads", x: "X", pinterest: "Pinterest", "tiktok-videos": "TikTok-Videos" };
+  // Plattformen, die nicht täglich gepostet werden (z. B. App-Videos auf @zdt.social) – nicht in der Tages-Historie
+  const NOT_DAILY = new Set(["tiktok-videos"]);
   const SOCIAL_STATE = {
     sent: { icon: "✓", label: "Veröffentlicht", cls: "ok" },
     scheduled: { icon: "✓", label: "Veröffentlicht", cls: "ok" }, // ältere Einträge der Zitat-Pipeline
@@ -980,7 +982,7 @@
       count[k] = (count[k] || 0) + 1;
       if (!found[k] || (!found[k].link && r.link)) found[k] = r;
     });
-    const platforms = [...new Set([...PLATFORMS[p], ...rows.map((r) => r.platform), ...posts.map((r) => r.platform)])];
+    const platforms = [...new Set([...PLATFORMS[p], ...rows.map((r) => r.platform), ...posts.map((r) => r.platform)])].filter((pl) => !NOT_DAILY.has(pl));
     const today = todayIso();
     const first = [...rows, ...posts].reduce((a, r) => (r.day < a ? r.day : a), today);
     const dayList = [];
@@ -1009,7 +1011,7 @@
   }
 
   // Farbe folgt der Plattform, nie dem Rang (Referenzpalette, dunkle Stufen)
-  const PLATFORM_COLOR = { instagram: "#d55181", facebook: "#3987e5", tiktok: "#199e70", youtube: "#e66767", threads: "#9085e9", x: "#c98500", pinterest: "#d95926" };
+  const PLATFORM_COLOR = { instagram: "#d55181", facebook: "#3987e5", tiktok: "#199e70", youtube: "#e66767", threads: "#9085e9", x: "#c98500", pinterest: "#d95926", "tiktok-videos": "#4fc9a4" };
 
   // Kennzahlen aus Buffer (Tabelle social_metrics)
   function metricsSection(p, rows) {
@@ -1081,7 +1083,7 @@
     const platforms = [...new Set([...PLATFORMS[p], ...list.map((r) => r.platform)])];
     const lines = platforms.flatMap((pl) => {
       const own = list.filter((r) => r.platform === pl).sort((a, b) => (Number(b.views) || 0) - (Number(a.views) || 0));
-      return own.length ? own : [{ platform: pl, missing: true }];
+      return own.length ? own : NOT_DAILY.has(pl) ? [] : [{ platform: pl, missing: true }];
     });
     const sum = (k) => list.reduce((a, r) => a + (Number(r[k]) || 0), 0);
     const num = (x, k) => (x.missing || x[k] === null || x[k] === undefined ? "–" : fmt(Math.round(Number(x[k]))));
