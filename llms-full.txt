@@ -2,7 +2,7 @@
 
 > wortdestages.eu zeigt jeden Tag ein besonderes deutsches Wort (mit Bedeutung, Aussprache, Beispielsatz und Synonymen) und ein Zitat großer Köpfe (mit Herkunft und kurzer Erklärung). Dazu gibt es die kostenlosen Android-Apps „Wort des Tages“ und „Zitat des Tages“ – ohne Werbung, mit Erinnerung am Morgen, Favoriten, Quiz und Community.
 
-Sprache: Deutsch. Stand: 2026-12-17. Neue Inhalte erscheinen täglich um Mitternacht (deutsche Zeit).
+Sprache: Deutsch. Stand: 2026-12-18. Neue Inhalte erscheinen täglich um Mitternacht (deutsche Zeit).
 
 ## Seiten
 
@@ -23,6 +23,19 @@ Sprache: Deutsch. Stand: 2026-12-17. Neue Inhalte erscheinen täglich um Mittern
 
 ## Alle Wörter des Tages
 
+
+### kristallin
+
+URL: https://wortdestages.eu/wort/kristallin/  
+Wort des Tages am: 2026-12-18
+
+**Was bedeutet „kristallin“?** „kristallin“ (Adjektiv) bedeutet: Aus Kristallen bestehend oder klar und funkelnd wie ein Kristall.
+
+**Wie spricht man „kristallin“ aus?** „kristallin“ spricht man [kʁɪstaˈliːn] aus.
+
+**Wie verwendet man „kristallin“ in einem Satz?** Zum Beispiel so: „Die Luft war an diesem Frostmorgen kalt und kristallin.“
+
+**Welche Synonyme gibt es für „kristallin“?** Ähnliche Wörter sind glasklar und funkelnd.
 
 ### weltgewandt
 
@@ -2415,6 +2428,15 @@ Wort des Tages am: 2026-06-12
 
 ## Alle Zitate des Tages
 
+
+### „Wenn ein Buch und ein Kopf zusammenstoßen und es klingt hohl, ist denn das allemal im Buch?“ – Georg Christoph Lichtenberg
+
+URL: https://wortdestages.eu/zitat/2026-12-18/  
+Zitat des Tages am: 2026-12-18
+
+**Von wem stammt das Zitat „Wenn ein Buch und ein Kopf zusammenstoßen und es klingt hohl, ist denn das allemal im Bu …“?** Das Zitat stammt von Georg Christoph Lichtenberg (Sudelbücher).
+
+**Was bedeutet das Zitat?** Lichtenberg fragt spitz, ob ein Buch wirklich langweilig ist – oder der Leser.
 
 ### „Freude, schöner Götterfunken, Tochter aus Elysium.“ – Friedrich Schiller
 
