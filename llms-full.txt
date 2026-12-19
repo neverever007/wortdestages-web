@@ -2,7 +2,7 @@
 
 > wortdestages.eu zeigt jeden Tag ein besonderes deutsches Wort (mit Bedeutung, Aussprache, Beispielsatz und Synonymen) und ein Zitat großer Köpfe (mit Herkunft und kurzer Erklärung). Dazu gibt es die kostenlosen Android-Apps „Wort des Tages“ und „Zitat des Tages“ – ohne Werbung, mit Erinnerung am Morgen, Favoriten, Quiz und Community.
 
-Sprache: Deutsch. Stand: 2026-12-18. Neue Inhalte erscheinen täglich um Mitternacht (deutsche Zeit).
+Sprache: Deutsch. Stand: 2026-12-19. Neue Inhalte erscheinen täglich um Mitternacht (deutsche Zeit).
 
 ## Seiten
 
@@ -23,6 +23,19 @@ Sprache: Deutsch. Stand: 2026-12-18. Neue Inhalte erscheinen täglich um Mittern
 
 ## Alle Wörter des Tages
 
+
+### Wunderkerze
+
+URL: https://wortdestages.eu/wort/wunderkerze/  
+Wort des Tages am: 2026-12-19
+
+**Was bedeutet „Wunderkerze“?** „Wunderkerze“ (Substantiv) bedeutet: Stäbchen, das beim Abbrennen helle, knisternde Funken sprüht.
+
+**Wie spricht man „Wunderkerze“ aus?** „Wunderkerze“ spricht man [ˈvʊndɐˌkɛʁt͡sə] aus.
+
+**Wie verwendet man „Wunderkerze“ in einem Satz?** Zum Beispiel so: „Die Kinder schrieben mit Wunderkerzen leuchtende Buchstaben in die Dunkelheit.“
+
+**Welche Synonyme gibt es für „Wunderkerze“?** Ähnliche Wörter sind Sternspritzer und Funkenstab.
 
 ### kristallin
 
@@ -2428,6 +2441,15 @@ Wort des Tages am: 2026-06-12
 
 ## Alle Zitate des Tages
 
+
+### „Man sieht nur mit dem Herzen gut. Das Wesentliche ist für die Augen unsichtbar.“ – Antoine de Saint-Exupéry
+
+URL: https://wortdestages.eu/zitat/2026-12-19/  
+Zitat des Tages am: 2026-12-19
+
+**Von wem stammt das Zitat „Man sieht nur mit dem Herzen gut. Das Wesentliche ist für die Augen unsichtbar.“?** Das Zitat stammt von Antoine de Saint-Exupéry (Der kleine Prinz · 1943).
+
+**Was bedeutet das Zitat?** Der Fuchs lehrt den kleinen Prinzen: Was wirklich zählt, erkennt man durch Zuneigung, nicht durch Äußerlichkeiten.
 
 ### „Wenn ein Buch und ein Kopf zusammenstoßen und es klingt hohl, ist denn das allemal im Buch?“ – Georg Christoph Lichtenberg
 

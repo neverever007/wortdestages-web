@@ -2,7 +2,7 @@
 
 > wortdestages.eu zeigt jeden Tag ein besonderes deutsches Wort (mit Bedeutung, Aussprache, Beispielsatz und Synonymen) und ein Zitat großer Köpfe (mit Herkunft und kurzer Erklärung). Dazu gibt es die kostenlosen Android-Apps „Wort des Tages“ und „Zitat des Tages“ – ohne Werbung, mit Erinnerung am Morgen, Favoriten, Quiz und Community.
 
-Sprache: Deutsch. Stand: 2026-12-18. Neue Inhalte erscheinen täglich um Mitternacht (deutsche Zeit).
+Sprache: Deutsch. Stand: 2026-12-19. Neue Inhalte erscheinen täglich um Mitternacht (deutsche Zeit).
 
 ## Seiten
 
@@ -22,6 +22,7 @@ Sprache: Deutsch. Stand: 2026-12-18. Neue Inhalte erscheinen täglich um Mittern
 
 ## Neueste Wörter
 
+- [Wunderkerze](https://wortdestages.eu/wort/wunderkerze/): Stäbchen, das beim Abbrennen helle, knisternde Funken sprüht.
 - [kristallin](https://wortdestages.eu/wort/kristallin/): Aus Kristallen bestehend oder klar und funkelnd wie ein Kristall.
 - [weltgewandt](https://wortdestages.eu/wort/weltgewandt/): Sicher, gewandt und erfahren im Umgang mit Menschen und unterschiedlichen Situationen.
 - [Klausur](https://wortdestages.eu/wort/klausur/): Abgeschiedenheit, Rückzug zum ungestörten Nachdenken; auch der abgeschlossene Bereich eines Klosters oder eine Prüfung.
@@ -81,10 +82,10 @@ Sprache: Deutsch. Stand: 2026-12-18. Neue Inhalte erscheinen täglich um Mittern
 - [Stoisch](https://wortdestages.eu/wort/stoisch/): Unerschütterlich ruhig und beherrscht, selbst unter Belastung.
 - [Prätentiös](https://wortdestages.eu/wort/praetentioes/): Übertrieben anspruchsvoll oder bemüht bedeutend wirkend.
 - [Apodiktisch](https://wortdestages.eu/wort/apodiktisch/): So bestimmt formuliert, als sei eine Aussage zweifelsfrei und ohne Widerspruch gültig.
-- [Sakrosankt](https://wortdestages.eu/wort/sakrosankt/): Unantastbar, heilig oder über jede Kritik erhaben.
 
 ## Neueste Zitate
 
+- [„Man sieht nur mit dem Herzen gut. Das Wesentliche ist für die Augen unsichtbar.“ – Antoine de Saint-Exupéry](https://wortdestages.eu/zitat/2026-12-19/)
 - [„Wenn ein Buch und ein Kopf zusammenstoßen und es klingt hohl, ist denn das allemal im Buch?“ – Georg Christoph Lichtenberg](https://wortdestages.eu/zitat/2026-12-18/)
 - [„Freude, schöner Götterfunken, Tochter aus Elysium.“ – Friedrich Schiller](https://wortdestages.eu/zitat/2026-12-17/)
 - [„Morgen kommt der Weihnachtsmann, kommt mit seinen Gaben.“ – August Heinrich Hoffmann von Fallersleben](https://wortdestages.eu/zitat/2026-12-16/)
@@ -114,4 +115,3 @@ Sprache: Deutsch. Stand: 2026-12-18. Neue Inhalte erscheinen täglich um Mittern
 - [„Ich bin ein Berliner.“ – John F. Kennedy](https://wortdestages.eu/zitat/2026-11-22/)
 - [„Drum prüfe, wer sich ewig bindet, ob sich das Herz zum Herzen findet.“ – Friedrich Schiller](https://wortdestages.eu/zitat/2026-11-21/)
 - [„Sprich nie unter anderthalb Stunden, sonst lohnt es gar nicht erst anzufangen.“ – Kurt Tucholsky](https://wortdestages.eu/zitat/2026-11-20/)
-- [„Wir haben nicht zu wenig Zeit, sondern wir verschwenden viel.“ – Seneca](https://wortdestages.eu/zitat/2026-11-19/)
