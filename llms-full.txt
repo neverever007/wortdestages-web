@@ -2,7 +2,7 @@
 
 > wortdestages.eu zeigt jeden Tag ein besonderes deutsches Wort (mit Bedeutung, Aussprache, Beispielsatz und Synonymen) und ein Zitat großer Köpfe (mit Herkunft und kurzer Erklärung). Dazu gibt es die kostenlosen Android-Apps „Wort des Tages“ und „Zitat des Tages“ – ohne Werbung, mit Erinnerung am Morgen, Favoriten, Quiz und Community.
 
-Sprache: Deutsch. Stand: 2026-12-19. Neue Inhalte erscheinen täglich um Mitternacht (deutsche Zeit).
+Sprache: Deutsch. Stand: 2026-12-20. Neue Inhalte erscheinen täglich um Mitternacht (deutsche Zeit).
 
 ## Seiten
 
@@ -23,6 +23,19 @@ Sprache: Deutsch. Stand: 2026-12-19. Neue Inhalte erscheinen täglich um Mittern
 
 ## Alle Wörter des Tages
 
+
+### Sehnsucht
+
+URL: https://wortdestages.eu/wort/sehnsucht/  
+Wort des Tages am: 2026-12-20
+
+**Was bedeutet „Sehnsucht“?** „Sehnsucht“ (Substantiv) bedeutet: Tiefes, oft schmerzliches Verlangen nach jemandem oder etwas, das fern oder unerreichbar ist.
+
+**Wie spricht man „Sehnsucht“ aus?** „Sehnsucht“ spricht man [ˈzeːnˌzʊxt] aus.
+
+**Wie verwendet man „Sehnsucht“ in einem Satz?** Zum Beispiel so: „In den dunklen Wochen wächst die Sehnsucht nach Licht und Wärme.“
+
+**Welche Synonyme gibt es für „Sehnsucht“?** Ähnliche Wörter sind Verlangen und Sehnen.
 
 ### Wunderkerze
 
@@ -2441,6 +2454,15 @@ Wort des Tages am: 2026-06-12
 
 ## Alle Zitate des Tages
 
+
+### „Die Kunst ist lang, das Leben kurz.“ – Hippokrates
+
+URL: https://wortdestages.eu/zitat/2026-12-20/  
+Zitat des Tages am: 2026-12-20
+
+**Von wem stammt das Zitat „Die Kunst ist lang, das Leben kurz.“?** Das Zitat stammt von Hippokrates (Aphorismen · um 400 v. Chr.).
+
+**Was bedeutet das Zitat?** Ein Leben reicht kaum aus, um eine Kunst wie die Heilkunde ganz zu beherrschen („Ars longa, vita brevis“).
 
 ### „Man sieht nur mit dem Herzen gut. Das Wesentliche ist für die Augen unsichtbar.“ – Antoine de Saint-Exupéry
 
