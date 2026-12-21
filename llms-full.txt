@@ -2,7 +2,7 @@
 
 > wortdestages.eu zeigt jeden Tag ein besonderes deutsches Wort (mit Bedeutung, Aussprache, Beispielsatz und Synonymen) und ein Zitat großer Köpfe (mit Herkunft und kurzer Erklärung). Dazu gibt es die kostenlosen Android-Apps „Wort des Tages“ und „Zitat des Tages“ – ohne Werbung, mit Erinnerung am Morgen, Favoriten, Quiz und Community.
 
-Sprache: Deutsch. Stand: 2026-12-20. Neue Inhalte erscheinen täglich um Mitternacht (deutsche Zeit).
+Sprache: Deutsch. Stand: 2026-12-21. Neue Inhalte erscheinen täglich um Mitternacht (deutsche Zeit).
 
 ## Seiten
 
@@ -23,6 +23,19 @@ Sprache: Deutsch. Stand: 2026-12-20. Neue Inhalte erscheinen täglich um Mittern
 
 ## Alle Wörter des Tages
 
+
+### Mittwinter
+
+URL: https://wortdestages.eu/wort/mittwinter/  
+Wort des Tages am: 2026-12-21
+
+**Was bedeutet „Mittwinter“?** „Mittwinter“ (Substantiv) bedeutet: Die Zeit um die Wintersonnenwende, den kürzesten Tag des Jahres.
+
+**Wie spricht man „Mittwinter“ aus?** „Mittwinter“ spricht man [ˈmɪtˌvɪntɐ] aus.
+
+**Wie verwendet man „Mittwinter“ in einem Satz?** Zum Beispiel so: „Zu Mittwinter wird es schon am Nachmittag dunkel.“
+
+**Welche Synonyme gibt es für „Mittwinter“?** Ähnliche Wörter sind Wintersonnenwende und Winteranfang.
 
 ### Sehnsucht
 
@@ -2454,6 +2467,15 @@ Wort des Tages am: 2026-06-12
 
 ## Alle Zitate des Tages
 
+
+### „Die Zeit vergeht nicht schneller als früher, aber wir laufen eilender an ihr vorbei.“ – Marie von Ebner-Eschenbach
+
+URL: https://wortdestages.eu/zitat/2026-12-21/  
+Zitat des Tages am: 2026-12-21
+
+**Von wem stammt das Zitat „Die Zeit vergeht nicht schneller als früher, aber wir laufen eilender an ihr vorbei.“?** Das Zitat stammt von Marie von Ebner-Eschenbach (Aphorismen · 1880).
+
+**Was bedeutet das Zitat?** Nicht die Zeit ist schneller geworden – wir sind es, die hetzen.
 
 ### „Die Kunst ist lang, das Leben kurz.“ – Hippokrates
 

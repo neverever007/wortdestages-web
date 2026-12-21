@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://wortdestages.eu/</loc><lastmod>2026-12-20</lastmod></url>
-  <url><loc>https://wortdestages.eu/wort/</loc><lastmod>2026-12-20</lastmod></url>
-  <url><loc>https://wortdestages.eu/zitat/</loc><lastmod>2026-12-20</lastmod></url>
-  <url><loc>https://wortdestages.eu/archiv.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://wortdestages.eu/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://wortdestages.eu/wort/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://wortdestages.eu/zitat/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://wortdestages.eu/archiv.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://wortdestages.eu/video/</loc></url>
   <url><loc>https://wortdestages.eu/apps.html</loc></url>
   <url><loc>https://wortdestages.eu/faq.html</loc></url>
@@ -113,6 +113,7 @@
   <url><loc>https://wortdestages.eu/wort/memento/</loc><lastmod>2026-10-12</lastmod></url>
   <url><loc>https://wortdestages.eu/wort/menetekel/</loc><lastmod>2026-10-10</lastmod></url>
   <url><loc>https://wortdestages.eu/wort/missmut/</loc><lastmod>2026-11-20</lastmod></url>
+  <url><loc>https://wortdestages.eu/wort/mittwinter/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://wortdestages.eu/wort/morbiditaet/</loc><lastmod>2026-10-15</lastmod></url>
   <url><loc>https://wortdestages.eu/wort/morgennebel/</loc><lastmod>2026-09-05</lastmod></url>
   <url><loc>https://wortdestages.eu/wort/morgenroete/</loc><lastmod>2026-06-26</lastmod></url>
@@ -278,4 +279,5 @@
   <url><loc>https://wortdestages.eu/zitat/2026-12-18/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://wortdestages.eu/zitat/2026-12-19/</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://wortdestages.eu/zitat/2026-12-20/</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://wortdestages.eu/zitat/2026-12-21/</loc><lastmod>2026-12-21</lastmod></url>
 </urlset>
