@@ -1,6 +1,38 @@
 [
   {
     "app": "zitat",
+    "version": "2.1.0",
+    "code": 33,
+    "datum": "2026-12-22",
+    "titel": "Neu: die Kartei – dein Zettelkasten nach Niklas Luhmann",
+    "punkte": [
+      "Neuer Reiter „Kartei“: Sammle Autoren- und Satzkarten aus täglichen Schubladen und vom Zitat des Tages und verbinde sie mit Fäden – wie im Zettelkasten von Niklas Luhmann. Aus passenden Verbindungen entstehen neue Erkenntnis-Zettel",
+      "Karteiuniversum: Deine Karten liegen auf einer Sternenkarte. „Übersicht“ zeigt alle Karten auf einen Blick, das Register mit Zettelnummern lässt sich seitlich durchblättern, dazu eigene Notizen und deine Feed-Beiträge als Zettel",
+      "Eigene Spielerkarte mit 14 Stufen – der Ring um dein Profilbild zeigt, wie groß deine Kartei ist. Die Karteien deiner Freunde kannst du in ihrem Profil ansehen",
+      "Clan: Ihr seht die Gesamtzahl der Karteikarten aller Mitglieder und könnt doppelte Autorenkarten untereinander tauschen",
+      "Altersvergleich auf jeder Autorenseite: Wähle ein Alter des Autors und sieh, wie alt die anderen Autoren in diesem Jahr waren – ein Tipp auf einen Namen öffnet dessen Seite",
+      "Brieftauben: Schenke einem Freund die heutige Schublade aus deiner Kartei",
+      "Neue Abzeichen: Brieftaube, Taubenschlag, Zettelkasten, Archivar, Kundschafter und Cineast",
+      "Neue Menüleiste: „Heute“ sitzt als runder Knopf in der Mitte, daneben Erkunden und Kartei – alles im neuen schwarzen Design",
+      "Bedienung: Im Profil unter „Bedienung“ sind alle Funktionen erklärt, mit Erklärvideo. Beim ersten Start zeigt ein kurzes Video, wie die App funktioniert",
+      "Rangliste: Die Plätze 1 bis 3 haben keinen farbigen Rahmen mehr; auf „Heute“ steht das Datum ohne Jahreszahl"
+    ]
+  },
+  {
+    "app": "wort",
+    "version": "2.1.0",
+    "code": 116,
+    "datum": "2026-12-22",
+    "titel": "Schwarzes Design und Erklärvideo",
+    "punkte": [
+      "Neues schwarzes Design wie bei Zitat des Tages – Türkis bleibt die Akzentfarbe",
+      "Bedienung: Im Profil unter „Bedienung“ sind alle Funktionen erklärt, mit Erklärvideo. Beim ersten Start zeigt ein kurzes Video, wie die App funktioniert",
+      "Neue Abzeichen: Brieftaube für deine erste verschickte Taube und Taubenschlag für zehn Tauben",
+      "Rangliste: Die Plätze 1 bis 3 haben keinen farbigen Rahmen mehr; auf „Heute“ steht das Datum ohne Jahreszahl"
+    ]
+  },
+  {
+    "app": "zitat",
     "version": "2.0.5",
     "code": 32,
     "datum": "2026-12-15",
