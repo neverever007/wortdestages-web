@@ -1,23 +1,15 @@
 [
   {
     "app": "zitat",
-    "version": "2.1.1",
-    "code": 34,
-    "datum": "2026-12-22",
-    "titel": "Kartei-Musik gut hörbar",
-    "punkte": [
-      "Kartei: Die Hintergrundmusik ist jetzt gut hörbar – vorher war sie auf vielen Lautsprechern kaum zu hören, bleibt aber weiterhin dezent"
-    ]
-  },
-  {
-    "app": "zitat",
-    "version": "2.1.0",
-    "code": 33,
+    "version": "2.1.2",
+    "code": 35,
     "datum": "2026-12-22",
     "titel": "Neu: die Kartei – dein Zettelkasten nach Niklas Luhmann",
     "punkte": [
       "Neuer Reiter „Kartei“: Sammle Autoren- und Satzkarten aus täglichen Schubladen und vom Zitat des Tages und verbinde sie mit Fäden – wie im Zettelkasten von Niklas Luhmann. Aus passenden Verbindungen entstehen neue Erkenntnis-Zettel",
-      "Karteiuniversum: Deine Karten liegen auf einer Sternenkarte. „Übersicht“ zeigt alle Karten auf einen Blick, das Register mit Zettelnummern lässt sich seitlich durchblättern, dazu eigene Notizen und deine Feed-Beiträge als Zettel",
+      "Zum Start: Erst zeigt ein kurzes Video die Kartei, dann öffnest du die Truhe mit deinem Anfangspaket. Die Karten einer geöffneten Schublade lassen sich vor dem Auslegen einzeln groß ansehen",
+      "Karteiuniversum: Deine Karten liegen auf einer Sternenkarte. „Übersicht“ zeigt alle Karten auf einen Blick, das Register mit Zettelnummern lässt sich seitlich durchblättern, dazu eigene Notizen und deine Feed-Beiträge als Zettel. Es merkt sich, wo du zuletzt warst und wie weit du gezoomt hast",
+      "Ruhige Hintergrundmusik in der Kartei; Lichter und Glanz der Karten laufen fließend weiter, ohne zurückzuspringen",
       "Eigene Spielerkarte mit 14 Stufen – der Ring um dein Profilbild zeigt, wie groß deine Kartei ist. Die Karteien deiner Freunde kannst du in ihrem Profil ansehen",
       "Clan: Ihr seht die Gesamtzahl der Karteikarten aller Mitglieder und könnt doppelte Autorenkarten untereinander tauschen",
       "Altersvergleich auf jeder Autorenseite: Wähle ein Alter des Autors und sieh, wie alt die anderen Autoren in diesem Jahr waren – ein Tipp auf einen Namen öffnet dessen Seite",
@@ -30,13 +22,13 @@
   },
   {
     "app": "wort",
-    "version": "2.1.0",
-    "code": 116,
+    "version": "2.1.1",
+    "code": 117,
     "datum": "2026-12-22",
     "titel": "Schwarzes Design und Erklärvideo",
     "punkte": [
       "Neues schwarzes Design wie bei Zitat des Tages – Türkis bleibt die Akzentfarbe",
-      "Bedienung: Im Profil unter „Bedienung“ sind alle Funktionen erklärt, mit Erklärvideo. Beim ersten Start zeigt ein kurzes Video, wie die App funktioniert",
+      "Bedienung: Im Profil unter „Bedienung“ sind alle Funktionen erklärt, mit Erklärvideo. Beim ersten Start zeigt ein kurzes Video, wie die App funktioniert – das Video zeigt jetzt auch den Feed der Gemeinschaft",
       "Neue Abzeichen: Brieftaube für deine erste verschickte Taube und Taubenschlag für zehn Tauben",
       "Rangliste: Die Plätze 1 bis 3 haben keinen farbigen Rahmen mehr; auf „Heute“ steht das Datum ohne Jahreszahl"
     ]
