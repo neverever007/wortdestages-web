@@ -2,11 +2,11 @@
   {
     "app": "zitat",
     "version": "2.2.0",
-    "code": 36,
+    "code": 37,
     "datum": "2026-12-23",
     "titel": "Gedenktafel, neue Tauschbörse und Clint Eastwood",
     "punkte": [
-      "Gedenktafel: Die Kerze oben im Lexikon zeigt, welche Autoren heute Geburtstag oder Todestag haben und warum wir an sie denken – dazu ein aktuelles Gedenken und die nächsten Gedenktage",
+      "Gedenktafel: Die Kerze oben im Lexikon zeigt, welche Autoren heute Geburtstag oder Todestag haben und warum wir an sie denken – dazu die nächsten Gedenktage und bei besonderen Anlässen sieben Tage lang ein aktuelles Gedenken",
       "Kartentauschbörse: Direkt im Profil unter „Clan“ und im Clan. Alle Karten liegen offen aus – tippe deine Wunschkarte an und biete eine eigene dafür. Auch einzelne Karten lassen sich tauschen, nicht nur doppelte. Bots tauschen mit und machen dir Angebote – sie sagen aber nicht immer Ja und geben nie Sternenfolien her",
       "Neuer Autor: Clint Eastwood – mit Bild, Titelbild, Zitaten und Autorenkarte",
       "Kartei-Galaxien: Lege bei Bedarf weitere Zettelkästen als eigene Galaxien an",
@@ -14,7 +14,10 @@
       "Kartei: Zoomen mit zwei Fingern klappt überall, auch auf Karten. Der Kasten sitzt an der Menüleiste und macht Platz, wenn du eine Karte herausziehst",
       "Kartei: Die Musik ist leiser und läuft ohne Unterbrechung weiter. Die Schriften der Karten sind besser aufeinander abgestimmt",
       "Deine Spielerkarte steigt jetzt in größeren Schritten auf, das erste Mal ab 20 Karten",
-      "Altersvergleich: Zeigt drei Autoren, die übrigen klappst du auf"
+      "Altersvergleich: Zeigt drei Autoren, die übrigen klappst du auf",
+      "Kartei: Die Sammlung deiner Freunde lässt sich bis ganz nach unten durchsehen. „Neu“ verschwindet im Kasten, sobald du eine Karte angetippt hast",
+      "Update-Informationen: Alle Neuerungen findest du jetzt jederzeit im Profil unter „Rechtliches“",
+      "Im Profil ist die Rangzahl am Profilbild wieder vollständig zu sehen"
     ]
   },
   {
