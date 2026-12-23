@@ -1,5 +1,23 @@
 [
   {
+    "app": "zitat",
+    "version": "2.2.2",
+    "code": 39,
+    "datum": "2026-12-23",
+    "titel": "Kartei: leichter verbinden, dazu Clanlevel und Clanerfolge",
+    "punkte": [
+      "Kartei: „Verbinden“ schlägt dir jetzt passende Karten vor – auch solche, die weit entfernt liegen. Ein Tipp zieht die Linie",
+      "Kartei: Über die Farbpalette neben dem Zoom wählst du, welche Linien zu sehen sind: eine oder mehrere Farben oder nur die der angetippten Karte",
+      "Kartei: Es gibt mehr Ratschläge. Sie bleiben stehen, bis du weitermachst, und heben genau die Karten hervor, um die es geht",
+      "Kartei: Geöffnete Karten schließt du, indem du sie nach unten ziehst. Von der Karte zum Zitat des Tages kommst du direkt zum Zitat",
+      "Kartei: Notizen legst du selbst auf den Tisch, ein Doppeltipp ins Leere legt eine neue Galaxie an, und die Musik ist noch leiser",
+      "Deine eigene Autorenkarte und die neue Karte deines Clans lassen sich mit jeder anderen Karte verbinden",
+      "Clanlevel: Die Karteikarten aller Mitglieder bestimmen das Level und den Rand eures Wappens",
+      "Clanerfolge: Siege, Wochenziele, getauschte Karten und Abzeichen auf einen Blick",
+      "Kartentauschbörse: Schicke einem Mitglied gezielt ein Angebot oder stelle selbst eine Karte ein. Alle Karten im Angebot stehen in einer Liste"
+    ]
+  },
+  {
     "app": "wort",
     "version": "2.1.2",
     "code": 118,
