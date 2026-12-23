@@ -1,6 +1,24 @@
 [
   {
     "app": "zitat",
+    "version": "2.2.0",
+    "code": 36,
+    "datum": "2026-12-23",
+    "titel": "Gedenktafel, neue Tauschbörse und Clint Eastwood",
+    "punkte": [
+      "Gedenktafel: Die Kerze oben im Lexikon zeigt, welche Autoren heute Geburtstag oder Todestag haben und warum wir an sie denken – dazu ein aktuelles Gedenken und die nächsten Gedenktage",
+      "Kartentauschbörse: Direkt im Profil unter „Clan“ und im Clan. Alle Karten liegen offen aus – tippe deine Wunschkarte an und biete eine eigene dafür",
+      "Neuer Autor: Clint Eastwood – mit Bild, Titelbild, Zitaten und Autorenkarte",
+      "Kartei-Galaxien: Lege bei Bedarf weitere Zettelkästen als eigene Galaxien an",
+      "Kartei: Erkenntnis-Zettel erklären ausführlicher, warum die Autoren zusammenpassen, und haben schönere Vorschaubilder. Eigene Gedanken zeigen das Zitat, auf das sie sich beziehen",
+      "Kartei: Zoomen mit zwei Fingern klappt überall, auch auf Karten. Der Kasten sitzt an der Menüleiste und macht Platz, wenn du eine Karte herausziehst",
+      "Kartei: Die Musik ist leiser und läuft ohne Unterbrechung weiter. Die Schriften der Karten sind besser aufeinander abgestimmt",
+      "Deine Spielerkarte steigt jetzt in größeren Schritten auf, das erste Mal ab 20 Karten",
+      "Altersvergleich: Zeigt drei Autoren, die übrigen klappst du auf"
+    ]
+  },
+  {
+    "app": "zitat",
     "version": "2.1.2",
     "code": 35,
     "datum": "2026-12-22",
