@@ -963,9 +963,9 @@
     zitat: ["instagram", "facebook", "tiktok", "youtube", "threads", "x"],
     wort: ["youtube", "tiktok", "instagram", "facebook", "pinterest", "threads", "x"],
   };
-  const PLATFORM_NAMES = { instagram: "Instagram", facebook: "Facebook", tiktok: "TikTok", youtube: "YouTube", threads: "Threads", x: "X", pinterest: "Pinterest", "tiktok-videos": "TikTok-Videos" };
-  // Plattformen, die nicht täglich gepostet werden (z. B. App-Videos auf @zdt.social) – nicht in der Tages-Historie
-  const NOT_DAILY = new Set(["tiktok-videos"]);
+  const PLATFORM_NAMES = { instagram: "Instagram", facebook: "Facebook", tiktok: "TikTok", youtube: "YouTube", threads: "Threads", x: "X", pinterest: "Pinterest", "tiktok-videos": "TikTok-Videos", "youtube-videos": "YouTube-Videos" };
+  // Plattformen, die nicht täglich gepostet werden (z. B. App-Videos auf @zdt.social und @zitatdestages-app) – nicht in der Tages-Historie
+  const NOT_DAILY = new Set(["tiktok-videos", "youtube-videos"]);
   const SOCIAL_STATE = {
     sent: { icon: "✓", label: "Veröffentlicht", cls: "ok" },
     scheduled: { icon: "✓", label: "Veröffentlicht", cls: "ok" }, // ältere Einträge der Zitat-Pipeline
@@ -1011,7 +1011,7 @@
   }
 
   // Farbe folgt der Plattform, nie dem Rang (Referenzpalette, dunkle Stufen)
-  const PLATFORM_COLOR = { instagram: "#d55181", facebook: "#3987e5", tiktok: "#199e70", youtube: "#e66767", threads: "#9085e9", x: "#c98500", pinterest: "#d95926", "tiktok-videos": "#4fc9a4" };
+  const PLATFORM_COLOR = { instagram: "#d55181", facebook: "#3987e5", tiktok: "#199e70", youtube: "#e66767", threads: "#9085e9", x: "#c98500", pinterest: "#d95926", "tiktok-videos": "#4fc9a4", "youtube-videos": "#f2a3a3" };
 
   // Kennzahlen aus Buffer (Tabelle social_metrics)
   function metricsSection(p, rows) {
