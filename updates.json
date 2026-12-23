@@ -1,5 +1,18 @@
 [
   {
+    "app": "wort",
+    "version": "2.1.2",
+    "code": 118,
+    "datum": "2026-12-23",
+    "titel": "Farbige Ränder für die Besten und Update-Informationen",
+    "punkte": [
+      "Rangliste: Die Plätze 1 bis 3 der Gesamtrangliste tragen jetzt überall Gold, Silber und Bronze um ihr Profilbild",
+      "Update-Informationen: Alle Neuerungen findest du jederzeit im Profil unter „Rechtliches“",
+      "„Meine Freunde“ und das verbundene Google-Konto sind aufgeräumter dargestellt",
+      "Seit Kurzem dabei: das schwarze Design, die Bedienung mit Erklärvideo und die Abzeichen Brieftaube und Taubenschlag"
+    ]
+  },
+  {
     "app": "zitat",
     "version": "2.2.0",
     "code": 37,
