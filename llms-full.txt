@@ -2,7 +2,7 @@
 
 > wortdestages.eu zeigt jeden Tag ein besonderes deutsches Wort (mit Bedeutung, Aussprache, Beispielsatz und Synonymen) und ein Zitat großer Köpfe (mit Herkunft und kurzer Erklärung). Dazu gibt es die kostenlosen Android-Apps „Wort des Tages“ und „Zitat des Tages“ – ohne Werbung, mit Erinnerung am Morgen, Favoriten, Quiz und Community.
 
-Sprache: Deutsch. Stand: 2026-12-22. Neue Inhalte erscheinen täglich um Mitternacht (deutsche Zeit).
+Sprache: Deutsch. Stand: 2026-12-23. Neue Inhalte erscheinen täglich um Mitternacht (deutsche Zeit).
 
 ## Seiten
 
@@ -23,6 +23,19 @@ Sprache: Deutsch. Stand: 2026-12-22. Neue Inhalte erscheinen täglich um Mittern
 
 ## Alle Wörter des Tages
 
+
+### Herbergssuche
+
+URL: https://wortdestages.eu/wort/herbergssuche/  
+Wort des Tages am: 2026-12-23
+
+**Was bedeutet „Herbergssuche“?** „Herbergssuche“ (Substantiv) bedeutet: Die biblische Suche von Maria und Josef nach einer Unterkunft in Betlehem; auch ein Adventsbrauch.
+
+**Wie spricht man „Herbergssuche“ aus?** „Herbergssuche“ spricht man [ˈhɛʁbɛʁkˌzuːxə] aus.
+
+**Wie verwendet man „Herbergssuche“ in einem Satz?** Zum Beispiel so: „Im Krippenspiel spielten die Kinder die Herbergssuche nach.“
+
+**Welche Synonyme gibt es für „Herbergssuche“?** Ähnliche Wörter sind Quartiersuche und Unterkunftssuche.
 
 ### Morgenstern
 
@@ -2480,6 +2493,15 @@ Wort des Tages am: 2026-06-12
 
 ## Alle Zitate des Tages
 
+
+### „Denkt euch, ich habe das Christkind gesehn! Es kam aus dem Walde, das Mützchen voll Schnee, mit rotgefrorenem Näschen.“ – Anna Ritter
+
+URL: https://wortdestages.eu/zitat/2026-12-23/  
+Zitat des Tages am: 2026-12-23
+
+**Von wem stammt das Zitat „Denkt euch, ich habe das Christkind gesehn! Es kam aus dem Walde, das Mützchen voll Schn …“?** Das Zitat stammt von Anna Ritter (Vom Christkind · 1898).
+
+**Was bedeutet das Zitat?** Ein Kindergedicht vom Christkind – passend zum Tag vor Heiligabend.
 
 ### „Am Brunnen vor dem Tore, da steht ein Lindenbaum; ich träumt in seinem Schatten so manchen süßen Traum.“ – Wilhelm Müller
 

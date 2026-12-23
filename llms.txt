@@ -2,7 +2,7 @@
 
 > wortdestages.eu zeigt jeden Tag ein besonderes deutsches Wort (mit Bedeutung, Aussprache, Beispielsatz und Synonymen) und ein Zitat großer Köpfe (mit Herkunft und kurzer Erklärung). Dazu gibt es die kostenlosen Android-Apps „Wort des Tages“ und „Zitat des Tages“ – ohne Werbung, mit Erinnerung am Morgen, Favoriten, Quiz und Community.
 
-Sprache: Deutsch. Stand: 2026-12-22. Neue Inhalte erscheinen täglich um Mitternacht (deutsche Zeit).
+Sprache: Deutsch. Stand: 2026-12-23. Neue Inhalte erscheinen täglich um Mitternacht (deutsche Zeit).
 
 ## Seiten
 
@@ -22,6 +22,7 @@ Sprache: Deutsch. Stand: 2026-12-22. Neue Inhalte erscheinen täglich um Mittern
 
 ## Neueste Wörter
 
+- [Herbergssuche](https://wortdestages.eu/wort/herbergssuche/): Die biblische Suche von Maria und Josef nach einer Unterkunft in Betlehem; auch ein Adventsbrauch.
 - [Morgenstern](https://wortdestages.eu/wort/morgenstern/): Der Planet Venus, wenn er hell am Morgenhimmel leuchtet; in christlichen Liedern ein Bild für Christus („Wie schön leuchtet der Morgenstern“).
 - [Mittwinter](https://wortdestages.eu/wort/mittwinter/): Die Zeit um die Wintersonnenwende, den kürzesten Tag des Jahres.
 - [Sehnsucht](https://wortdestages.eu/wort/sehnsucht/): Tiefes, oft schmerzliches Verlangen nach jemandem oder etwas, das fern oder unerreichbar ist.
@@ -81,10 +82,10 @@ Sprache: Deutsch. Stand: 2026-12-22. Neue Inhalte erscheinen täglich um Mittern
 - [Paradox](https://wortdestages.eu/wort/paradox/): Eine Aussage oder Situation, die sich scheinbar widerspricht und dennoch einen Sinn haben kann.
 - [Abstrus](https://wortdestages.eu/wort/abstrus/): Schwer nachvollziehbar, verworren oder abwegig.
 - [Aberwitz](https://wortdestages.eu/wort/aberwitz/): Völlig unsinnige, absurde Idee oder übertriebene Verrücktheit.
-- [Konsterniert](https://wortdestages.eu/wort/konsterniert/): Sichtbar bestürzt, verwirrt oder unangenehm überrascht.
 
 ## Neueste Zitate
 
+- [„Denkt euch, ich habe das Christkind gesehn! Es kam aus dem Walde, das Mützchen voll Schnee, mit rotgefrorenem Näschen.“ – Anna Ritter](https://wortdestages.eu/zitat/2026-12-23/)
 - [„Am Brunnen vor dem Tore, da steht ein Lindenbaum; ich träumt in seinem Schatten so manchen süßen Traum.“ – Wilhelm Müller](https://wortdestages.eu/zitat/2026-12-22/)
 - [„Die Zeit vergeht nicht schneller als früher, aber wir laufen eilender an ihr vorbei.“ – Marie von Ebner-Eschenbach](https://wortdestages.eu/zitat/2026-12-21/)
 - [„Die Kunst ist lang, das Leben kurz.“ – Hippokrates](https://wortdestages.eu/zitat/2026-12-20/)
@@ -114,4 +115,3 @@ Sprache: Deutsch. Stand: 2026-12-22. Neue Inhalte erscheinen täglich um Mittern
 - [„Der Mensch ist von Natur aus ein staatenbildendes Lebewesen.“ – Aristoteles](https://wortdestages.eu/zitat/2026-11-26/)
 - [„Der Würfel ist geworfen.“ – Julius Caesar](https://wortdestages.eu/zitat/2026-11-25/)
 - [„Phantasie ist wichtiger als Wissen, denn Wissen ist begrenzt.“ – Albert Einstein](https://wortdestages.eu/zitat/2026-11-24/)
-- [„Ein Freund ist ein Mensch, vor dem man laut denken darf.“ – Ralph Waldo Emerson](https://wortdestages.eu/zitat/2026-11-23/)
