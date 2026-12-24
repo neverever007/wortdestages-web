@@ -1,5 +1,18 @@
 [
   {
+    "app": "wort",
+    "version": "2.1.3",
+    "code": 119,
+    "datum": "2026-12-24",
+    "titel": "Erklärvideo in der Einführung und farbige Ränder für die Besten",
+    "punkte": [
+      "Einführung: Das Erklärvideo gehört jetzt fest dazu und zeigt neuen Nutzern gleich beim ersten Start, wie die App funktioniert",
+      "Rangliste: Die Plätze 1 bis 3 der Gesamtrangliste tragen überall Gold, Silber und Bronze um ihr Profilbild",
+      "Update-Informationen: Alle Neuerungen findest du jederzeit im Profil unter „Rechtliches“",
+      "„Meine Freunde“ und das verbundene Google-Konto sind aufgeräumter dargestellt"
+    ]
+  },
+  {
     "app": "zitat",
     "version": "2.2.3",
     "code": 40,
