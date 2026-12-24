@@ -1,6 +1,24 @@
 [
   {
     "app": "zitat",
+    "version": "2.2.3",
+    "code": 40,
+    "datum": "2026-12-24",
+    "titel": "Neue gemalte Bilder und deine Karte zum Teilen",
+    "punkte": [
+      "36 neue Profilbilder: 24 Autoren von Goethe bis Kafka und zwölf Motive wie Eule, Rabe und Tintenfass – alle gemalt",
+      "15 neue Titelbilder fürs Profil, zum Beispiel Goethes Schreibtisch, Kafkas Prag und Shakespeares Globe",
+      "Clans: Alle Wappen und Banner sind neu gemalt. Das Banner leuchtet in eurer Clanfarbe",
+      "Karte teilen: Tippe in deinem Profil auf dein Bild und teile deine Autorenkarte mit Rang und Statistiken",
+      "Kartei: Gibst du eine Karte ab oder legst sie in den Kasten, verschwinden auch die Erkenntnisse, die nur durch sie entstanden sind",
+      "Kartei: Der Rat schlägt dir immer zuerst passende Verbindungen vor",
+      "Erkunden: Videos, die du noch nicht gesehen hast, kommen jetzt zuverlässig zuerst. Einmal am Tag erinnert dich ein kurzer Hinweis an den Ton",
+      "Erkunden: Über die Wechselpfeile kommst du zu den Animationsvideos, die bald täglich erscheinen",
+      "Neu dabei: Das Erklärvideo gehört jetzt zur Einführung"
+    ]
+  },
+  {
+    "app": "zitat",
     "version": "2.2.2",
     "code": 39,
     "datum": "2026-12-23",

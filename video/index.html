@@ -49,6 +49,12 @@
   }
   .video-page .store { background: var(--zitat-accent); color: #fff; }
   .video-missing { padding: 40px 0; color: var(--muted); }
+  /* Auswahl: große Videos oder tägliche Animationsvideos */
+  .kinds { display: inline-flex; gap: 2px; padding: 3px; margin: 18px 0 0; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); }
+  .kinds[hidden] { display: none; }
+  .kinds a { padding: 9px 20px; border-radius: 999px; font: 600 15px/1 var(--sans); color: var(--soft); text-decoration: none; }
+  .kinds a:hover { color: var(--text); }
+  .kinds a[aria-current] { background: var(--zitat-accent); color: #fff; }
   /* Sammlung */
   .video-list { max-width: 980px; }
   .video-list .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 18px; margin: 22px 0 22px; padding-bottom: 0; }
@@ -92,7 +98,8 @@
 <main class="wrap video-list" id="list" hidden>
   <div class="kicker">Zitat des Tages</div>
   <h1>Videosammlung</h1>
-  <p class="note">Kurze Videos zu großen Denkern und Ideen – dieselben, die du in der App unter „Erkunden“ findest.</p>
+  <p class="note" id="list-note">Kurze Videos zu großen Denkern und Ideen – dieselben, die du in der App unter „Erkunden“ findest.</p>
+  <nav class="kinds" id="kinds" aria-label="Art der Videos" hidden><a id="kind-videos" href="./">Videos</a><a id="kind-animations" href="?animationen">Animationen</a></nav>
   <div class="grid" id="grid"></div>
   <p id="list-missing" class="video-missing" hidden>Die Videos konnten gerade nicht geladen werden. Versuch es gleich noch einmal.</p>
   <a class="store" style="background: var(--zitat-accent); color: #fff; margin-bottom: 56px" href="https://play.google.com/store/apps/details?id=zitat.des.tages"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3.5v17l14-8.5z"/></svg> Im Google Play Store</a>
@@ -100,7 +107,7 @@
 <main class="wrap video-page" id="single" hidden>
   <div class="stage" id="stage">
     <div class="bar">
-      <a class="back" href="./">← Alle Videos</a>
+      <a class="back" id="back" href="./">← Alle Videos</a>
       <button id="info" class="info" type="button" aria-label="So entstehen unsere Videos" title="So entstehen unsere Videos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6"/><circle cx="12" cy="7.6" r=".6" fill="currentColor"/></svg></button>
     </div>
     <h1 id="title">Video</h1>
@@ -142,6 +149,11 @@
 (function () {
   var BASE = "https://wortdestages-media.wortdestages.workers.dev/";
   var MEDIA = BASE + "videos/";
+  // Tägliche Animationsvideos liegen in videos/animation/ und haben eine eigene Liste. Links: ?animation-<ganzer Titel>
+  var ANIM = "animation/", ANIM_SLUG = "animation-";
+  function load(file) { return fetch(BASE + file).then(function (r) { return r.ok ? r.json() : []; }); }
+  function loadVideos() { return load("videos.json").then(function (l) { return l.filter(function (v) { return v.key.indexOf("videos/" + ANIM) !== 0; }); }); }
+  function loadAnimations() { return load("animationen.json"); }
   // Kurze Links: video/?harald-blauzahn  (Teil des Titels vor „–“, ohne Umlaute und Sonderzeichen).
   // Alte Links (?v=<Dateiname>&u=<Datum>) funktionieren weiter und werden in der Adresszeile gekürzt.
   function slugOf(t) {
@@ -152,13 +164,17 @@
   // Eindeutiger Kurzname je Video: Teil vor „–“, bei Gleichheit der ganze Titel (gleiche Regel wie in der App)
   function slugs(list) {
     var count = {}; list.forEach(function (v) { var s = slugOf(v.title || v.key); count[s] = (count[s] || 0) + 1; });
-    var m = {}; list.forEach(function (v) { var s = slugOf(v.title || v.key); m[v.key] = count[s] > 1 ? fullSlug(v.title || v.key) : s; });
+    var m = {}; list.forEach(function (v) {
+      if (v.key.indexOf("videos/" + ANIM) === 0) { m[v.key] = ANIM_SLUG + fullSlug(v.title || v.key); return; }
+      var s = slugOf(v.title || v.key); m[v.key] = count[s] > 1 ? fullSlug(v.title || v.key) : s; });
     return m;
   }
   var qs = new URLSearchParams(location.search);
   var raw = location.search.replace(/^\?/, "");
   var slug = (!qs.has("v") && raw && raw.indexOf("=") < 0) ? decodeURIComponent(raw.split("&")[0]) : "";
   var name = qs.get("v") || "";
+  var animations = slug === "animationen";
+  if (animations) slug = "";
   // Upload-Datum als Version: ein ausgetauschtes Video kommt nie aus dem Browser-Zwischenspeicher
   var ver = qs.get("u") || "";
   function ask(u) { return u ? "?v=" + encodeURIComponent(u) : ""; }
@@ -176,11 +192,19 @@
     document.getElementById("list").hidden = false;
     document.title = "Videosammlung – Zitat des Tages";
     var grid = document.getElementById("grid");
-    fetch(BASE + "videos.json").then(function (r) { return r.json(); }).then(function (list) {
+    // Die Auswahl erscheint, sobald es Animationsvideos gibt
+    var animReq = loadAnimations().catch(function () { return []; });
+    document.getElementById(animations ? "kind-animations" : "kind-videos").setAttribute("aria-current", "page");
+    if (animations) {
+      document.title = "Animationen – Zitat des Tages";
+      document.getElementById("list-note").textContent = "Jeden Tag neue gezeichnete Geschichten hinter großen Zitaten.";
+      document.getElementById("kinds").hidden = false;
+    } else animReq.then(function (l) { document.getElementById("kinds").hidden = !l.length; });
+    (animations ? animReq : loadVideos()).then(function (list) {
       list.sort(function (a, b) { return (b.uploaded || "").localeCompare(a.uploaded || ""); });
       var sl = slugs(list);
       list.forEach(function (v) {
-        var file = v.key.replace(/^videos\//, "");
+        var path = v.key.replace(/^videos\//, ""), file = path.replace(ANIM, "");
         var a = document.createElement("a");
         a.className = "tile"; a.href = "?" + sl[v.key];
         var th = document.createElement("div"); th.className = "thumb";
@@ -191,7 +215,7 @@
         img.onerror = function () {
           var vid = document.createElement("video");
           vid.muted = true; vid.preload = "metadata"; vid.setAttribute("playsinline", "");
-          vid.src = MEDIA + encodeURIComponent(file) + ask(v.uploaded) + "#t=3";
+          vid.src = MEDIA + path.split("/").map(encodeURIComponent).join("/") + ask(v.uploaded) + "#t=3";
           th.replaceChild(vid, img);
         };
         var vid = img;
@@ -211,21 +235,26 @@
         a.appendChild(meta);
         grid.appendChild(a);
       });
-      if (!list.length) document.getElementById("list-missing").hidden = false;
+      if (!list.length) {
+        if (animations) document.getElementById("list-missing").textContent = "Hier erscheinen bald täglich neue Animationsvideos.";
+        document.getElementById("list-missing").hidden = false;
+      }
     }).catch(function () { document.getElementById("list-missing").hidden = false; });
     return;
   }
   document.getElementById("single").hidden = false;
   if (slug) {
-    fetch(BASE + "videos.json").then(function (r) { return r.json(); }).then(function (list) {
+    var anim = slug.indexOf(ANIM_SLUG) === 0;
+    if (anim) document.getElementById("back").href = "?animationen";
+    (anim ? loadAnimations() : loadVideos()).then(function (list) {
       var sl = slugs(list), hit = list.filter(function (v) { return sl[v.key] === slug; })[0];
       if (!hit) { show("", ""); return; }
-      show(hit.key.replace(/^videos\//, ""), hit.uploaded || "");
+      show(hit.key.replace(/^videos\//, "").replace(ANIM, ""), hit.uploaded || "", false, anim ? ANIM : "");
     }).catch(function () { show("", ""); });
   } else {
     show(name, ver, true);
   }
-  function show(name, ver, shorten) {
+  function show(name, ver, shorten, folder) {
   var video = document.getElementById("video");
   var ai = document.getElementById("ai");
   document.getElementById("info").addEventListener("click", function () { ai.showModal(); ai.scrollTop = 0; });
@@ -300,7 +329,7 @@
   video.addEventListener("volumechange", function () { if (!video.muted) unmute.hidden = true; });
   function play(u) {
     video.poster = poster(name, u);
-    video.src = MEDIA + encodeURIComponent(name) + ask(u);
+    video.src = MEDIA + (folder || "") + encodeURIComponent(name) + ask(u);
     video.muted = false;
     var p = video.play();
     if (p && p.catch) p.catch(function () { video.muted = true; unmute.hidden = false; video.play().catch(function () {}); });

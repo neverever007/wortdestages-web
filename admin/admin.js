@@ -702,7 +702,7 @@
     try { rows = await rpc(p, "admin_new_users", { p_days: 30 }); }
     catch (e) { view().innerHTML = head("Zitat des Tages · Neue Nutzer") + `<div class="note-box">${esc(e.message)}</div>`; return; }
     view().innerHTML = head("Zitat des Tages · Neue Nutzer", `${rows.length} in den letzten 30 Tagen`) + `<section class="panel">${table([
-      { label: "Nutzer", html: (x) => `${esc(x.avatar && !x.avatar.startsWith("ADMIN") ? x.avatar : "")} ${esc(x.username)}` },
+      { label: "Nutzer", html: (x) => `${esc(x.avatar && !/^(ADMIN|B_)/.test(x.avatar) ? x.avatar : "")} ${esc(x.username)}` },
       { label: "E-Mail", get: (x) => x.email },
       { label: "Registriert", get: (x) => dateTime(x.created_at) },
       { label: "Zuletzt aktiv", get: (x) => (x.last_seen ? shortDay(x.last_seen) : "–") },
@@ -1574,8 +1574,9 @@
     const kindLabel = (r) => r.kind === "video" ? "Video" : r.kind === "author" ? "Autor" : "Beitrag";
     const context = (r) => {
       if (r.kind === "video") {
-        const t = r.target_label.replace(/^videos\//, "").replace(/\.[^.]+$/, "");
-        return `🎬 <a href="https://wortdestages.eu/video/?${videoSlug(t)}" target="_blank" rel="noopener">${esc(t)} ↗</a>`;
+        const anim = r.target_label.startsWith("videos/animation/");
+        const t = r.target_label.replace(/^videos\/(animation\/)?/, "").replace(/\.[^.]+$/, "");
+        return `🎬 <a href="https://wortdestages.eu/video/?${anim ? "animation-" + videoSlug(t.replace(/ – /g, " ")) : videoSlug(t)}" target="_blank" rel="noopener">${esc(t)} ↗</a>`;
       }
       if (r.kind === "author") return `👤 Autorenseite <b>${esc(r.target_label)}</b> (Austausch)`;
       return `💬 Beitrag von <b>${esc(r.target_owner || "?")}</b>: <span class="quote-ctx">„${esc(r.target_label)}${r.target_label.length >= 160 ? "…" : ""}“</span>`;
