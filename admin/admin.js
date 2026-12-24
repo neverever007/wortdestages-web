@@ -963,9 +963,9 @@
     zitat: ["instagram", "facebook", "tiktok", "youtube", "threads", "x"],
     wort: ["youtube", "tiktok", "instagram", "facebook", "pinterest", "threads", "x"],
   };
-  const PLATFORM_NAMES = { instagram: "Instagram", facebook: "Facebook", tiktok: "TikTok", youtube: "YouTube", threads: "Threads", x: "X", pinterest: "Pinterest", "tiktok-videos": "TikTok-Videos", "youtube-videos": "YouTube-Videos" };
-  // Plattformen, die nicht täglich gepostet werden (z. B. App-Videos auf @zdt.social und @zitatdestages-app) – nicht in der Tages-Historie
-  const NOT_DAILY = new Set(["tiktok-videos", "youtube-videos"]);
+  const PLATFORM_NAMES = { instagram: "Instagram", facebook: "Facebook", tiktok: "TikTok", youtube: "YouTube", threads: "Threads", x: "X", pinterest: "Pinterest", "tiktok-videos": "TikTok-Videos", "tiktok-animation": "TikTok-Animationen", "youtube-videos": "YouTube-Videos" };
+  // Plattformen ohne tägliches Zitat (App-Videos auf @zdt.social und @zitatdestages-app, Animationen auf @zitatdestages.animation) – nicht in der Tages-Historie
+  const NOT_DAILY = new Set(["tiktok-videos", "tiktok-animation", "youtube-videos"]);
   const SOCIAL_STATE = {
     sent: { icon: "✓", label: "Veröffentlicht", cls: "ok" },
     scheduled: { icon: "✓", label: "Veröffentlicht", cls: "ok" }, // ältere Einträge der Zitat-Pipeline
@@ -1011,7 +1011,16 @@
   }
 
   // Farbe folgt der Plattform, nie dem Rang (Referenzpalette, dunkle Stufen)
-  const PLATFORM_COLOR = { instagram: "#d55181", facebook: "#3987e5", tiktok: "#199e70", youtube: "#e66767", threads: "#9085e9", x: "#c98500", pinterest: "#d95926", "tiktok-videos": "#4fc9a4", "youtube-videos": "#f2a3a3" };
+  const PLATFORM_COLOR = { instagram: "#d55181", facebook: "#3987e5", tiktok: "#199e70", youtube: "#e66767", threads: "#9085e9", x: "#c98500", pinterest: "#d95926", "tiktok-videos": "#4fc9a4", "tiktok-animation": "#a8d672", "youtube-videos": "#f2a3a3" };
+
+  // Beiträge einer App. @zdt.social (Zitat) hängt am Buffer-Konto von Wort des Tages und steht deshalb in dessen Datenbank.
+  async function socialPosts(p, query) {
+    const load = (from) => api(from, `social_metrics?${query}&app=eq.${p}`);
+    const other = p === "zitat" && loggedIn("wort") ? load("wort").catch(() => []) : [];
+    const [own, extra] = await Promise.all([load(p), other]);
+    const ids = new Set(own.map((r) => r.post_id));
+    return [...own, ...extra.filter((r) => !ids.has(r.post_id))].sort((a, b) => (a.day < b.day ? 1 : a.day > b.day ? -1 : 0));
+  }
 
   // Kennzahlen aus Buffer (Tabelle social_metrics)
   function metricsSection(p, rows) {
@@ -1111,7 +1120,7 @@
   function itemsSection(p, items, posts) {
     const id = `items-${p}`;
     const best = {};
-    posts.forEach((r) => {
+    posts.filter((r) => !NOT_DAILY.has(r.platform)).forEach((r) => {
       const k = `${r.day}|${r.platform}`;
       best[k] = Math.max(best[k] || 0, Number(r.views) || 0);
     });
@@ -1160,7 +1169,7 @@
     {
       let posts = [];
       try {
-        posts = await api(p, `social_metrics?select=post_id,platform,day,link,text_snippet,views,reach,likes,comments,shares,saves,avg_watch_sec,updated_at&app=eq.${p}&order=day.desc`);
+        posts = await socialPosts(p, "select=post_id,platform,day,link,text_snippet,views,reach,likes,comments,shares,saves,avg_watch_sec,updated_at&order=day.desc");
         const m = metricsSection(p, posts);
         html += m.html;
         yesterday = yesterdaySection(p, posts);
@@ -1204,7 +1213,7 @@
     const cols = "post_id,platform,day,link,text_snippet,views,reach,likes,comments,shares,saves,updated_at";
     const data = {}, errors = {};
     await Promise.all(apps.map(async (p) => {
-      try { data[p] = await api(p, `social_metrics?select=${cols}&app=eq.${p}&order=day.desc`); } catch (e) { errors[p] = e.message; }
+      try { data[p] = await socialPosts(p, `select=${cols}&order=day.desc`); } catch (e) { errors[p] = e.message; }
     }));
     const today_ = await Promise.all(apps.map((p) => socialToday(p)));
     const loaded = apps.filter((p) => data[p]);
@@ -1497,7 +1506,7 @@
     const out = [], errors = [];
     await Promise.all(Object.keys(PROJECTS).filter(loggedIn).map(async (p) => {
       try {
-        (await api(p, `social_metrics?select=post_id,platform,day,sent_at,link,text_snippet,comments,updated_at&app=eq.${p}&comments=gt.0&order=day.desc`))
+        (await socialPosts(p, "select=post_id,platform,day,sent_at,link,text_snippet,comments,updated_at&comments=gt.0&order=day.desc"))
           .forEach((r) => out.push({ ...r, app: p, key: `${p}|${r.platform}|${r.post_id}`, n: Number(r.comments) || 0 }));
       } catch (e) { errors.push({ app: p, error: e.message }); }
     }));
