@@ -2,7 +2,7 @@
 
 > wortdestages.eu zeigt jeden Tag ein besonderes deutsches Wort (mit Bedeutung, Aussprache, Beispielsatz und Synonymen) und ein Zitat großer Köpfe (mit Herkunft und kurzer Erklärung). Dazu gibt es die kostenlosen Android-Apps „Wort des Tages“ und „Zitat des Tages“ – ohne Werbung, mit Erinnerung am Morgen, Favoriten, Quiz und Community.
 
-Sprache: Deutsch. Stand: 2026-12-24. Neue Inhalte erscheinen täglich um Mitternacht (deutsche Zeit).
+Sprache: Deutsch. Stand: 2026-12-25. Neue Inhalte erscheinen täglich um Mitternacht (deutsche Zeit).
 
 ## Seiten
 
@@ -22,6 +22,7 @@ Sprache: Deutsch. Stand: 2026-12-24. Neue Inhalte erscheinen täglich um Mittern
 
 ## Neueste Wörter
 
+- [Inkarnation](https://wortdestages.eu/wort/inkarnation/): Im Christentum die Menschwerdung Gottes in Jesus Christus, die an Weihnachten gefeiert wird; allgemein auch Verkörperung.
 - [Christmette](https://wortdestages.eu/wort/christmette/): Festlicher Gottesdienst in der Heiligen Nacht, in dem die Geburt Jesu gefeiert wird – traditionell um Mitternacht.
 - [Herbergssuche](https://wortdestages.eu/wort/herbergssuche/): Die biblische Suche von Maria und Josef nach einer Unterkunft in Betlehem; auch ein Adventsbrauch.
 - [Morgenstern](https://wortdestages.eu/wort/morgenstern/): Der Planet Venus, wenn er hell am Morgenhimmel leuchtet; in christlichen Liedern ein Bild für Christus („Wie schön leuchtet der Morgenstern“).
@@ -81,10 +82,10 @@ Sprache: Deutsch. Stand: 2026-12-24. Neue Inhalte erscheinen täglich um Mittern
 - [bonfortionös](https://wortdestages.eu/wort/bonfortionoes/): Außergewöhnlich prächtig, luxuriös oder beeindruckend; beschreibt etwas, das durch seine besondere Qualität, Eleganz oder Großartigkeit hervorsticht.
 - [Chiffre](https://wortdestages.eu/wort/chiffre/): Ein Zeichen, Ausdruck oder Bild mit verschlüsselter oder symbolischer Bedeutung.
 - [Paradox](https://wortdestages.eu/wort/paradox/): Eine Aussage oder Situation, die sich scheinbar widerspricht und dennoch einen Sinn haben kann.
-- [Abstrus](https://wortdestages.eu/wort/abstrus/): Schwer nachvollziehbar, verworren oder abwegig.
 
 ## Neueste Zitate
 
+- [„Fürchtet euch nicht! Siehe, ich verkündige euch große Freude, die allem Volk widerfahren wird.“ – Bibel](https://wortdestages.eu/zitat/2026-12-25/)
 - [„Allüberall auf den Tannenspitzen sah ich goldene Lichtlein sitzen; und droben aus dem Himmelstor sah mit großen Augen das Christkind hervor.“ – Theodor Storm](https://wortdestages.eu/zitat/2026-12-24/)
 - [„Denkt euch, ich habe das Christkind gesehn! Es kam aus dem Walde, das Mützchen voll Schnee, mit rotgefrorenem Näschen.“ – Anna Ritter](https://wortdestages.eu/zitat/2026-12-23/)
 - [„Am Brunnen vor dem Tore, da steht ein Lindenbaum; ich träumt in seinem Schatten so manchen süßen Traum.“ – Wilhelm Müller](https://wortdestages.eu/zitat/2026-12-22/)
@@ -114,4 +115,3 @@ Sprache: Deutsch. Stand: 2026-12-24. Neue Inhalte erscheinen täglich um Mittern
 - [„Kürze ist des Witzes Seele.“ – William Shakespeare](https://wortdestages.eu/zitat/2026-11-28/)
 - [„Die Stadt Göttingen, berühmt durch ihre Würste und Universität, gehört dem Könige von Hannover.“ – Heinrich Heine](https://wortdestages.eu/zitat/2026-11-27/)
 - [„Der Mensch ist von Natur aus ein staatenbildendes Lebewesen.“ – Aristoteles](https://wortdestages.eu/zitat/2026-11-26/)
-- [„Der Würfel ist geworfen.“ – Julius Caesar](https://wortdestages.eu/zitat/2026-11-25/)

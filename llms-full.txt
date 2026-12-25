@@ -2,7 +2,7 @@
 
 > wortdestages.eu zeigt jeden Tag ein besonderes deutsches Wort (mit Bedeutung, Aussprache, Beispielsatz und Synonymen) und ein Zitat großer Köpfe (mit Herkunft und kurzer Erklärung). Dazu gibt es die kostenlosen Android-Apps „Wort des Tages“ und „Zitat des Tages“ – ohne Werbung, mit Erinnerung am Morgen, Favoriten, Quiz und Community.
 
-Sprache: Deutsch. Stand: 2026-12-24. Neue Inhalte erscheinen täglich um Mitternacht (deutsche Zeit).
+Sprache: Deutsch. Stand: 2026-12-25. Neue Inhalte erscheinen täglich um Mitternacht (deutsche Zeit).
 
 ## Seiten
 
@@ -23,6 +23,19 @@ Sprache: Deutsch. Stand: 2026-12-24. Neue Inhalte erscheinen täglich um Mittern
 
 ## Alle Wörter des Tages
 
+
+### Inkarnation
+
+URL: https://wortdestages.eu/wort/inkarnation/  
+Wort des Tages am: 2026-12-25
+
+**Was bedeutet „Inkarnation“?** „Inkarnation“ (Substantiv) bedeutet: Im Christentum die Menschwerdung Gottes in Jesus Christus, die an Weihnachten gefeiert wird; allgemein auch Verkörperung.
+
+**Wie spricht man „Inkarnation“ aus?** „Inkarnation“ spricht man [ɪnkaʁnaˈt͡si̯oːn] aus.
+
+**Wie verwendet man „Inkarnation“ in einem Satz?** Zum Beispiel so: „Der Pfarrer sprach in seiner Predigt über die Inkarnation: Gott kommt als Kind in die Welt.“
+
+**Welche Synonyme gibt es für „Inkarnation“?** Ähnliche Wörter sind Menschwerdung und Fleischwerdung.
 
 ### Christmette
 
@@ -2506,6 +2519,15 @@ Wort des Tages am: 2026-06-12
 
 ## Alle Zitate des Tages
 
+
+### „Fürchtet euch nicht! Siehe, ich verkündige euch große Freude, die allem Volk widerfahren wird.“ – Bibel
+
+URL: https://wortdestages.eu/zitat/2026-12-25/  
+Zitat des Tages am: 2026-12-25
+
+**Von wem stammt das Zitat „Fürchtet euch nicht! Siehe, ich verkündige euch große Freude, die allem Volk widerfahren …“?** Das Zitat stammt von Bibel (Lukas 2,10 · um 80 n. Chr.).
+
+**Was bedeutet das Zitat?** Die Botschaft des Engels an die Hirten – der Kern des Weihnachtsfestes.
 
 ### „Allüberall auf den Tannenspitzen sah ich goldene Lichtlein sitzen; und droben aus dem Himmelstor sah mit großen Augen das Christkind hervor.“ – Theodor Storm
 
