@@ -1,5 +1,21 @@
 [
   {
+    "app": "zitat",
+    "version": "2.3.0",
+    "code": 41,
+    "datum": "2026-12-26",
+    "titel": "Der Tintenshop und Belohnungen für jeden Rang",
+    "punkte": [
+      "Tinte: Deine Autorenkarten sammeln in der Kartei jetzt Tinte. Je mehr Verbindungen eine Karte hat und je wertvoller ihre Auflage ist, desto mehr",
+      "Schwarzes Loch: Zieh Autorenkarten hinein, bis zu fünf am Tag, und du bekommst Tinte für den Shop",
+      "Tintenshop: Tausche Tinte gegen Kisten, Karten, Profilbilder, Titelbilder, Kartenrücken und neue Himmel – oder gegen Wappen und Banner für deinen Clan",
+      "Rang-Belohnungen: Zu jedem der 50 Ränge liegt im Tintenshop eine Belohnung bereit, auch für die Ränge, die du schon erreicht hast",
+      "Karten ansehen: Tippe in Sammlung, Shop oder Tausch auf eine Karte. Du siehst ihren Tinten-Faktor, und ein weiterer Tipp dreht sie um",
+      "Kartei: Legst du neue Karten aus, zeigt dir die Ansicht gleich, wo sie gelandet sind",
+      "Neues Gerät: Deine Kartei und deine Einstellungen werden im Konto gesichert und kommen mit"
+    ]
+  },
+  {
     "app": "wort",
     "version": "2.1.3",
     "code": 119,
