@@ -2,7 +2,7 @@
 
 > wortdestages.eu zeigt jeden Tag ein besonderes deutsches Wort (mit Bedeutung, Aussprache, Beispielsatz und Synonymen) und ein Zitat großer Köpfe (mit Herkunft und kurzer Erklärung). Dazu gibt es die kostenlosen Android-Apps „Wort des Tages“ und „Zitat des Tages“ – ohne Werbung, mit Erinnerung am Morgen, Favoriten, Quiz und Community.
 
-Sprache: Deutsch. Stand: 2026-12-25. Neue Inhalte erscheinen täglich um Mitternacht (deutsche Zeit).
+Sprache: Deutsch. Stand: 2026-12-26. Neue Inhalte erscheinen täglich um Mitternacht (deutsche Zeit).
 
 ## Seiten
 
@@ -23,6 +23,19 @@ Sprache: Deutsch. Stand: 2026-12-25. Neue Inhalte erscheinen täglich um Mittern
 
 ## Alle Wörter des Tages
 
+
+### Benediktion
+
+URL: https://wortdestages.eu/wort/benediktion/  
+Wort des Tages am: 2026-12-26
+
+**Was bedeutet „Benediktion“?** „Benediktion“ (Substantiv) bedeutet: Segnung, Segen – in der Kirche das feierliche Segnen von Menschen oder Dingen.
+
+**Wie spricht man „Benediktion“ aus?** „Benediktion“ spricht man [benedɪkˈt͡si̯oːn] aus.
+
+**Wie verwendet man „Benediktion“ in einem Satz?** Zum Beispiel so: „Zum Abschluss des Gottesdienstes erteilte der Pfarrer die Benediktion.“
+
+**Welche Synonyme gibt es für „Benediktion“?** Ähnliche Wörter sind Segnung und Segen.
 
 ### Inkarnation
 
@@ -2519,6 +2532,15 @@ Wort des Tages am: 2026-06-12
 
 ## Alle Zitate des Tages
 
+
+### „Und ich wandre aus den Mauern bis hinaus ins freie Feld, hehres Glänzen, heil'ges Schauern! Wie so weit und still die Welt!“ – Joseph von Eichendorff
+
+URL: https://wortdestages.eu/zitat/2026-12-26/  
+Zitat des Tages am: 2026-12-26
+
+**Von wem stammt das Zitat „Und ich wandre aus den Mauern bis hinaus ins freie Feld, hehres Glänzen, heil'ges Schaue …“?** Das Zitat stammt von Joseph von Eichendorff (Weihnachten · 1837).
+
+**Was bedeutet das Zitat?** Die stille Weite der Weihnachtsnacht draußen vor der Stadt.
 
 ### „Fürchtet euch nicht! Siehe, ich verkündige euch große Freude, die allem Volk widerfahren wird.“ – Bibel
 

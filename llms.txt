@@ -2,7 +2,7 @@
 
 > wortdestages.eu zeigt jeden Tag ein besonderes deutsches Wort (mit Bedeutung, Aussprache, Beispielsatz und Synonymen) und ein Zitat großer Köpfe (mit Herkunft und kurzer Erklärung). Dazu gibt es die kostenlosen Android-Apps „Wort des Tages“ und „Zitat des Tages“ – ohne Werbung, mit Erinnerung am Morgen, Favoriten, Quiz und Community.
 
-Sprache: Deutsch. Stand: 2026-12-25. Neue Inhalte erscheinen täglich um Mitternacht (deutsche Zeit).
+Sprache: Deutsch. Stand: 2026-12-26. Neue Inhalte erscheinen täglich um Mitternacht (deutsche Zeit).
 
 ## Seiten
 
@@ -22,6 +22,7 @@ Sprache: Deutsch. Stand: 2026-12-25. Neue Inhalte erscheinen täglich um Mittern
 
 ## Neueste Wörter
 
+- [Benediktion](https://wortdestages.eu/wort/benediktion/): Segnung, Segen – in der Kirche das feierliche Segnen von Menschen oder Dingen.
 - [Inkarnation](https://wortdestages.eu/wort/inkarnation/): Im Christentum die Menschwerdung Gottes in Jesus Christus, die an Weihnachten gefeiert wird; allgemein auch Verkörperung.
 - [Christmette](https://wortdestages.eu/wort/christmette/): Festlicher Gottesdienst in der Heiligen Nacht, in dem die Geburt Jesu gefeiert wird – traditionell um Mitternacht.
 - [Herbergssuche](https://wortdestages.eu/wort/herbergssuche/): Die biblische Suche von Maria und Josef nach einer Unterkunft in Betlehem; auch ein Adventsbrauch.
@@ -81,10 +82,10 @@ Sprache: Deutsch. Stand: 2026-12-25. Neue Inhalte erscheinen täglich um Mittern
 - [Helldunkel](https://wortdestages.eu/wort/helldunkel/): Künstlerisches Spiel mit starken Kontrasten zwischen Licht und Schatten.
 - [bonfortionös](https://wortdestages.eu/wort/bonfortionoes/): Außergewöhnlich prächtig, luxuriös oder beeindruckend; beschreibt etwas, das durch seine besondere Qualität, Eleganz oder Großartigkeit hervorsticht.
 - [Chiffre](https://wortdestages.eu/wort/chiffre/): Ein Zeichen, Ausdruck oder Bild mit verschlüsselter oder symbolischer Bedeutung.
-- [Paradox](https://wortdestages.eu/wort/paradox/): Eine Aussage oder Situation, die sich scheinbar widerspricht und dennoch einen Sinn haben kann.
 
 ## Neueste Zitate
 
+- [„Und ich wandre aus den Mauern bis hinaus ins freie Feld, hehres Glänzen, heil'ges Schauern! Wie so weit und still die Welt!“ – Joseph von Eichendorff](https://wortdestages.eu/zitat/2026-12-26/)
 - [„Fürchtet euch nicht! Siehe, ich verkündige euch große Freude, die allem Volk widerfahren wird.“ – Bibel](https://wortdestages.eu/zitat/2026-12-25/)
 - [„Allüberall auf den Tannenspitzen sah ich goldene Lichtlein sitzen; und droben aus dem Himmelstor sah mit großen Augen das Christkind hervor.“ – Theodor Storm](https://wortdestages.eu/zitat/2026-12-24/)
 - [„Denkt euch, ich habe das Christkind gesehn! Es kam aus dem Walde, das Mützchen voll Schnee, mit rotgefrorenem Näschen.“ – Anna Ritter](https://wortdestages.eu/zitat/2026-12-23/)
@@ -114,4 +115,3 @@ Sprache: Deutsch. Stand: 2026-12-25. Neue Inhalte erscheinen täglich um Mittern
 - [„Wer überall ist, ist nirgends.“ – Seneca](https://wortdestages.eu/zitat/2026-11-29/)
 - [„Kürze ist des Witzes Seele.“ – William Shakespeare](https://wortdestages.eu/zitat/2026-11-28/)
 - [„Die Stadt Göttingen, berühmt durch ihre Würste und Universität, gehört dem Könige von Hannover.“ – Heinrich Heine](https://wortdestages.eu/zitat/2026-11-27/)
-- [„Der Mensch ist von Natur aus ein staatenbildendes Lebewesen.“ – Aristoteles](https://wortdestages.eu/zitat/2026-11-26/)

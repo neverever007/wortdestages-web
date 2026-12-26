@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://wortdestages.eu/</loc><lastmod>2026-12-25</lastmod></url>
-  <url><loc>https://wortdestages.eu/wort/</loc><lastmod>2026-12-25</lastmod></url>
-  <url><loc>https://wortdestages.eu/zitat/</loc><lastmod>2026-12-25</lastmod></url>
-  <url><loc>https://wortdestages.eu/archiv.html</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://wortdestages.eu/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://wortdestages.eu/wort/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://wortdestages.eu/zitat/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://wortdestages.eu/archiv.html</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://wortdestages.eu/video/</loc></url>
   <url><loc>https://wortdestages.eu/apps.html</loc></url>
   <url><loc>https://wortdestages.eu/faq.html</loc></url>
@@ -28,6 +28,7 @@
   <url><loc>https://wortdestages.eu/wort/augenstern/</loc><lastmod>2026-06-13</lastmod></url>
   <url><loc>https://wortdestages.eu/wort/barbarazweig/</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://wortdestages.eu/wort/behaglichkeit/</loc><lastmod>2026-11-07</lastmod></url>
+  <url><loc>https://wortdestages.eu/wort/benediktion/</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://wortdestages.eu/wort/beschaulichkeit/</loc><lastmod>2026-09-11</lastmod></url>
   <url><loc>https://wortdestages.eu/wort/besinnung/</loc><lastmod>2026-11-14</lastmod></url>
   <url><loc>https://wortdestages.eu/wort/blaetterrauschen/</loc><lastmod>2026-09-04</lastmod></url>
@@ -288,4 +289,5 @@
   <url><loc>https://wortdestages.eu/zitat/2026-12-23/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://wortdestages.eu/zitat/2026-12-24/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://wortdestages.eu/zitat/2026-12-25/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://wortdestages.eu/zitat/2026-12-26/</loc><lastmod>2026-12-26</lastmod></url>
 </urlset>
