@@ -2,7 +2,7 @@
 
 > wortdestages.eu zeigt jeden Tag ein besonderes deutsches Wort (mit Bedeutung, Aussprache, Beispielsatz und Synonymen) und ein Zitat großer Köpfe (mit Herkunft und kurzer Erklärung). Dazu gibt es die kostenlosen Android-Apps „Wort des Tages“ und „Zitat des Tages“ – ohne Werbung, mit Erinnerung am Morgen, Favoriten, Quiz und Community.
 
-Sprache: Deutsch. Stand: 2026-12-26. Neue Inhalte erscheinen täglich um Mitternacht (deutsche Zeit).
+Sprache: Deutsch. Stand: 2026-12-27. Neue Inhalte erscheinen täglich um Mitternacht (deutsche Zeit).
 
 ## Seiten
 
@@ -23,6 +23,19 @@ Sprache: Deutsch. Stand: 2026-12-26. Neue Inhalte erscheinen täglich um Mittern
 
 ## Alle Wörter des Tages
 
+
+### Raunächte
+
+URL: https://wortdestages.eu/wort/raunaechte/  
+Wort des Tages am: 2026-12-27
+
+**Was bedeutet „Raunächte“?** „Raunächte“ (Substantiv) bedeutet: Die zwölf Nächte zwischen Weihnachten und dem 6. Januar, um die sich viele alte Bräuche und Sagen ranken.
+
+**Wie spricht man „Raunächte“ aus?** „Raunächte“ spricht man [ˈʁaʊ̯ˌnɛçtə] aus.
+
+**Wie verwendet man „Raunächte“ in einem Satz?** Zum Beispiel so: „In den Raunächten soll man der Überlieferung nach keine Wäsche aufhängen.“
+
+**Welche Synonyme gibt es für „Raunächte“?** Ähnliche Wörter sind Rauhnächte und Zwölften.
 
 ### Benediktion
 
@@ -2532,6 +2545,15 @@ Wort des Tages am: 2026-06-12
 
 ## Alle Zitate des Tages
 
+
+### „Weh mir, wo nehm ich, wenn es Winter ist, die Blumen, und wo den Sonnenschein und Schatten der Erde?“ – Friedrich Hölderlin
+
+URL: https://wortdestages.eu/zitat/2026-12-27/  
+Zitat des Tages am: 2026-12-27
+
+**Von wem stammt das Zitat „Weh mir, wo nehm ich, wenn es Winter ist, die Blumen, und wo den Sonnenschein und Schatt …“?** Das Zitat stammt von Friedrich Hölderlin (Hälfte des Lebens · 1804).
+
+**Was bedeutet das Zitat?** Hölderlins Klage über den Lebenswinter, in dem Wärme und Farbe fehlen.
 
 ### „Und ich wandre aus den Mauern bis hinaus ins freie Feld, hehres Glänzen, heil'ges Schauern! Wie so weit und still die Welt!“ – Joseph von Eichendorff
 

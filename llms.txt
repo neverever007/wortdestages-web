@@ -2,7 +2,7 @@
 
 > wortdestages.eu zeigt jeden Tag ein besonderes deutsches Wort (mit Bedeutung, Aussprache, Beispielsatz und Synonymen) und ein Zitat großer Köpfe (mit Herkunft und kurzer Erklärung). Dazu gibt es die kostenlosen Android-Apps „Wort des Tages“ und „Zitat des Tages“ – ohne Werbung, mit Erinnerung am Morgen, Favoriten, Quiz und Community.
 
-Sprache: Deutsch. Stand: 2026-12-26. Neue Inhalte erscheinen täglich um Mitternacht (deutsche Zeit).
+Sprache: Deutsch. Stand: 2026-12-27. Neue Inhalte erscheinen täglich um Mitternacht (deutsche Zeit).
 
 ## Seiten
 
@@ -22,6 +22,7 @@ Sprache: Deutsch. Stand: 2026-12-26. Neue Inhalte erscheinen täglich um Mittern
 
 ## Neueste Wörter
 
+- [Raunächte](https://wortdestages.eu/wort/raunaechte/): Die zwölf Nächte zwischen Weihnachten und dem 6. Januar, um die sich viele alte Bräuche und Sagen ranken.
 - [Benediktion](https://wortdestages.eu/wort/benediktion/): Segnung, Segen – in der Kirche das feierliche Segnen von Menschen oder Dingen.
 - [Inkarnation](https://wortdestages.eu/wort/inkarnation/): Im Christentum die Menschwerdung Gottes in Jesus Christus, die an Weihnachten gefeiert wird; allgemein auch Verkörperung.
 - [Christmette](https://wortdestages.eu/wort/christmette/): Festlicher Gottesdienst in der Heiligen Nacht, in dem die Geburt Jesu gefeiert wird – traditionell um Mitternacht.
@@ -81,10 +82,10 @@ Sprache: Deutsch. Stand: 2026-12-26. Neue Inhalte erscheinen täglich um Mittern
 - [Schauder](https://wortdestages.eu/wort/schauder/): Ein plötzliches Gefühl von Frösteln, Furcht oder unheimlicher Ergriffenheit.
 - [Helldunkel](https://wortdestages.eu/wort/helldunkel/): Künstlerisches Spiel mit starken Kontrasten zwischen Licht und Schatten.
 - [bonfortionös](https://wortdestages.eu/wort/bonfortionoes/): Außergewöhnlich prächtig, luxuriös oder beeindruckend; beschreibt etwas, das durch seine besondere Qualität, Eleganz oder Großartigkeit hervorsticht.
-- [Chiffre](https://wortdestages.eu/wort/chiffre/): Ein Zeichen, Ausdruck oder Bild mit verschlüsselter oder symbolischer Bedeutung.
 
 ## Neueste Zitate
 
+- [„Weh mir, wo nehm ich, wenn es Winter ist, die Blumen, und wo den Sonnenschein und Schatten der Erde?“ – Friedrich Hölderlin](https://wortdestages.eu/zitat/2026-12-27/)
 - [„Und ich wandre aus den Mauern bis hinaus ins freie Feld, hehres Glänzen, heil'ges Schauern! Wie so weit und still die Welt!“ – Joseph von Eichendorff](https://wortdestages.eu/zitat/2026-12-26/)
 - [„Fürchtet euch nicht! Siehe, ich verkündige euch große Freude, die allem Volk widerfahren wird.“ – Bibel](https://wortdestages.eu/zitat/2026-12-25/)
 - [„Allüberall auf den Tannenspitzen sah ich goldene Lichtlein sitzen; und droben aus dem Himmelstor sah mit großen Augen das Christkind hervor.“ – Theodor Storm](https://wortdestages.eu/zitat/2026-12-24/)
@@ -114,4 +115,3 @@ Sprache: Deutsch. Stand: 2026-12-26. Neue Inhalte erscheinen täglich um Mittern
 - [„Eine Schwalbe macht noch keinen Frühling.“ – Aristoteles](https://wortdestages.eu/zitat/2026-11-30/)
 - [„Wer überall ist, ist nirgends.“ – Seneca](https://wortdestages.eu/zitat/2026-11-29/)
 - [„Kürze ist des Witzes Seele.“ – William Shakespeare](https://wortdestages.eu/zitat/2026-11-28/)
-- [„Die Stadt Göttingen, berühmt durch ihre Würste und Universität, gehört dem Könige von Hannover.“ – Heinrich Heine](https://wortdestages.eu/zitat/2026-11-27/)
