@@ -1,6 +1,21 @@
 [
   {
     "app": "zitat",
+    "version": "2.5.0",
+    "code": 44,
+    "datum": "2026-12-27",
+    "titel": "Kartei: leichter verbinden, mehr Übersicht",
+    "punkte": [
+      "Rat zum Verbinden: Beide Karten liegen jetzt unten nebeneinander. Ein Tipp auf „Verbinden“ genügt, auch wenn sie weit auseinander liegen. Gedrückt halten zeigt eine Karte groß",
+      "Verbinden aus der Karte heraus: Alle Karten, die infrage kommen, liegen groß und sortiert vor dir. Was zusammenpasst, findest du selbst heraus",
+      "Register: Lange Schlagwörter laufen beim Antippen durch. Beim Blättern wählst du direkt über der Leiste, welche Karten du durchsehen möchtest",
+      "Neue Karten aus der Schublade und das Zitat des Tages suchen sich einen freien Platz und liegen nebeneinander",
+      "Das schwarze Loch bleibt an seinem Platz. Doppelte Karten bleiben im Kasten, und wer zurück in den Kasten kommt, gibt seine Nummer ab",
+      "Kommentare lassen sich jetzt überall melden, und du erfährst, was aus deiner Meldung geworden ist"
+    ]
+  },
+  {
+    "app": "zitat",
     "version": "2.4.1",
     "code": 43,
     "datum": "2026-12-26",

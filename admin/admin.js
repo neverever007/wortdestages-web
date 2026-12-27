@@ -636,38 +636,116 @@
     });
   }
 
-  // ---------- Meldungen: Zitat
-  async function renderZitatReports() {
-    const p = "zitat";
-    view().innerHTML = head("Zitat des Tages · Meldungen") + loading();
-    let rows;
-    try { rows = await rpc(p, "admin_reports"); }
-    catch (e) { view().innerHTML = head("Zitat des Tages · Meldungen") + `<div class="note-box">${esc(e.message)}</div>`; return; }
-    view().innerHTML = head("Zitat des Tages · Meldungen", `${rows.length} offen`) + (rows.length ? `<div class="list">${rows.map((r, i) => `
-      <article class="item" data-i="${i}">
-        <div class="meta">${r.post_id ? (r.kind === "thought" ? "Gedanke" : "Zitat-Beitrag") : "Profil"} von ${esc(r.username || "?")} · ${fmt(r.reports)}× gemeldet · zuletzt ${dateTime(r.last_at)}</div>
-        <div class="body">${esc(r.text)}</div>
-        <div class="meta">Gründe: ${esc(r.reasons)}</div>
-        <div class="actions">
-          ${r.post_id ? `<button class="btn small danger" data-delete>Beitrag löschen</button>` : ""}
-          <button class="btn small" data-keep>${r.post_id ? "Behalten (erledigt)" : "Erledigt"}</button>
-        </div>
-      </article>`).join("")}</div>` : `<p class="empty">Keine offenen Meldungen.</p>`);
-    view().querySelectorAll(".item").forEach((el) => {
-      const r = rows[Number(el.dataset.i)];
-      const act = async (del) => {
-        if (del && !confirm("Beitrag endgültig löschen?")) return;
-        el.querySelectorAll("button").forEach((b) => { b.disabled = true; });
-        try {
-          await rpc(p, "admin_resolve_report", { p_post: r.post_id, p_user: r.user_id, p_delete: del });
-          toast(del ? "Beitrag gelöscht" : "Erledigt");
-          el.remove();
-          stats.zitat = null; loadStats("zitat");
-        } catch (e) { toast(e.message, true); el.querySelectorAll("button").forEach((b) => { b.disabled = false; }); }
+  // ---------- Meldungen: Zitat (Beitrag, Profil, Kommentar) – annehmen/ablehnen mit Nachrichten, Historie je Person
+  const REPORT_KINDS = { post: "Beitragsmeldung", profile: "Profilmeldung", comment_post: "Kommentarmeldung · Beitrag", comment_video: "Kommentarmeldung · Video", comment_author: "Kommentarmeldung · Autor" };
+  const reportThing = (k) => k === "post" ? "Beitrag" : k === "profile" ? "Profil" : "Kommentar";
+  const reportOutcome = (r) => r.decision === "accepted"
+    ? "Angenommen · " + ({ deleted: "Inhalt entfernt", warned: "verwarnt", deleted_warned: "Inhalt entfernt und verwarnt" }[r.measure] || "ohne Maßnahme")
+    : r.decision === "rejected" ? "Abgelehnt" : "Erledigt";
+  // Videos haben eine eigene Seite; alles andere gibt es nur in der App
+  const reportLink = (r) => {
+    if (!r.target_exists || !String(r.link || "").startsWith("video:")) return "";
+    const file = r.link.slice(6), t = file.replace(/^videos\/(animation\/)?/, "").replace(/\.[^.]+$/, "");
+    const slug = file.startsWith("videos/animation/") ? "animation-" + videoSlug(t.replace(/ – /g, " ")) : videoSlug(t);
+    return `<a class="btn small ghost" href="https://wortdestages.eu/video/?${slug}" target="_blank" rel="noopener">Video ansehen ↗</a>`;
+  };
+  const reportName = (id, name) => id ? `<button class="linkish" type="button" data-user="${esc(id)}" title="Historie der Meldungen">${esc(name || "?")}</button>` : esc(name || "?");
+
+  const reportCard = (r, i) => `
+    <article class="item report" data-i="${i}">
+      <div class="meta"><b class="r-kind">${esc(REPORT_KINDS[r.kind] || "Meldung")}</b> · zuletzt ${dateTime(r.last_at)}${r.context ? ` · ${esc(r.context)}` : ""}</div>
+      <div>${reportName(r.user_id, r.username)} <span class="muted small">insgesamt ${fmt(r.user_reports)}× gemeldet, ${fmt(r.user_accepted)}× angenommen</span></div>
+      ${r.snapshot ? `<div class="body">„${esc(r.snapshot)}“</div>` : ""}
+      ${!r.target_exists && r.kind !== "profile" ? `<div class="meta">Der Inhalt ist inzwischen gelöscht.</div>` : ""}
+      <div class="r-reasons">${r.reports.map((m) => `<div>${reportName(m.user_id, m.username)}: ${esc(m.reason)} <span class="muted small">${dateTime(m.created_at)}</span></div>`).join("")}</div>
+      ${r.status === "done" ? `<div class="meta"><b>${esc(reportOutcome(r))}</b>${r.decided_at ? ` · ${dateTime(r.decided_at)}` : ""}${r.decided_by ? ` · ${esc(r.decided_by)}` : ""}</div>
+        ${r.reporter_note ? `<div class="meta">An Meldende: ${esc(r.reporter_note)}</div>` : ""}${r.user_note ? `<div class="meta">An ${esc(r.username || "?")}: ${esc(r.user_note)}</div>` : ""}` : ""}
+      <div class="actions">${reportLink(r)}${r.status === "open" ? `<button class="btn small danger" data-accept>Annehmen</button><button class="btn small" data-reject>Ablehnen</button>` : ""}</div>
+      <form class="reply" hidden></form>
+    </article>`;
+
+  function bindReports(root, rows, reload) {
+    root.querySelectorAll("[data-user]").forEach((b) => { b.onclick = () => renderUserReports(b.dataset.user, reload); });
+    root.querySelectorAll(".item.report").forEach((el) => {
+      const r = rows[Number(el.dataset.i)], form = el.querySelector("form.reply");
+      const open = (accept) => {
+        const what = reportThing(r.kind), canDelete = r.kind !== "profile" && r.target_exists;
+        const quoted = r.snapshot && r.kind !== "profile" ? ` („${r.snapshot.slice(0, 80)}${r.snapshot.length > 80 ? "…" : ""}“)` : "";
+        form.innerHTML = `
+          ${accept ? `<div class="r-measures">${canDelete ? `<label><input type="checkbox" name="del" checked> ${what} entfernen</label>` : ""}
+            <label><input type="checkbox" name="warn"${canDelete ? "" : " checked"}> ${esc(r.username || "Person")} verwarnen</label></div>
+            <label data-userbox>Nachricht an ${esc(r.username || "die gemeldete Person")}<textarea name="user" maxlength="600"></textarea></label>` : ""}
+          <label>Nachricht an ${r.reports.length === 1 ? esc(r.reports[0].username || "die meldende Person") + " (hat gemeldet)" : `die ${r.reports.length} Meldenden`}<textarea name="reporter" maxlength="600"></textarea></label>
+          <p class="muted small">Leere Felder werden nicht verschickt. Wer gemeldet hat, erfährt die gemeldete Person nicht.</p>
+          <div class="actions"><button class="btn small ${accept ? "danger" : "primary"}" type="submit">${accept ? "Annehmen" : "Ablehnen"}</button><button class="btn small ghost" type="button" data-cancel>Abbrechen</button></div>`;
+        form.hidden = false;
+        const f = form.elements, touched = {};
+        // Vorschlagstexte folgen der Maßnahme, bis man selbst etwas schreibt
+        const suggest = () => {
+          const del = !!f.del?.checked, warn = !!f.warn?.checked;
+          if (!touched.reporter) f.reporter.value = !accept ? "Danke für deine Meldung. Wir haben sie geprüft und keinen Verstoß gegen unsere Regeln gefunden."
+            : del ? `Danke für deine Meldung. Wir haben sie geprüft und den ${what} entfernt.`
+            : warn ? "Danke für deine Meldung. Wir haben sie geprüft und die Person verwarnt."
+            : "Danke für deine Meldung. Wir haben sie geprüft und angenommen.";
+          if (!accept) return;
+          form.querySelector("[data-userbox]").hidden = !del && !warn;
+          if (!touched.user) f.user.value = del && warn ? `Dein ${what}${quoted} hat gegen unsere Regeln verstoßen. Wir haben ihn entfernt und verwarnen dich hiermit.`
+            : del ? `Dein ${what}${quoted} hat gegen unsere Regeln verstoßen. Deshalb haben wir ihn entfernt.`
+            : `Dein ${what}${quoted} verstößt gegen unsere Regeln. Bitte achte künftig darauf, respektvoll zu bleiben.`;
+        };
+        suggest();
+        f.reporter.oninput = () => { touched.reporter = true; };
+        if (f.user) f.user.oninput = () => { touched.user = true; };
+        [f.del, f.warn].forEach((c) => { if (c) c.onchange = suggest; });
+        form.querySelector("[data-cancel]").onclick = () => { form.hidden = true; };
+        form.onsubmit = async (ev) => {
+          ev.preventDefault();
+          const del = !!f.del?.checked, warn = !!f.warn?.checked;
+          form.querySelectorAll("button").forEach((b) => { b.disabled = true; });
+          try {
+            await rpc("zitat", "admin_decide_report", { p_target: r.target, p_accept: accept, p_delete: del, p_warn: warn,
+              p_reporter_note: f.reporter.value, p_user_note: accept && (del || warn) ? f.user.value : "" });
+            toast(accept ? "Meldung angenommen" : "Meldung abgelehnt");
+            stats.zitat = null; loadStats("zitat");
+            await reload();
+          } catch (e) { toast(e.message, true); form.querySelectorAll("button").forEach((b) => { b.disabled = false; }); }
+        };
       };
-      el.querySelector("[data-delete]")?.addEventListener("click", () => act(true));
-      el.querySelector("[data-keep]").addEventListener("click", () => act(false));
+      const yes = el.querySelector("[data-accept]"), no = el.querySelector("[data-reject]");
+      if (yes) yes.onclick = () => open(true);
+      if (no) no.onclick = () => open(false);
     });
+  }
+
+  let reportTab = "open";
+  async function renderZitatReports() {
+    const title = "Zitat des Tages · Meldungen";
+    view().innerHTML = head(title) + loading();
+    let rows;
+    try { rows = await rpc("zitat", "admin_report_cases", { p_status: reportTab }); }
+    catch (e) { view().innerHTML = head(title) + `<div class="note-box">${esc(e.message)}</div>`; return; }
+    view().innerHTML = head(title, `${rows.length} ${reportTab === "open" ? "offen" : "erledigt"} · Klick auf einen Namen zeigt die Historie`)
+      + `<div class="actions r-tabs"><button class="btn small${reportTab === "open" ? " primary" : ""}" data-tab="open">Offen</button><button class="btn small${reportTab === "done" ? " primary" : ""}" data-tab="done">Erledigt</button></div>`
+      + (rows.length ? `<div class="list">${rows.map(reportCard).join("")}</div>` : `<p class="empty">${reportTab === "open" ? "Keine offenen Meldungen." : "Noch keine erledigten Meldungen."}</p>`);
+    view().querySelectorAll("[data-tab]").forEach((b) => { b.onclick = () => { reportTab = b.dataset.tab; renderZitatReports(); }; });
+    bindReports(view(), rows, renderZitatReports);
+  }
+
+  // Historie einer Person: gegen sie und von ihr
+  async function renderUserReports(id, back = renderZitatReports) {
+    view().innerHTML = head("Historie der Meldungen") + loading();
+    let h;
+    try { h = await rpc("zitat", "admin_user_reports", { p_user: id }); }
+    catch (e) { view().innerHTML = head("Historie der Meldungen") + `<div class="note-box">${esc(e.message)}</div>`; return; }
+    const ok = h.against.filter((r) => r.decision === "accepted");
+    view().innerHTML = head(`Meldungen · ${h.username}`, `${fmt(h.against.reduce((a, r) => a + r.reports.length, 0))}× gemeldet · ${ok.length} angenommen · ${ok.filter((r) => /warned/.test(r.measure || "")).length} Verwarnungen · ${h.made.length} selbst abgegeben`)
+      + `<div class="actions r-tabs"><button class="btn small" data-back>‹ Zurück</button></div>
+      <h2 class="sec-title">Gemeldet worden</h2>` + (h.against.length ? `<div class="list">${h.against.map(reportCard).join("")}</div>` : `<p class="empty">Noch nie gemeldet.</p>`)
+      + `<h2 class="sec-title">Selbst gemeldet</h2>` + (h.made.length ? `<div class="list">${h.made.map((m) => `
+        <article class="item"><div class="meta"><b class="r-kind">${esc(REPORT_KINDS[m.kind] || "Meldung")}</b> · ${dateTime(m.created_at)} · ${m.status === "open" ? "offen" : m.decision === "accepted" ? "angenommen" : m.decision === "rejected" ? "abgelehnt" : "erledigt"}</div>
+        <div>${reportThing(m.kind)} von ${reportName(m.user_id, m.username)}</div>${m.snapshot ? `<div class="body">„${esc(m.snapshot)}“</div>` : ""}<div class="meta">Grund: ${esc(m.reason)}</div></article>`).join("")}</div>` : `<p class="empty">Hat noch nichts gemeldet.</p>`);
+    view().querySelector("[data-back]").onclick = () => back();
+    bindReports(view(), h.against, () => renderUserReports(id, back));
   }
 
   // ---------- App-Ideen: Zitat
@@ -1516,19 +1594,42 @@
       try { (await api(p, `social_comments?select=*&order=published_at.desc&limit=200`)).forEach((r) => texts.push({ ...r, app: r.app || p })); }
       catch { /* Tabelle fehlt in dieser App noch */ }
     }));
-    const direct = new Set(texts.map((t) => `${t.app}|${t.platform}`));
-    return { rows: out.filter((r) => !direct.has(`${r.app}|${r.platform}`)), texts, errors };
+    // Wo die Texte vorliegen, entfällt die reine Zählerzeile. „youtube-videos“ sind Videos desselben YouTube-Kanals,
+    // deshalb zählt die Plattform ohne Zusatz – sonst stünde derselbe Kommentar zweimal da.
+    const base = (pl) => String(pl).split("-")[0];
+    const direct = new Set(texts.map((t) => `${t.app}|${base(t.platform)}`));
+    const once = [...new Map(texts.map((t) => [t.id, t])).values()].sort((a, b) => String(b.published_at).localeCompare(String(a.published_at)));
+    return { rows: out.filter((r) => !direct.has(`${r.app}|${base(r.platform)}`)), texts: once, errors };
   }
+  // Haken „erledigt“ – liegt in der Datenbank der jeweiligen App (Tabelle admin_done), gilt also auf allen Geräten
+  const doneKey = {
+    app: (r) => `app|${r.kind}|${r.id}`,
+    text: (t) => `text|${t.platform}|${t.id}`,
+    count: (r) => `count|${r.platform}|${r.post_id}|${r.n}`, // mit Anzahl: kommt ein Kommentar dazu, ist die Zeile wieder offen
+  };
+  async function fetchDone() {
+    const done = new Set(), errors = [];
+    await Promise.all(Object.keys(PROJECTS).filter(loggedIn).map(async (p) => {
+      try { (await api(p, "admin_done?select=key&order=done_at.desc&limit=1000")).forEach((r) => done.add(`${p}|${r.key}`)); }
+      catch (e) { errors.push({ app: p, error: e.message }); }
+    }));
+    return { done, errors };
+  }
+  const setDone = (p, key, on) => on
+    ? api(p, "admin_done?on_conflict=key", { method: "POST", body: { key }, prefer: "resolution=ignore-duplicates,return=minimal" })
+    : api(p, `admin_done?key=eq.${encodeURIComponent(key)}`, { method: "DELETE", prefer: "return=minimal" });
+  const doneBox = (p, key, on) => `<label class="c-done" title="Erledigt"><input type="checkbox" data-done="${esc(key)}" data-app="${p}"${on ? " checked" : ""}><span>Erledigt</span></label>`;
+  let showDone = false;
+
   const socialNew = (r, seen) => seen ? Math.max(0, r.n - (seen[r.key] || 0)) : 0;
 
   async function loadCommentBadge() {
     const seen = commentsSeen();
-    const rows = await fetchComments(60);
-    const social = await fetchSocialComments();
+    const [rows, social, { done }] = await Promise.all([fetchComments(60), fetchSocialComments(), fetchDone()]);
     const sseen = socialSeen();
-    const n = rows.filter((r) => !r.error && !r.is_me && r.created_at > seen).length
-      + social.rows.reduce((a, r) => a + socialNew(r, sseen), 0)
-      + social.texts.filter((t) => !t.is_mine && t.published_at > seen).length;
+    const n = rows.filter((r) => !r.error && !r.is_me && r.created_at > seen && !done.has(`${r.app}|${doneKey.app(r)}`)).length
+      + social.rows.filter((r) => !done.has(`${r.app}|${doneKey.count(r)}`)).reduce((a, r) => a + socialNew(r, sseen), 0)
+      + social.texts.filter((t) => !t.is_mine && t.published_at > seen && !done.has(`${t.app}|${doneKey.text(t)}`)).length;
     const el = document.querySelector('[data-badge="comments"]');
     if (el) el.textContent = n ? String(n) : "";
   }
@@ -1538,25 +1639,34 @@
     .replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss")
     .normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
-  async function renderComments() {
+  async function renderComments(keepSeen) {
     const title = "Kommentare";
     view().innerHTML = head(title, "Beide Apps · neueste zuerst") + loading();
-    const seen = commentsSeen();
-    const [all, social] = await Promise.all([fetchComments(), fetchSocialComments()]);
-    const sseen = socialSeen();
+    // Beim Neuzeichnen nach Haken/Löschen bleiben die „neu“-Punkte dieses Besuchs stehen
+    const seen = keepSeen?.seen ?? commentsSeen();
+    const [everything, social, { done, errors: doneErrors }] = await Promise.all([fetchComments(), fetchSocialComments(), fetchDone()]);
+    const sseen = keepSeen ? keepSeen.sseen : socialSeen();
+    const again = () => renderComments({ seen, sseen });
+    const isDone = (kind, r) => done.has(`${r.app}|${doneKey[kind](r)}`);
+    const nDone = everything.filter((r) => !r.error && isDone("app", r)).length + social.texts.filter((t) => isDone("text", t)).length + social.rows.filter((r) => isDone("count", r)).length;
+    const visible = (kind) => (r) => r.error || showDone || !isDone(kind, r);
+    const all = everything.filter(visible("app"));
+    social.texts = social.texts.filter(visible("text"));
+    social.rows = social.rows.filter(visible("count"));
     social.rows.forEach((r) => { r.neu = socialNew(r, sseen); });
     social.rows.sort((a, b) => (b.neu > 0) - (a.neu > 0) || String(b.sent_at || b.day).localeCompare(String(a.sent_at || a.day)));
     const textNeu = social.texts.filter((t) => !t.is_mine && t.published_at > seen);
     const socialNeu = social.rows.reduce((a, r) => a + r.neu, 0) + textNeu.length;
     const textHtml = social.texts.length ? `<div class="crows ctexts">${social.texts.slice(0, 60).map((t) => {
       const neu = !t.is_mine && t.published_at > seen;
-      return `<a class="crow ctext${neu ? " is-new" : ""}${t.is_mine ? " is-me" : ""}" href="${esc(t.link)}" target="_blank" rel="noopener" title="Kommentar auf ${esc(PLATFORM_NAMES[t.platform] || t.platform)} öffnen">
+      const ok = isDone("text", t);
+      return `<div class="cwrap${ok ? " is-done" : ""}"><a class="crow ctext${neu ? " is-new" : ""}${t.is_mine ? " is-me" : ""}" href="${esc(t.link)}" target="_blank" rel="noopener" title="Kommentar auf ${esc(PLATFORM_NAMES[t.platform] || t.platform)} öffnen">
         <span class="c-app" title="${esc(PROJECTS[t.app]?.name || t.app)}"><span class="dot ${t.app}"></span></span>
         <span class="c-pl">${esc(PLATFORM_NAMES[t.platform] || t.platform)}</span>
         <span class="c-body"><span class="c-who">${neu ? `<i class="c-new"></i>` : ""}${t.is_mine ? "Du" : esc(t.author || "?")}${t.parent_id ? ` <span class="muted">· Antwort</span>` : ""}</span> ${esc(t.text || "")}
           <span class="c-ctx">${esc(t.post_title || "")}</span></span>
         <span class="c-day">${dateTime(t.published_at)}</span>
-        <span class="c-go">↗</span></a>`; }).join("")}</div>` : "";
+        <span class="c-go">↗</span></a>${doneBox(t.app, doneKey.text(t), ok)}</div>`; }).join("")}</div>` : "";
     const socialStand = [...social.rows, ...social.texts].reduce((m, r) => (r.updated_at > m ? r.updated_at : m), "");
     const socialHtml = `<h2 class="sec-title">Social Media</h2>
       <p class="muted small sec-sub">Alle 2 Stunden aktualisiert${socialStand ? ` · Stand ${dateTime(socialStand)}` : ""} · Klick öffnet den Kommentar, dort antworten</p>`
@@ -1570,15 +1680,16 @@
         <span class="c-day">${r.day ? shortDay(r.day) : ""}</span>
         <span class="c-n">${r.neu ? `<i class="c-new" title="${fmt(r.neu)} neu seit dem letzten Besuch"></i>` : ""}${fmt(r.n)} ${r.n === 1 ? "Kommentar" : "Kommentare"}</span>
         <span class="c-go">${r.link ? "↗" : ""}</span>`;
-        return r.link ? `<a class="crow${r.neu ? " is-new" : ""}" href="${esc(r.link)}" target="_blank" rel="noopener" title="Beitrag öffnen">${inner}</a>` : `<div class="crow">${inner}</div>`;
-      }).join("")}</div>` : (social.texts.length ? "" : `<p class="empty">Noch keine Kommentare auf Social Media.</p>`))
+        const ok = isDone("count", r);
+        return `<div class="cwrap${ok ? " is-done" : ""}">${r.link ? `<a class="crow${r.neu ? " is-new" : ""}" href="${esc(r.link)}" target="_blank" rel="noopener" title="Beitrag öffnen">${inner}</a>` : `<div class="crow">${inner}</div>`}${doneBox(r.app, doneKey.count(r), ok)}</div>`;
+      }).join("")}</div>` : (social.texts.length ? "" : `<p class="empty">Keine offenen Kommentare auf Social Media.</p>`))
       + `<h2 class="sec-title">In den Apps</h2>`;
     const errors = all.filter((r) => r.error);
     const rows = all.filter((r) => !r.error).sort((a, b) => b.created_at.localeCompare(a.created_at));
     // Beantwortet = nach dem Kommentar hat das Admin-Konto am selben Ziel geschrieben
     const key = (r) => `${r.app}|${r.kind}|${r.target}`;
     const lastMine = {};
-    rows.filter((r) => r.is_me).forEach((r) => { if (!lastMine[key(r)] || r.created_at > lastMine[key(r)]) lastMine[key(r)] = r.created_at; });
+    everything.filter((r) => !r.error).filter((r) => r.is_me).forEach((r) => { if (!lastMine[key(r)] || r.created_at > lastMine[key(r)]) lastMine[key(r)] = r.created_at; });
     const fresh = rows.filter((r) => !r.is_me && r.created_at > seen).length;
     const kindLabel = (r) => r.kind === "video" ? "Video" : r.kind === "author" ? "Autor" : "Beitrag";
     const context = (r) => {
@@ -1592,26 +1703,47 @@
     };
     const neuGesamt = fresh + socialNeu;
     view().innerHTML = head(title, `Social Media & Apps · ${neuGesamt ? `<b>${neuGesamt} neu</b>` : "nichts Neues"} seit dem letzten Besuch`)
+      + `<div class="actions r-tabs"><button class="btn small" data-showdone>${showDone ? "Erledigte ausblenden" : `Erledigte anzeigen (${nDone})`}</button></div>`
+      + doneErrors.map((e) => `<div class="note-box">${esc(PROJECTS[e.app].name)} (Haken): ${esc(e.error)}</div>`).join("")
       + socialHtml
       + errors.map((e) => `<div class="note-box">${esc(PROJECTS[e.app].name)}: ${esc(e.error)}</div>`).join("")
       + (rows.length ? `<div class="list">${rows.map((r, i) => {
         const isNew = !r.is_me && r.created_at > seen;
         const answered = !r.is_me && lastMine[key(r)] > r.created_at;
         return `
-      <article class="item comment${isNew ? " is-new" : ""}${r.is_me ? " is-me" : ""}" data-i="${i}">
+      <article class="item comment${isNew ? " is-new" : ""}${r.is_me ? " is-me" : ""}${isDone("app", r) ? " is-done" : ""}" data-i="${i}">
         <div class="meta"><span class="dot ${r.app}"></span> ${esc(PROJECTS[r.app].name)} · ${kindLabel(r)} · ${dateTime(r.created_at)}
           ${isNew ? `<i class="c-new" title="Neu seit dem letzten Besuch"></i>` : ""}${answered ? `<span class="pill ok">✓ beantwortet</span>` : ""}${r.parent_id ? `<span class="pill">Antwort</span>` : ""}</div>
         <div class="meta">${context(r)}</div>
         <div class="body"><b>${r.is_me ? "Du" : esc(r.user_name || "?")}:</b> ${esc(r.text)}</div>
-        ${r.is_me ? "" : `<div class="actions"><button class="btn small ghost" data-reply>Antworten</button></div>
+        <div class="actions">${r.is_me ? "" : `<button class="btn small ghost" data-reply>Antworten</button>`}<button class="btn small ghost danger" data-del>Löschen</button>${doneBox(r.app, doneKey.app(r), isDone("app", r))}</div>
+        ${r.is_me ? "" : `
         <form class="reply" hidden><textarea maxlength="500" placeholder="Antwort an ${esc(r.user_name || "")} …" required></textarea>
           <div class="actions"><button class="btn small primary" type="submit">Senden</button><button class="btn small ghost" type="button" data-cancel>Abbrechen</button></div></form>`}
-      </article>`; }).join("")}</div>` : `<p class="empty">Noch keine Kommentare in den Apps.</p>`);
+      </article>`; }).join("")}</div>` : `<p class="empty">Keine offenen Kommentare in den Apps.</p>`);
     localStorage.setItem(COMMENTS_SEEN, new Date().toISOString());
     if (!social.errors.length) localStorage.setItem(SOCIAL_SEEN, JSON.stringify(Object.fromEntries(social.rows.map((r) => [r.key, r.n]))));
     const badge = document.querySelector('[data-badge="comments"]'); if (badge) badge.textContent = "";
+    view().querySelector("[data-showdone]").onclick = () => { showDone = !showDone; again(); };
+    view().querySelectorAll("[data-done]").forEach((box) => {
+      box.onchange = async () => {
+        box.disabled = true;
+        try { await setDone(box.dataset.app, box.dataset.done, box.checked); await again(); }
+        catch (e) { box.checked = !box.checked; box.disabled = false; toast(e.message, true); }
+      };
+    });
     view().querySelectorAll(".item.comment").forEach((el) => {
       const r = rows[Number(el.dataset.i)];
+      el.querySelector("[data-del]").onclick = async (ev) => {
+        const replies = !r.parent_id && r.kind !== "post" ? " Antworten darauf werden mit gelöscht." : "";
+        if (!confirm(`Kommentar von ${r.is_me ? "dir" : r.user_name || "?"} in der App endgültig löschen?${replies}\n\n„${r.text.slice(0, 200)}“`)) return;
+        ev.target.disabled = true;
+        try {
+          await rpc(r.app, { video: "delete_video_comment", author: "delete_author_comment" }[r.kind] || "delete_comment", { p_id: r.id });
+          toast("Kommentar gelöscht");
+          await again();
+        } catch (e) { toast(e.message, true); ev.target.disabled = false; }
+      };
       const form = el.querySelector("form.reply");
       if (!form) return;
       const ta = form.querySelector("textarea");
@@ -1630,7 +1762,7 @@
           else if (r.kind === "author") await rpc(r.app, "add_author_comment", { p_author: r.target, p_text: text, p_parent: r.parent_id || r.id });
           else await rpc(r.app, "add_comment", { p_post: Number(r.target), p_text: text });
           toast("Antwort gesendet");
-          await renderComments();
+          await again();
         } catch (e) { toast(e.message, true); form.querySelectorAll("button").forEach((b) => { b.disabled = false; }); }
       };
     });
@@ -1640,7 +1772,7 @@
 
   const ROUTES = {
     overview: [null, renderOverview],
-    comments: [null, renderComments],
+    comments: [null, () => renderComments()],
     milestones: ["zitat", renderMilestones],
     "social-all": [null, renderSocialAll],
     website: ["zitat", renderWebsite],
