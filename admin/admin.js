@@ -640,7 +640,7 @@
   const REPORT_KINDS = { post: "Beitragsmeldung", profile: "Profilmeldung", comment_post: "Kommentarmeldung · Beitrag", comment_video: "Kommentarmeldung · Video", comment_author: "Kommentarmeldung · Autor" };
   const reportThing = (k) => k === "post" ? "Beitrag" : k === "profile" ? "Profil" : "Kommentar";
   const reportOutcome = (r) => r.decision === "accepted"
-    ? "Angenommen · " + ({ deleted: "Inhalt entfernt", warned: "verwarnt", deleted_warned: "Inhalt entfernt und verwarnt" }[r.measure] || "ohne Maßnahme")
+    ? "Angenommen · " + ([{ deleted: "Inhalt entfernt", warned: "verwarnt", deleted_warned: "Inhalt entfernt und verwarnt" }[r.measure], r.ban].filter(Boolean).join(" · ") || "ohne Maßnahme")
     : r.decision === "rejected" ? "Abgelehnt" : "Erledigt";
   // Videos haben eine eigene Seite; alles andere gibt es nur in der App
   const reportLink = (r) => {
@@ -649,12 +649,12 @@
     const slug = file.startsWith("videos/animation/") ? "animation-" + videoSlug(t.replace(/ – /g, " ")) : videoSlug(t);
     return `<a class="btn small ghost" href="https://wortdestages.eu/video/?${slug}" target="_blank" rel="noopener">Video ansehen ↗</a>`;
   };
-  const reportName = (id, name) => id ? `<button class="linkish" type="button" data-user="${esc(id)}" title="Historie der Meldungen">${esc(name || "?")}</button>` : esc(name || "?");
+  const reportName = (id, name) => id ? `<button class="linkish" type="button" data-user="${esc(id)}" title="Meldungen und Sperren">${esc(name || "?")}</button>` : esc(name || "?");
 
   const reportCard = (r, i) => `
     <article class="item report" data-i="${i}">
       <div class="meta"><b class="r-kind">${esc(REPORT_KINDS[r.kind] || "Meldung")}</b> · zuletzt ${dateTime(r.last_at)}${r.context ? ` · ${esc(r.context)}` : ""}</div>
-      <div>${reportName(r.user_id, r.username)} <span class="muted small">insgesamt ${fmt(r.user_reports)}× gemeldet, ${fmt(r.user_accepted)}× angenommen</span></div>
+      <div>${reportName(r.user_id, r.username)} <span class="muted small">insgesamt ${fmt(r.user_reports)}× gemeldet, ${fmt(r.user_accepted)}× angenommen</span>${r.user_banned ? ` <b class="r-kind">derzeit gesperrt</b>` : ""}</div>
       ${r.snapshot ? `<div class="body">„${esc(r.snapshot)}“</div>` : ""}
       ${!r.target_exists && r.kind !== "profile" ? `<div class="meta">Der Inhalt ist inzwischen gelöscht.</div>` : ""}
       <div class="r-reasons">${r.reports.map((m) => `<div>${reportName(m.user_id, m.username)}: ${esc(m.reason)} <span class="muted small">${dateTime(m.created_at)}</span></div>`).join("")}</div>
@@ -663,6 +663,33 @@
       <div class="actions">${reportLink(r)}${r.status === "open" ? `<button class="btn small danger" data-accept>Annehmen</button><button class="btn small" data-reject>Ablehnen</button>` : ""}</div>
       <form class="reply" hidden></form>
     </article>`;
+
+  // Sperren: feste Dauern in Tagen, eigene Anzahl oder unbegrenzt
+  const BAN_DAYS = [["1", "1 Tag"], ["3", "3 Tage"], ["7", "7 Tage"], ["30", "30 Tage"], ["90", "90 Tage"], ["365", "1 Jahr"], ["own", "Eigene Anzahl an Tagen"], ["", "Unbegrenzt"]];
+  const banHours = (days, own) => {
+    if (days === "") return null;
+    const n = Number(days === "own" ? own : days);
+    if (!Number.isInteger(n) || n < 1 || n > 3650) throw new Error("Bitte eine Anzahl an Tagen zwischen 1 und 3650 eingeben.");
+    return n * 24;
+  };
+  const banDialog = (id, name, done) => formDialog({
+    title: `${name} sperren`, submit: "Sperren",
+    intro: `<p class="muted small">Lesen und Kartei spielen geht weiter, schreiben, bewerten und verschicken nicht. Die Dauer steht automatisch in der Mitteilung.</p>`,
+    fields: [
+      { name: "days", label: "Dauer", type: "select", value: "7", options: BAN_DAYS.map(([value, label]) => ({ value, label })) },
+      { name: "own", label: "Anzahl an Tagen", type: "number", min: 1, value: "" },
+      { name: "note", label: `Nachricht an ${name}`, type: "textarea", value: "Du hast gegen unsere Regeln verstoßen." },
+    ],
+    onOpen: (form) => {
+      const own = form.elements.own.closest("label"), show = () => { own.hidden = form.elements.days.value !== "own"; };
+      form.elements.days.onchange = show; show();
+    },
+    onSubmit: async (d) => {
+      await rpc("zitat", "admin_ban_user", { p_user: id, p_hours: banHours(d.days, d.own), p_note: d.note });
+      toast(`${name} ist gesperrt`);
+      await done();
+    },
+  });
 
   function bindReports(root, rows, reload) {
     root.querySelectorAll("[data-user]").forEach((b) => { b.onclick = () => renderUserReports(b.dataset.user, reload); });
@@ -673,7 +700,9 @@
         const quoted = r.snapshot && r.kind !== "profile" ? ` („${r.snapshot.slice(0, 80)}${r.snapshot.length > 80 ? "…" : ""}“)` : "";
         form.innerHTML = `
           ${accept ? `<div class="r-measures">${canDelete ? `<label><input type="checkbox" name="del" checked> ${what} entfernen</label>` : ""}
-            <label><input type="checkbox" name="warn"${canDelete ? "" : " checked"}> ${esc(r.username || "Person")} verwarnen</label></div>
+            <label><input type="checkbox" name="warn"${canDelete ? "" : " checked"}> ${esc(r.username || "Person")} verwarnen</label>
+            <label><input type="checkbox" name="ban"> ${esc(r.username || "Person")} sperren</label></div>
+            <div class="row" data-banbox><label>Dauer<select name="days">${BAN_DAYS.map(([v, l]) => `<option value="${v}"${v === "7" ? " selected" : ""}>${l}</option>`).join("")}</select></label><label data-ownbox>Anzahl an Tagen<input type="number" name="own" min="1" max="3650"></label></div>
             <label data-userbox>Nachricht an ${esc(r.username || "die gemeldete Person")}<textarea name="user" maxlength="600"></textarea></label>` : ""}
           <label>Nachricht an ${r.reports.length === 1 ? esc(r.reports[0].username || "die meldende Person") + " (hat gemeldet)" : `die ${r.reports.length} Meldenden`}<textarea name="reporter" maxlength="600"></textarea></label>
           <p class="muted small">Leere Felder werden nicht verschickt. Wer gemeldet hat, erfährt die gemeldete Person nicht.</p>
@@ -682,13 +711,16 @@
         const f = form.elements, touched = {};
         // Vorschlagstexte folgen der Maßnahme, bis man selbst etwas schreibt
         const suggest = () => {
-          const del = !!f.del?.checked, warn = !!f.warn?.checked;
+          const del = !!f.del?.checked, warn = !!f.warn?.checked, ban = !!f.ban?.checked;
           if (!touched.reporter) f.reporter.value = !accept ? "Danke für deine Meldung. Wir haben sie geprüft und keinen Verstoß gegen unsere Regeln gefunden."
             : del ? `Danke für deine Meldung. Wir haben sie geprüft und den ${what} entfernt.`
+            : ban ? "Danke für deine Meldung. Wir haben sie geprüft und die Person gesperrt."
             : warn ? "Danke für deine Meldung. Wir haben sie geprüft und die Person verwarnt."
             : "Danke für deine Meldung. Wir haben sie geprüft und angenommen.";
           if (!accept) return;
-          form.querySelector("[data-userbox]").hidden = !del && !warn;
+          form.querySelector("[data-userbox]").hidden = !del && !warn && !ban;
+          form.querySelector("[data-banbox]").hidden = !ban;
+          form.querySelector("[data-ownbox]").hidden = f.days.value !== "own";
           if (!touched.user) f.user.value = del && warn ? `Dein ${what}${quoted} hat gegen unsere Regeln verstoßen. Wir haben ihn entfernt und verwarnen dich hiermit.`
             : del ? `Dein ${what}${quoted} hat gegen unsere Regeln verstoßen. Deshalb haben wir ihn entfernt.`
             : `Dein ${what}${quoted} verstößt gegen unsere Regeln. Bitte achte künftig darauf, respektvoll zu bleiben.`;
@@ -696,15 +728,16 @@
         suggest();
         f.reporter.oninput = () => { touched.reporter = true; };
         if (f.user) f.user.oninput = () => { touched.user = true; };
-        [f.del, f.warn].forEach((c) => { if (c) c.onchange = suggest; });
+        [f.del, f.warn, f.ban, f.days].forEach((c) => { if (c) c.onchange = suggest; });
         form.querySelector("[data-cancel]").onclick = () => { form.hidden = true; };
         form.onsubmit = async (ev) => {
           ev.preventDefault();
-          const del = !!f.del?.checked, warn = !!f.warn?.checked;
+          const del = !!f.del?.checked, warn = !!f.warn?.checked, ban = !!f.ban?.checked;
           form.querySelectorAll("button").forEach((b) => { b.disabled = true; });
           try {
             await rpc("zitat", "admin_decide_report", { p_target: r.target, p_accept: accept, p_delete: del, p_warn: warn,
-              p_reporter_note: f.reporter.value, p_user_note: accept && (del || warn) ? f.user.value : "" });
+              p_reporter_note: f.reporter.value, p_user_note: accept && (del || warn || ban) ? f.user.value : "",
+              p_ban: ban, p_ban_hours: ban ? banHours(f.days.value, f.own.value) : null });
             toast(accept ? "Meldung angenommen" : "Meldung abgelehnt");
             stats.zitat = null; loadStats("zitat");
             await reload();
@@ -737,14 +770,21 @@
     let h;
     try { h = await rpc("zitat", "admin_user_reports", { p_user: id }); }
     catch (e) { view().innerHTML = head("Historie der Meldungen") + `<div class="note-box">${esc(e.message)}</div>`; return; }
-    const ok = h.against.filter((r) => r.decision === "accepted");
+    const ok = h.against.filter((r) => r.decision === "accepted"), live = h.bans.find((b) => b.active), again = () => renderUserReports(id, back);
     view().innerHTML = head(`Meldungen · ${h.username}`, `${fmt(h.against.reduce((a, r) => a + r.reports.length, 0))}× gemeldet · ${ok.length} angenommen · ${ok.filter((r) => /warned/.test(r.measure || "")).length} Verwarnungen · ${h.made.length} selbst abgegeben`)
       + `<div class="actions r-tabs"><button class="btn small" data-back>‹ Zurück</button></div>
+      ${h.can_ban ? `<section class="panel r-ban"><b>${!live ? "Nicht gesperrt" : live.until ? `Gesperrt bis ${dateTime(live.until)}` : "Unbegrenzt gesperrt"}</b>
+        ${h.bans.map((b) => `<div class="meta">${dateTime(b.created_at)}: ${b.until ? `bis ${dateTime(b.until)}` : "unbegrenzt"}${b.lifted_at ? `, beendet ${dateTime(b.lifted_at)}` : ""}${b.by ? ` · ${esc(b.by)}` : ""}${b.reason ? `<br>${esc(b.reason)}` : ""}</div>`).join("")}
+        <div class="actions"><button class="btn small danger" data-ban>${live ? "Dauer ändern" : "Sperren"}</button>${live ? `<button class="btn small" data-unban>Sperre aufheben</button>` : ""}</div></section>` : ""}
       <h2 class="sec-title">Gemeldet worden</h2>` + (h.against.length ? `<div class="list">${h.against.map(reportCard).join("")}</div>` : `<p class="empty">Noch nie gemeldet.</p>`)
       + `<h2 class="sec-title">Selbst gemeldet</h2>` + (h.made.length ? `<div class="list">${h.made.map((m) => `
         <article class="item"><div class="meta"><b class="r-kind">${esc(REPORT_KINDS[m.kind] || "Meldung")}</b> · ${dateTime(m.created_at)} · ${m.status === "open" ? "offen" : m.decision === "accepted" ? "angenommen" : m.decision === "rejected" ? "abgelehnt" : "erledigt"}</div>
         <div>${reportThing(m.kind)} von ${reportName(m.user_id, m.username)}</div>${m.snapshot ? `<div class="body">„${esc(m.snapshot)}“</div>` : ""}<div class="meta">Grund: ${esc(m.reason)}</div></article>`).join("")}</div>` : `<p class="empty">Hat noch nichts gemeldet.</p>`);
     view().querySelector("[data-back]").onclick = () => back();
+    if (h.can_ban) view().querySelector("[data-ban]").onclick = () => banDialog(id, h.username, again);
+    if (h.can_ban && live) view().querySelector("[data-unban]").onclick = async () => {
+      try { await rpc("zitat", "admin_unban_user", { p_user: id }); toast("Sperre aufgehoben"); await again(); } catch (e) { toast(e.message, true); }
+    };
     bindReports(view(), h.against, () => renderUserReports(id, back));
   }
 
@@ -1439,7 +1479,7 @@
         return d <= 0 ? "heute" : d === 1 ? "gestern" : `vor ${d} Tagen`;
       };
       $("#users-table").innerHTML = table([
-        { label: "Nutzer", get: (u) => name(u) || "–" },
+        isZ ? { label: "Nutzer", html: (u) => reportName(u.user_id, name(u)) } : { label: "Nutzer", get: (u) => name(u) || "–" },
         { label: "E-Mail", get: (u) => u.email },
         { label: "Letzter Login", html: (u) => `${esc(u.last_sign_in_at ? dateTime(u.last_sign_in_at) : "nie")}<div class="muted small">${ago(u.last_sign_in_at)}</div>` },
         { label: "Zuletzt aktiv", html: (u) => `${esc(u.last_seen ? shortDay(u.last_seen) : "–")}<div class="muted small">${u.last_seen ? ago(u.last_seen) : ""}</div>` },
@@ -1447,6 +1487,7 @@
         { label: "Aktive Tage", get: (u) => fmt(u.active_days), num: true },
         isZ ? { label: "Punkte", get: (u) => fmt(u.points), num: true } : { label: "XP", get: (u) => fmt(u.xp), num: true },
       ], list.slice(0, 500), "Keine Treffer.") + (list.length > 500 ? `<p class="muted small">Die ersten 500 von ${fmt(list.length)} – Suche verfeinern.</p>` : "");
+      if (isZ) $("#users-table").querySelectorAll("[data-user]").forEach((b) => { b.onclick = () => renderUserReports(b.dataset.user, () => renderAllUsers(p)); });
       $("#users-count").textContent = `${fmt(list.length)} von ${fmt(all.length)}`;
     };
 

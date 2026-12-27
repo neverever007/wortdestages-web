@@ -280,3 +280,5 @@ a.crow:hover { background: var(--surface-2); }
 .item.report form.reply .r-measures label { display: inline-flex; align-items: center; }
 .item.report form.reply [hidden] { display: none; }
 .linkish { background: none; border: 0; padding: 0; font: inherit; font-weight: 600; color: var(--text); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.r-ban { display: grid; gap: 8px; margin-top: 14px; }
+.item.report [hidden], #dialog label[hidden] { display: none !important; }
