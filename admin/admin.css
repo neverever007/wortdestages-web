@@ -380,3 +380,15 @@ a.crow:hover { background: var(--surface-2); }
 }
 @media (prefers-reduced-motion: reduce) { .side { transition: none; } }
 @media (max-width: 640px) { .crow:not(.ctext) .c-n { grid-column: 2; } }
+
+/* Plattform-Vergleich */
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+.chips button { font: 500 13px/1 var(--sans); min-height: 34px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line); background: none; color: var(--soft); cursor: pointer; }
+.chips button:hover { border-color: var(--line-strong); }
+.chips button[aria-pressed="true"] { background: var(--text); border-color: var(--text); color: var(--bg); font-weight: 600; }
+.chips button:focus-visible { outline: 2px solid var(--soft); outline-offset: 2px; }
+.bars.compare .b-track { display: flex; gap: 2px; }
+.bars.compare .b-track i { border-radius: 0; flex: none; }
+.bars.compare .b-track i:last-child { border-radius: 0 4px 4px 0; }
+@media (max-width: 640px) { .chips button { min-height: 38px; } .bars { font-size: 13.5px; gap: 10px 8px; } }
+@media (max-width: 640px) { table.cards tr:has(td.clip) td[data-label="Konto"] { grid-column: span 2; } table.cards td .small { font-weight: 400; } }

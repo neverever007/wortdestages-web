@@ -252,6 +252,7 @@
   }
 
   function drawTrend(t) {
+    if (t.draw) { t.draw(); return; }
     const root = document.getElementById(t.id);
     if (!root) return;
     const part = (n) => root.querySelector(`[data-part="${n}"]`);
@@ -385,6 +386,9 @@
   function drawTrends() {
     chartTheme();
     trends.forEach(drawTrend);
+    trends.filter((t) => t.draw).forEach((t) => {
+      document.getElementById(t.id)?.querySelectorAll("[data-metric]").forEach((b) => { b.onclick = () => t.pick(b.dataset.metric); });
+    });
     view().querySelectorAll("[data-range]").forEach((b) => {
       b.onclick = () => {
         const [kind, n] = b.dataset.range.split(":");
@@ -1326,12 +1330,135 @@
   const PLATFORM_COLOR = { instagram: "#d55181", facebook: "#3987e5", tiktok: "#199e70", youtube: "#e66767", threads: "#9085e9", x: "#c98500", pinterest: "#d95926", "tiktok-videos": "#4fc9a4", "tiktok-animation": "#a8d672", "youtube-videos": "#f2a3a3" };
 
   // Beiträge einer App. @zdt.social (Zitat) hängt am Buffer-Konto von Wort des Tages und steht deshalb in dessen Datenbank.
+  // Buffer legt neue Beiträge mit lauter Nullen an und misst erst später nach. Liegt die letzte Messung vor dem
+  // Veröffentlichen, gibt es noch keine Zahlen – dann „–“ zeigen und den Beitrag aus Durchschnitten heraushalten.
+  function markPending(r) {
+    r.pending = !!(r.metrics_updated_at && r.sent_at && r.metrics_updated_at < r.sent_at && !Number(r.views));
+    if (r.pending) ["views", "reach", "likes", "comments", "shares", "saves", "avg_watch_sec", "watch_time_min"].forEach((k) => { if (k in r) r[k] = null; });
+  }
+  const measured = (list) => list.filter((r) => r.views !== null && r.views !== undefined);
+  const pendingHint = (list) => { const n = list.filter((r) => r.pending).length; return n ? `${fmt(n)} noch ohne Zahlen` : ""; };
+  // Ø Wiedergabe, nach Aufrufen gewichtet: Ein Beitrag mit 2 Aufrufen zählt nicht so viel wie einer mit 2.000
+  const avgWatch = (list) => {
+    const l = list.filter((r) => Number(r.avg_watch_sec) > 0 && Number(r.views) > 0), v = l.reduce((a, r) => a + Number(r.views), 0);
+    return v ? l.reduce((a, r) => a + Number(r.avg_watch_sec) * Number(r.views), 0) / v : null;
+  };
+  const seconds = (n) => (n === null ? "–" : `${n.toLocaleString("de-DE", { maximumFractionDigits: 1 })} s`);
+
   async function socialPosts(p, query) {
     const load = (from) => api(from, `social_metrics?${query}&app=eq.${p}`);
     const other = p === "zitat" && loggedIn("wort") ? load("wort").catch(() => []) : [];
     const [own, extra] = await Promise.all([load(p), other]);
     const ids = new Set(own.map((r) => r.post_id));
+    const all = [...own, ...extra.filter((r) => !ids.has(r.post_id))];
+    all.forEach(markPending);
     return [...own, ...extra.filter((r) => !ids.has(r.post_id))].sort((a, b) => (a.day < b.day ? 1 : a.day > b.day ? -1 : 0));
+  }
+
+  // ---------- Plattform-Vergleich: eine Kennzahl, alle Plattformen als sortierte Balken
+  // rows: Beiträge mit app; apps: eine App oder beide (dann ist der Balken nach App geteilt)
+  const RATE_MIN_VIEWS = 100; // darunter sagt eine Interaktionsrate nichts aus
+  const viewsOf = (list) => total(list.map((r) => r.views));
+  const median = (list) => { const v = [...list].sort((a, b) => a - b), m = v.length >> 1; return v.length % 2 ? v[m] : (v[m - 1] + v[m]) / 2; };
+  const COMPARE = {
+    views: { label: "Aufrufe", desc: "Alle Aufrufe im Zeitraum", split: true, of: viewsOf },
+    avg: { label: "Ø je Beitrag", desc: "Aufrufe geteilt durch Beiträge – einzelne Ausreißer ziehen den Wert hoch", of: (l) => (measured(l).length ? viewsOf(l) / measured(l).length : null) },
+    median: { label: "Typischer Beitrag", desc: "Median: Die Hälfte der Beiträge hat mehr Aufrufe, die Hälfte weniger – Ausreißer verfälschen ihn nicht", of: (l) => (measured(l).length ? median(measured(l).map((r) => Number(r.views))) : null) },
+    likes: { label: "Likes", desc: "Alle Likes im Zeitraum", split: true, of: (l) => total(l.map((r) => r.likes)) },
+    rate: {
+      label: "Interaktionsrate", desc: `Likes, Kommentare, Geteilt und Gespeichert je 100 Aufrufe – erst ab ${RATE_MIN_VIEWS} Aufrufen`, percent: true,
+      of: (l) => (viewsOf(l) < RATE_MIN_VIEWS ? null : (100 * total(l.flatMap((r) => [r.likes, r.comments, r.shares, r.saves]))) / viewsOf(l)),
+    },
+    comments: { label: "Kommentare", desc: "Alle Kommentare im Zeitraum", split: true, of: (l) => total(l.map((r) => r.comments)) },
+    shares: { label: "Geteilt", desc: "Wie oft die Beiträge geteilt wurden", split: true, of: (l) => total(l.map((r) => r.shares)) },
+    watch: { label: "Ø Wiedergabe", desc: "So lange schauen Zuschauer im Schnitt – Buffer liefert das nur für TikTok und Instagram", seconds: true, skipEmpty: true, of: avgWatch },
+    posts: { label: "Beiträge", desc: "Anzahl der Beiträge im Zeitraum", split: true, of: (l) => l.length },
+  };
+
+  function comparePanel(id, rows, apps) {
+    let metric = "views";
+    const draw = () => {
+      const root = document.getElementById(id);
+      if (!root) return;
+      const m = COMPARE[metric], n = rangeState.long;
+      const list = n ? rows.filter((r) => r.day > shiftIso(todayIso(), -n)) : rows;
+      const data = [...new Set(list.map((r) => r.platform))].map((pl) => {
+        const own = list.filter((r) => r.platform === pl);
+        return { pl, value: m.of(own), parts: m.split ? apps.map((a) => ({ a, v: m.of(own.filter((r) => r.app === a)) })).filter((x) => x.v > 0) : [] };
+      }).filter((d) => !m.skipEmpty || d.value !== null).sort((a, b) => (b.value ?? -1) - (a.value ?? -1));
+      const max = Math.max(...data.map((d) => d.value || 0)) || 1, sum = total(data.map((d) => d.value));
+      const show = (v) => (v === null ? "–" : m.seconds ? seconds(v) : m.percent ? `${v.toLocaleString("de-DE", { maximumFractionDigits: 1 })} %` : metric === "avg" || metric === "median" ? oneDigit(v) : fmt(Math.round(v)));
+      const two = apps.length > 1;
+      root.querySelectorAll("[data-metric]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.metric === metric)));
+      root.querySelector("[data-part=desc]").textContent = m.desc;
+      root.querySelector("[data-part=body]").innerHTML = !data.length ? `<p class="empty">Keine Zahlen in diesem Zeitraum.</p>` : `
+        ${two && m.split ? `<div class="legend">${apps.map((a) => `<span><i class="bar" style="background:var(--${a})"></i>${esc(PROJECTS[a].name)}</span>`).join("")}</div>` : ""}
+        <div class="bars compare">${data.map((d) => {
+          const width = (v) => `${((100 * v) / max).toFixed(2)}%`;
+          const segs = m.split ? d.parts.map((x) => `<i style="width:${width(x.v)};background:var(--${x.a})" title="${esc(PROJECTS[x.a].name)}: ${show(x.v)}"></i>`).join("")
+            : d.value ? `<i style="width:${width(d.value)}${two ? "" : `;background:var(--${apps[0]})`}"></i>` : "";
+          return `<span class="b-label">${esc(PLATFORM_NAMES[d.pl] || d.pl)}</span><span class="b-track">${segs}</span><b>${show(d.value)}</b><small>${m.split && sum ? `${Math.round((100 * d.value) / sum)} %` : ""}</small>`;
+        }).join("")}</div>`;
+    };
+    trends.push({ id, range: "long", draw, pick: (k) => { metric = k; draw(); } });
+    return `<section class="panel wide" id="${id}">
+      <h3>Plattformen im Vergleich</h3>
+      <div class="chips" role="group" aria-label="Kennzahl">${Object.entries(COMPARE).map(([k, m]) => `<button type="button" data-metric="${k}" aria-pressed="false">${m.label}</button>`).join("")}</div>
+      <p class="desc" data-part="desc"></p><div data-part="body"></div></section>`;
+  }
+
+  // ---------- TikTok im Detail: jedes Konto einzeln
+  const TIKTOK_INFO = {
+    "zdt.social.daily": "Zitat des Tages, täglich", "zitatdestages.animation": "Animationen", "zdt.social": "App-Videos", "wdt.social": "Wort des Tages, täglich",
+    zitatdestagesde: "altes Konto, bis 18. Dez. 2026", wortdestagesde: "heißt heute @zitatdestages.animation",
+  };
+  function tiktokSection(id, posts, color) {
+    const rows = posts.filter((r) => r.platform.startsWith("tiktok"));
+    if (!rows.length) return "";
+    const acc = (r) => (r.channel_name || "unbekannt").toLowerCase().replace(/^@/, "");
+    const names = [...new Set(rows.map(acc))].map((a) => ({ a, list: rows.filter((r) => acc(r) === a) }))
+      .sort((x, y) => viewsOf(y.list) - viewsOf(x.list));
+    const today = todayIso(), first = rows.reduce((a, r) => (r.day < a ? r.day : a), today), days = [];
+    for (let d = first; d <= today; d = shiftIso(d, 1)) days.push(d);
+    const sum = (k, l = rows) => total(l.map((r) => r[k]));
+    const newest = [...rows].sort((a, b) => (a.sent_at < b.sent_at ? 1 : -1)).slice(0, 15);
+    const num = (v) => (v === null || v === undefined ? "–" : fmt(Math.round(Number(v))));
+    const hours = sum("watch_time_min") / 60;
+    return `${rangeHead("TikTok im Detail", "long")}
+      <div class="tiles">
+        ${tile("Aufrufe", fmt(sum("views")), [`${fmt(rows.length)} Beiträge`, pendingHint(rows)].filter(Boolean).join(", "))}
+        ${tile("Likes", fmt(sum("likes")), `${fmt(sum("comments"))} Kommentare, ${fmt(sum("shares"))}× geteilt`)}
+        ${tile("Ø Wiedergabe", seconds(avgWatch(rows)), "nach Aufrufen gewichtet")}
+        ${tile("Angesehen insgesamt", `${hours.toLocaleString("de-DE", { maximumFractionDigits: 1 })} Std.`, "gesamter Zeitraum")}
+      </div>
+      <div class="charts" style="margin-top:14px">
+        ${trendPanel({ id, title: "TikTok-Aufrufe pro Tag", desc: "Nach Tag der Veröffentlichung · Konto antippen, um nur dieses zu sehen", wide: true, days, range: "long", unit: "Aufrufe", pick: true, compare: false, color,
+          series: names.map(({ a, list }) => ({ key: a, label: `@${a}`, data: days.map((d) => viewsOf(list.filter((r) => r.day === d))) })) })}
+        <section class="panel wide"><h3>Konten im Vergleich</h3><p class="desc">Gesamter Zeitraum</p>
+          ${table([
+            { label: "Konto", html: (x) => `${x.a === "wortdestagesde" ? "@wortdestagesde" : `<a href="https://www.tiktok.com/@${encodeURIComponent(x.a)}" target="_blank" rel="noopener">@${esc(x.a)}</a>`}${TIKTOK_INFO[x.a] ? `<div class="muted small">${TIKTOK_INFO[x.a]}</div>` : ""}` },
+            { label: "Beiträge", html: (x) => `${fmt(x.list.length)}${pendingHint(x.list) ? `<div class="muted small">${pendingHint(x.list)}</div>` : ""}`, num: true },
+            { label: "Aufrufe", get: (x) => fmt(viewsOf(x.list)), num: true },
+            { label: "Typischer Beitrag", get: (x) => (measured(x.list).length ? oneDigit(median(measured(x.list).map((r) => Number(r.views)))) : "–"), num: true },
+            { label: "Bester Beitrag", get: (x) => num(Math.max(...x.list.map((r) => Number(r.views) || 0))), num: true },
+            { label: "Likes", get: (x) => fmt(sum("likes", x.list)), num: true },
+            { label: "Kommentare", get: (x) => fmt(sum("comments", x.list)), num: true },
+            { label: "Geteilt", get: (x) => fmt(sum("shares", x.list)), num: true },
+            { label: "Ø Wiedergabe", get: (x) => seconds(avgWatch(x.list)), num: true },
+          ], names)}</section>
+        <section class="panel wide"><h3>Neueste TikTok-Beiträge</h3><p class="desc">„–“ heißt: Buffer hat den Beitrag noch nicht gemessen. Das dauert meist bis zum nächsten Tag.</p>
+          ${table([
+            { label: "Gepostet", get: (x) => dateTime(x.sent_at) },
+            { label: "Beitrag", html: (x) => (x.link ? `<a href="${esc(x.link)}" target="_blank" rel="noopener">${esc((x.text_snippet || "ansehen").slice(0, 90))}</a>` : esc(x.text_snippet)), clip: true },
+            { label: "Konto", get: (x) => `@${acc(x)}` },
+            { label: "Aufrufe", get: (x) => num(x.views), num: true },
+            { label: "Likes", get: (x) => num(x.likes), num: true },
+            { label: "Komm.", get: (x) => num(x.comments), num: true },
+            { label: "Geteilt", get: (x) => num(x.shares), num: true },
+            { label: "Ø Wiedergabe", get: (x) => (x.pending ? "–" : seconds(Number(x.avg_watch_sec) || 0)), num: true },
+          ], newest)}</section>
+      </div>
+      <p class="muted small" style="margin-top:8px">Videos, die direkt in der TikTok-App hochgeladen wurden, und Follower-Zahlen liefert Buffer nicht.</p>`;
   }
 
   // Kennzahlen aus Buffer (Tabelle social_metrics)
@@ -1353,17 +1480,16 @@
     }));
     const per = platforms.map((pl) => {
       const list = rows.filter((r) => r.platform === pl);
-      const watch = list.filter((r) => r.avg_watch_sec !== null);
       return {
         pl, posts: list.length, views: sum("views", list), likes: sum("likes", list), comments: sum("comments", list),
         shares: sum("shares", list), saves: sum("saves", list),
-        avgWatch: watch.length ? sum("avg_watch_sec", watch) / watch.length : null,
+        avgWatch: avgWatch(list), measured: measured(list).length,
       };
     });
     const top = [...rows].sort((a, b) => (Number(b.views) || 0) - (Number(a.views) || 0)).slice(0, 10);
     const html = `
       <div class="tiles">
-        ${tile("Aufrufe", fmt(Math.round(sum("views"))), `${fmt(rows.length)} Beiträge ${since}`, `accent-${p}`)}
+        ${tile("Aufrufe", fmt(Math.round(sum("views"))), `${fmt(rows.length)} Beiträge ${since}${pendingHint(rows) ? `, ${pendingHint(rows)}` : ""}`, `accent-${p}`)}
         ${tile("Reichweite", fmt(Math.round(sum("reach"))), "Erreichte Personen", `accent-${p}`)}
         ${tile("Likes", fmt(Math.round(sum("likes"))), "", `accent-${p}`)}
         ${tile("Kommentare", fmt(Math.round(sum("comments"))), "", `accent-${p}`)}
@@ -1373,12 +1499,13 @@
       ${rangeHead("Verlauf", "long")}
       <div class="charts">
         ${trendPanel({ id: id("views"), title: "Aufrufe pro Tag", desc: `Nach Tag der Veröffentlichung · ${since} · Plattform antippen, um nur diese zu sehen`, wide: true, days: dayList, range: "long", unit: "Aufrufe", pick: true, compare: false, color: PROJECTS[p].color, series })}
-        <section class="panel wide"><h3>Plattformen im Vergleich</h3><p class="desc">Gesamter Zeitraum · bei X, Facebook und Pinterest zählen Impressionen als Aufrufe</p>
+        ${comparePanel(id("compare"), rows.map((r) => ({ ...r, app: p })), [p])}
+        <section class="panel wide"><h3>Alle Zahlen je Plattform</h3><p class="desc">Gesamter Zeitraum · bei X, Facebook und Pinterest zählen Impressionen als Aufrufe</p>
           ${table([
             { label: "Plattform", html: (x) => `<span class="dot" style="background:${PLATFORM_COLOR[x.pl] || "#a1a1aa"}"></span>${esc(PLATFORM_NAMES[x.pl] || x.pl)}` },
             { label: "Beiträge", get: (x) => fmt(x.posts), num: true },
             { label: "Aufrufe", get: (x) => fmt(Math.round(x.views)), num: true },
-            { label: "Ø Aufrufe", get: (x) => fmt(Math.round(x.views / (x.posts || 1))), num: true },
+            { label: "Ø Aufrufe", get: (x) => (x.measured ? fmt(Math.round(x.views / x.measured)) : "–"), num: true },
             { label: "Likes", get: (x) => fmt(Math.round(x.likes)), num: true },
             { label: "Kommentare", get: (x) => fmt(Math.round(x.comments)), num: true },
             { label: "Geteilt", get: (x) => fmt(Math.round(x.shares)), num: true },
@@ -1393,7 +1520,8 @@
             { label: "Likes", get: (x) => fmt(Math.round(Number(x.likes) || 0)), num: true },
             { label: "Komm.", get: (x) => fmt(Math.round(Number(x.comments) || 0)), num: true },
           ], top)}</section>
-      </div>`;
+      </div>
+      ${tiktokSection(id("tiktok"), rows, PROJECTS[p].color)}`;
     return { html, draw: drawTrends };
   }
 
@@ -1482,7 +1610,7 @@
     {
       let posts = [];
       try {
-        posts = await socialPosts(p, "select=post_id,platform,day,link,text_snippet,views,reach,likes,comments,shares,saves,avg_watch_sec,updated_at&order=day.desc");
+        posts = await socialPosts(p, "select=post_id,platform,channel_name,day,sent_at,link,text_snippet,views,reach,likes,comments,shares,saves,avg_watch_sec,watch_time_min,metrics_updated_at,updated_at&order=day.desc");
         const m = metricsSection(p, posts);
         html += m.html;
         yesterday = yesterdaySection(p, posts);
@@ -1511,7 +1639,7 @@
       }
     }
     html += yesterday;
-    html += `<p class="muted small" style="margin-top:14px">Kennzahlen kommen alle 2 Stunden aus Buffer und wachsen noch einige Tage nach dem Posten. Aufrufe und Likes bei YouTube kommen zusätzlich aus dem öffentlichen Kanal-Feed (neueste 15 Videos), ältere behalten ihren letzten Stand. Follower-Zahlen liefert Buffer nicht.</p>`;
+    html += `<p class="muted small" style="margin-top:14px">Kennzahlen kommen alle 2 Stunden aus Buffer und wachsen noch einige Tage nach dem Posten. Aufrufe und Likes bei YouTube kommen zusätzlich aus dem öffentlichen Kanal-Feed (neueste 15 Videos), ältere behalten ihren letzten Stand. </p>`;
     view().innerHTML = html.replace("<!--stand-->", "");
     const btn = $("#soc-refresh");
     if (btn) btn.onclick = () => renderSocial(p);
@@ -1524,7 +1652,7 @@
     const title = "Social Media gesamt";
     view().innerHTML = head(title) + loading();
     const apps = ["wort", "zitat"].filter(loggedIn);
-    const cols = "post_id,platform,day,link,text_snippet,views,reach,likes,comments,shares,saves,updated_at";
+    const cols = "post_id,platform,channel_name,day,sent_at,link,text_snippet,views,reach,likes,comments,shares,saves,avg_watch_sec,watch_time_min,metrics_updated_at,updated_at";
     const data = {}, errors = {};
     await Promise.all(apps.map(async (p) => {
       try { data[p] = await socialPosts(p, `select=${cols}&order=day.desc`); } catch (e) { errors[p] = e.message; }
@@ -1590,19 +1718,22 @@
     const total = sum("views") || 1;
     const per = platforms.map((pl) => {
       const list = all.filter((r) => r.platform === pl);
-      const x = { pl, views: sum("views", list), posts: list.length, likes: sum("likes", list) };
+      const x = { pl, views: sum("views", list), posts: list.length, measured: measured(list).length, likes: sum("likes", list) };
       loaded.forEach((p) => { x[p] = sum("views", list.filter((r) => r.app === p)); x[`${p}Posts`] = list.filter((r) => r.app === p).length; });
       return x;
     });
-    html += `<h2 class="section-title">Plattformen</h2><section class="panel wide"><p class="desc">Aufrufe je Plattform und App · bei X, Facebook und Pinterest zählen Impressionen als Aufrufe</p>
+    html += `${rangeHead("Plattformen", "long")}<div class="charts">${comparePanel("soca-compare", all, loaded)}</div>
+      <section class="panel wide" style="margin-top:14px"><h3>Alle Zahlen je Plattform</h3><p class="desc">Gesamter Zeitraum · Aufrufe je Plattform und App · bei X, Facebook und Pinterest zählen Impressionen als Aufrufe</p>
       ${table([
         { label: "Plattform", html: (x) => `<span class="dot" style="background:${PLATFORM_COLOR[x.pl] || "#a1a1aa"}"></span>${esc(PLATFORM_NAMES[x.pl] || x.pl)}` },
         ...loaded.map((p) => ({ label: p === "wort" ? "Wort" : "Zitat", get: (x) => (x[`${p}Posts`] ? fmt(Math.round(x[p])) : "–"), num: true })),
         { label: "Gesamt", get: (x) => fmt(Math.round(x.views)), num: true },
         { label: "Anteil", html: (x) => `<span style="white-space:nowrap"><span class="meter"><i style="width:${Math.round((100 * x.views) / total)}%"></i></span> ${Math.round((100 * x.views) / total)} %</span>`, num: true },
-        { label: "Ø je Beitrag", get: (x) => fmt(Math.round(x.views / (x.posts || 1))), num: true },
+        { label: "Ø je Beitrag", get: (x) => (x.measured ? fmt(Math.round(x.views / x.measured)) : "–"), num: true },
         { label: "Likes", get: (x) => fmt(Math.round(x.likes)), num: true },
       ], per)}</section>`;
+
+    html += tiktokSection("soca-tiktok", all, cssVar("--soft"));
 
     // Top-Beiträge beider Apps
     const top = [...all].sort((a, b) => num(b.views) - num(a.views)).slice(0, 15);
