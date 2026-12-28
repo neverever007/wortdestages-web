@@ -5,11 +5,9 @@
 
   const CFG = window.WDT_CONFIG;
   const PROJECTS = {
-    zitat: { ...CFG.zitat, name: "Zitat des Tages", color: "#e07a8c" },
-    wort: { ...CFG.wort, name: "Wort des Tages", color: "#22d3d8" },
+    zitat: { ...CFG.zitat, name: "Zitat des Tages", get color() { return cssVar("--zitat"); } },
+    wort: { ...CFG.wort, name: "Wort des Tages", get color() { return cssVar("--wort"); } },
   };
-  // Feste Reihenfolge für Diagramme mit mehreren Linien (Referenzpalette, dunkle Stufen)
-  const SERIES = ["#3987e5", "#d95926", "#199e70", "#c98500", "#d55181", "#9085e9"];
 
   const MONTHS = ["Jan.", "Feb.", "März", "Apr.", "Mai", "Juni", "Juli", "Aug.", "Sep.", "Okt.", "Nov.", "Dez."];
   const MONTHS_LONG = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
@@ -121,7 +119,7 @@
   }
 
   function updateBadges() {
-    const set = (key, n) => { const el = document.querySelector(`[data-badge="${key}"]`); if (el) el.textContent = n ? String(n) : ""; };
+    const set = (key, n) => document.querySelectorAll(`[data-badge="${key}"]`).forEach((el) => { el.textContent = n ? String(n) : ""; });
     set("zitat-suggestions", stats.zitat?.open?.suggestions);
     set("zitat-reports", stats.zitat?.open?.reports);
     set("zitat-ideas", stats.zitat?.open?.ideas);
@@ -130,85 +128,290 @@
   }
 
   // ---------------------------------------------------------------- Diagramme
+  // Einzelne Ausreißer würden die Achse so strecken, dass alle anderen Tage nur noch ein Strich sind.
+  // Deshalb endet die Achse knapp über den normalen Werten; gekappte Tage tragen ihren echten Wert
+  // als Beschriftung und lassen sich mit „Ganz zeigen“ in voller Höhe ansehen.
 
-  let charts = [];
-  function destroyCharts() { charts.forEach((c) => c.destroy()); charts = []; }
-
-  if (window.Chart) {
-    Chart.defaults.color = "#a1a1aa";
-    Chart.defaults.borderColor = "#26262a";
-    Chart.defaults.font.family = 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
-    Chart.defaults.font.size = 12;
-    Chart.defaults.plugins.tooltip.backgroundColor = "#232327";
-    Chart.defaults.plugins.tooltip.borderColor = "#3a3a40";
-    Chart.defaults.plugins.tooltip.borderWidth = 1;
-    Chart.defaults.plugins.tooltip.padding = 10;
-    Chart.defaults.plugins.tooltip.titleColor = "#f4f4f5";
-    Chart.defaults.plugins.tooltip.bodyColor = "#d4d4d8";
-    Chart.defaults.plugins.tooltip.boxPadding = 4;
+  let charts = [];     // lebende Chart.js-Objekte
+  let trends = [];     // Verlaufs-Diagramme der aktuellen Seite
+  function destroyCharts() {
+    charts.forEach((c) => c.destroy());
+    charts = [];
+    trends = [];
   }
 
-  const baseScales = () => ({
-    x: { grid: { display: false }, ticks: { maxTicksLimit: 8, maxRotation: 0 }, border: { color: "#3a3a40" } },
-    y: { beginAtZero: true, grid: { color: "#222226" }, ticks: { precision: 0 }, border: { display: false } },
+  const cssVar = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const alpha = (hex, a) => `${hex}${Math.round(a * 255).toString(16).padStart(2, "0")}`;
+  function chartTheme() {
+    if (!window.Chart) return;
+    const d = Chart.defaults;
+    d.color = cssVar("--soft");
+    d.borderColor = cssVar("--line");
+    d.font.family = 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
+    d.font.size = 12;
+    Object.assign(d.plugins.tooltip, {
+      backgroundColor: cssVar("--surface-2"), borderColor: cssVar("--line-strong"), borderWidth: 1, padding: 10, boxPadding: 4,
+      titleColor: cssVar("--text"), bodyColor: cssVar("--text"), footerColor: cssVar("--soft"), footerFont: { weight: "normal" },
+    });
+  }
+
+  // Obergrenze der normalen Werte, oder null, wenn nichts heraussticht
+  function outlierCap(values) {
+    const v = values.filter((x) => x > 0).sort((a, b) => a - b);
+    if (v.length < 6) return null;
+    const q = (p) => { const i = (v.length - 1) * p, lo = Math.floor(i); return v[lo] + (v[Math.min(lo + 1, v.length - 1)] - v[lo]) * (i - lo); };
+    const fence = q(0.75) + 2.5 * Math.max(q(0.75) - q(0.25), q(0.5) * 0.4);
+    const normal = v.filter((x) => x <= fence);
+    const cap = normal[normal.length - 1];
+    return v[v.length - 1] >= 2.2 * cap ? cap : null;
+  }
+
+  // Runde Achse mit ganzen Zahlen
+  function niceAxis(max) {
+    const raw = Math.max(max, 1) / 4;
+    const mag = 10 ** Math.floor(Math.log10(raw));
+    const step = Math.max(1, [1, 2, 2.5, 5, 10].map((m) => m * mag).find((s) => s >= raw && (s >= 10 || Number.isInteger(s) || s < 1)) || 10 * mag);
+    return { step, max: Math.ceil(Math.max(max, 1) / step) * step };
+  }
+  const compact = (n) => (n >= 10000 ? `${(n / 1000).toLocaleString("de-DE", { maximumFractionDigits: 1 })} Tsd.` : fmt(n));
+
+  // Zeichnet an gekappten Werten eine Bruchstelle und den echten Wert
+  const cutPlugin = {
+    id: "cut",
+    afterDatasetsDraw(chart, _args, opts) {
+      if (!opts.cap) return;
+      const { ctx, chartArea: a } = chart;
+      const cuts = [];
+      chart.data.datasets.forEach((ds, k) => {
+        if (ds.isAverage) return;
+        ds.data.forEach((v, i) => { if (v > opts.cap) cuts.push({ v, x: chart.getDatasetMeta(k).data[i].x, w: chart.getDatasetMeta(k).data[i].width || 0 }); });
+      });
+      ctx.save();
+      ctx.font = `600 11px ${Chart.defaults.font.family}`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "alphabetic";
+      const placed = [];
+      cuts.sort((x, y) => y.v - x.v).forEach((c) => {
+        if (c.w) {
+          ctx.strokeStyle = cssVar("--surface");
+          ctx.lineWidth = 2;
+          const r = c.w / 2 + 2;
+          [8, 13].forEach((dy) => { ctx.beginPath(); ctx.moveTo(c.x - r, a.top + dy + 3); ctx.lineTo(c.x + r, a.top + dy - 3); ctx.stroke(); });
+        }
+        const text = compact(c.v), half = ctx.measureText(text).width / 2;
+        const x = Math.min(Math.max(c.x, a.left + half), chart.width - half - 1);
+        if (placed.some((p) => Math.abs(p.x - x) < p.half + half + 6)) return;
+        placed.push({ x, half });
+        ctx.fillStyle = cssVar("--text");
+        ctx.fillText(text, x, a.top - 6);
+      });
+      ctx.restore();
+    },
+  };
+
+  const scales = (el, axis) => ({
+    x: { grid: { display: false }, ticks: { maxTicksLimit: Math.max(3, Math.floor(el.parentElement.clientWidth / 85)), maxRotation: 0 }, border: { color: cssVar("--line-strong") } },
+    y: { min: 0, max: axis.max, grid: { color: cssVar("--line") }, ticks: { stepSize: axis.step, callback: (v) => compact(v) }, border: { display: false } },
   });
 
-  function lineChart(id, labels, series) {
-    const el = document.getElementById(id);
-    if (!el || !window.Chart) return;
-    charts.push(new Chart(el, {
-      type: "line",
-      data: {
-        labels,
-        datasets: series.map((s) => ({
-          label: s.label, data: s.data, borderColor: s.color, backgroundColor: s.color,
-          borderWidth: 2, pointRadius: 0, pointHoverRadius: 4, pointHoverBorderWidth: 2,
-          pointHoverBorderColor: "#151517", tension: 0.25, fill: false,
-        })),
-      },
-      options: {
-        responsive: true, maintainAspectRatio: false,
-        interaction: { mode: "index", intersect: false },
-        plugins: { legend: { display: false } },
-        scales: baseScales(),
-      },
-    }));
-  }
+  // ---------- Verlauf über Tage oder Wochen
+  // spec: id, title, desc, days (ISO), unit, series [{ key, label, color, data }], agg "sum" | "avg", week,
+  //       pick (Karten zum Umschalten statt vieler Linien), compare (Vergleich mit dem Zeitraum davor)
+  const RANGES = { day: [[14, "14 Tage"], [30, "30 Tage"], [60, "60 Tage"]], long: [[30, "30 Tage"], [90, "90 Tage"], [0, "Alles"]] };
+  const rangeState = { day: 30, long: 30 };
+  try { Object.assign(rangeState, JSON.parse(localStorage.getItem("wdt-admin-range")) || {}); } catch { /* Standard */ }
+  for (const k of Object.keys(RANGES)) if (!RANGES[k].some(([n]) => n === rangeState[k])) rangeState[k] = 30;
 
-  function barChart(id, labels, data, color, label = "Anzahl") {
-    const el = document.getElementById(id);
-    if (!el || !window.Chart) return;
-    charts.push(new Chart(el, {
-      type: "bar",
-      data: {
-        labels,
-        datasets: [{ label, data, backgroundColor: color, borderRadius: { topLeft: 4, topRight: 4 }, borderSkipped: "bottom", maxBarThickness: 34 }],
-      },
-      options: {
-        responsive: true, maintainAspectRatio: false,
-        plugins: { legend: { display: false } },
-        scales: baseScales(),
-      },
-    }));
-  }
+  const rangeHead = (title, kind = "day") => `<div class="range-head"><h2 class="section-title">${esc(title)}</h2>
+    <div class="seg" role="group" aria-label="Zeitraum">${RANGES[kind].map(([n, l]) => `<button type="button" data-range="${kind}:${n}" aria-pressed="${rangeState[kind] === n}">${l}</button>`).join("")}</div></div>`;
 
-  const legend = (series) => series.length < 2 ? "" :
-    `<div class="legend">${series.map((s) => `<span><i style="background:${s.color}"></i>${esc(s.label)}</span>`).join("")}</div>`;
-
-  const panel = (id, title, desc = "", wide = false, series = []) => `
-    <section class="panel${wide ? " wide" : ""}">
-      <h3>${esc(title)}</h3>${desc ? `<p class="desc">${desc}</p>` : `<div style="height:10px"></div>`}
-      ${legend(series)}
-      <div class="chart-box"><canvas id="${id}" role="img" aria-label="${esc(title)}"></canvas></div>
+  function trendPanel(spec) {
+    trends.push({ agg: "sum", unit: "Anzahl", range: "day", compare: true, ...spec, picked: "all", full: false });
+    return `<section class="panel${spec.wide ? " wide" : ""}" id="${spec.id}" data-trend>
+      <h3>${esc(spec.title)}</h3>${spec.desc ? `<p class="desc">${spec.desc}</p>` : ""}
+      <div data-part="figures" class="figures"></div>
+      <div data-part="picks"></div>
+      <div data-part="legend"></div>
+      <div class="chart-box"><canvas role="img" aria-label="${esc(spec.title)}"></canvas></div>
+      <div data-part="note" class="cut-note"></div>
+      <details class="as-table"><summary>Zahlen als Tabelle</summary><div data-part="table"></div></details>
     </section>`;
+  }
+
+  const total = (list) => list.reduce((a, b) => a + (Number(b) || 0), 0);
+  const oneDigit = (n) => n > 0 && n < 0.05 ? "unter 0,1" : n.toLocaleString("de-DE", { maximumFractionDigits: n < 10 ? 1 : 0 });
+
+  // Mini-Verlauf für die Umschalt-Karten (eigene Skala je Karte)
+  function spark(data) {
+    const cap = outlierCap(data) || Math.max(...data, 1);
+    const w = 100 / data.length;
+    return `<svg class="spark" viewBox="0 0 100 24" preserveAspectRatio="none" aria-hidden="true">${data.map((v, i) => {
+      const h = v ? Math.max(1.5, Math.min(1, v / cap) * 24) : 0;
+      return h ? `<rect x="${(i * w).toFixed(2)}" y="${(24 - h).toFixed(1)}" width="${(w * 0.72).toFixed(2)}" height="${h.toFixed(1)}"/>` : "";
+    }).join("")}</svg>`;
+  }
+
+  function drawTrend(t) {
+    const root = document.getElementById(t.id);
+    if (!root) return;
+    const part = (n) => root.querySelector(`[data-part="${n}"]`);
+    const el = root.querySelector("canvas");
+    const today = todayIso();
+    const n = t.week || !rangeState[t.range] ? t.days.length : Math.min(rangeState[t.range], t.days.length);
+    const from = t.days.length - n;
+    const days = t.days.slice(from);
+    const last = days[days.length - 1];
+    const running = t.week ? shiftIso(last, 6) >= today : last === today; // letzter Tag / letzte Woche läuft noch
+    const cut = (d) => d.slice(from).map((v) => Number(v) || 0);
+    const allDays = t.days.map((_, i) => total(t.series.map((s) => s.data[i])));
+
+    let shown = t.series;
+    if (t.pick) {
+      const s = t.series.find((x) => x.key === t.picked);
+      shown = [s ? { ...s, color: t.color } : { label: t.unit, color: t.color, data: allDays }];
+      part("picks").innerHTML = `<div class="picks">${[{ key: "all", label: "Alle", data: allDays }, ...t.series].map((x) =>
+        `<button type="button" class="pick" data-pick="${esc(x.key)}" aria-pressed="${x.key === (s ? s.key : "all")}">
+          <span class="pick-label">${x.dot ? `<i class="dot" style="background:${x.dot}"></i>` : ""}${esc(x.label)}</span><b>${fmt(Math.round(total(cut(x.data))))}</b>${spark(cut(x.data))}</button>`).join("")}</div>`;
+      part("picks").querySelectorAll("[data-pick]").forEach((b) => {
+        b.onclick = () => {
+          const x = part("picks").firstElementChild.scrollLeft;
+          t.picked = b.dataset.pick;
+          t.full = false;
+          drawTrend(t);
+          part("picks").firstElementChild.scrollLeft = x;
+          part("picks").querySelector('[aria-pressed="true"]')?.focus({ preventScroll: true });
+        };
+      });
+    }
+    const single = shown.length === 1;
+    const visible = shown.map((s) => ({ ...s, values: cut(s.data) }));
+    const step = t.week ? "Woche" : "Tag";
+    const name = (d) => (t.week ? `Woche ab ${shortDay(d)}` : wdDay(d));
+
+    // Kennzahlen zum gewählten Zeitraum
+    if (single) {
+      const { data, values } = visible[0];
+      const best = values.indexOf(Math.max(...values));
+      const done = running ? values.slice(0, -1) : values; // Durchschnitt ohne den laufenden Tag
+      const avg = done.length ? total(done) / done.length : 0;
+      const figs = [];
+      if (t.agg === "sum") figs.push(["Summe", fmt(Math.round(total(values))), ""]);
+      const before = data.slice(Math.max(0, from - done.length), from);
+      let hint = "";
+      if (t.compare && done.length && before.length === done.length) {
+        const b = total(before) / before.length;
+        hint = `${avg > b ? "▲" : avg < b ? "▼" : "="} ${done.length} Tage davor: ${oneDigit(b)}`;
+      }
+      figs.push([`Ø pro ${step}`, oneDigit(avg), hint]);
+      if (values[best] > 0) figs.push([t.week ? "Beste Woche" : "Bester Tag", fmt(Math.round(values[best])), t.week ? `ab ${shortDay(days[best])}` : wdDay(days[best])]);
+      part("figures").innerHTML = figs.map(([l, v, h]) => `<div><span>${esc(l)}</span><b>${v}</b>${h ? `<small>${esc(h)}</small>` : ""}</div>`).join("");
+    } else {
+      part("figures").innerHTML = "";
+      part("legend").innerHTML = `<div class="legend">${visible.map((s) => `<span><i style="background:${s.color}"></i>${esc(s.label)} <b>${t.agg === "avg" ? `Ø ${oneDigit(total(s.values) / s.values.length)}` : fmt(Math.round(total(s.values)))}</b></span>`).join("")}</div>`;
+    }
+
+    // Ausreißer
+    const caps = visible.map((s) => outlierCap(s.values));
+    const height = Math.max(...visible.map((s, i) => caps[i] || Math.max(...s.values)));
+    const peak = Math.max(...visible.flatMap((s) => s.values));
+    const hasCut = peak >= 2 * height;
+    const axis = niceAxis(hasCut && !t.full ? height * 1.05 : peak);
+    const cap = hasCut && !t.full ? axis.max : null;
+    const cuts = cap ? visible.flatMap((s) => s.values.map((v, i) => ({ v, i, s })).filter((x) => x.v > cap)).sort((a, b) => b.v - a.v) : [];
+    part("note").innerHTML = !hasCut ? "" : `<span>${t.full
+      ? "Volle Höhe – normale Tage wirken dadurch sehr klein."
+      : `Gekappt: ${cuts.slice(0, 3).map((x) => `${shortDay(days[x.i])} <b>${fmt(Math.round(x.v))}</b>`).join(" · ")}${cuts.length > 3 ? ` und ${cuts.length - 3} weitere` : ""}`}</span>
+      <button type="button" class="linkish" data-full>${t.full ? "Ausreißer kappen" : "Ganz zeigen"}</button>`;
+    const toggle = part("note").querySelector("[data-full]");
+    if (toggle) toggle.onclick = () => { t.full = !t.full; drawTrend(t); part("note").querySelector("[data-full]")?.focus({ preventScroll: true }); };
+
+    // Tabelle erst beim Aufklappen füllen
+    const box = root.querySelector("details");
+    const fill = () => {
+      part("table").innerHTML = table([
+        { label: t.week ? "Woche ab" : "Tag", get: (i) => (t.week ? shortDay(days[i]) : wdDay(days[i])) },
+        ...visible.map((s) => ({ label: single && !t.pick ? t.unit : s.label, get: (i) => fmt(Math.round(s.values[i])), num: true })),
+      ], days.map((_, i) => i).reverse());
+    };
+    box.ontoggle = () => { if (box.open) fill(); };
+    if (box.open) fill();
+
+    if (!window.Chart) { part("note").innerHTML = "Das Diagramm konnte nicht geladen werden – die Zahlen stehen in der Tabelle."; return; }
+    if (t.chart) { t.chart.destroy(); charts = charts.filter((c) => c !== t.chart); }
+
+    let datasets;
+    if (single) {
+      const { color, data, values, label } = visible[0];
+      datasets = [{
+        type: "bar", label, data: values, order: 2, maxBarThickness: 30, categoryPercentage: 0.9, barPercentage: 0.85,
+        backgroundColor: values.map((_, i) => alpha(color, running && i === values.length - 1 ? 0.35 : t.week ? 1 : 0.6)),
+        borderRadius: { topLeft: 3, topRight: 3 }, borderSkipped: "bottom",
+      }];
+      if (!t.week && total(values)) {
+        // Gekappte Tage zählen nicht mit, sonst zieht ein einzelner Ausreißer die Linie eine Woche lang hoch
+        const mean = (w) => { const v = cap ? w.filter((x) => x <= cap) : w; return v.length ? total(v) / v.length : null; };
+        const avg = data.map((_, i) => (i < 6 || (running && i === data.length - 1) ? null : mean(data.slice(i - 6, i + 1)))).slice(from);
+        datasets.push({ type: "line", label: cap ? "Ø 7 Tage ohne Ausreißer" : "Ø 7 Tage", isAverage: true, data: avg, order: 1, borderColor: cssVar("--text"), backgroundColor: cssVar("--text"), borderWidth: 2, pointRadius: 0, pointHoverRadius: 4, cubicInterpolationMode: "monotone" });
+        part("legend").innerHTML = `<div class="legend"><span><i class="bar" style="background:${alpha(color, 0.6)}"></i>${esc(t.pick && t.picked !== "all" ? label : t.unit)}</span><span><i style="background:var(--text)"></i>Ø 7 Tage${cap ? " ohne Ausreißer" : ""}</span></div>`;
+      } else part("legend").innerHTML = "";
+    } else {
+      datasets = visible.map((s) => ({
+        type: "line", label: s.label, data: s.values, borderColor: s.color, backgroundColor: s.color, borderWidth: 2,
+        pointRadius: days.length <= 20 ? 3 : 0, pointHoverRadius: 5, cubicInterpolationMode: "monotone",
+        segment: { borderDash: (c) => (running && c.p1DataIndex === days.length - 1 ? [4, 4] : undefined) },
+      }));
+    }
+    t.chart = new Chart(el, {
+      data: { labels: days.map(shortDay), datasets },
+      plugins: [cutPlugin],
+      options: {
+        responsive: true, maintainAspectRatio: false, animation: false,
+        layout: { padding: { top: cap ? 20 : 4 } },
+        interaction: { mode: "index", intersect: false },
+        plugins: {
+          legend: { display: false }, cut: { cap },
+          tooltip: { callbacks: {
+            title: (items) => name(days[items[0].dataIndex]),
+            label: (c) => ` ${c.dataset.label}: ${c.dataset.isAverage ? oneDigit(c.raw) : fmt(Math.round(c.raw))}`,
+            footer: (items) => (running && items[0].dataIndex === days.length - 1 ? `läuft noch, ${step} ist nicht vollständig` : ""),
+          } },
+        },
+        scales: scales(el, axis),
+      },
+    });
+    charts.push(t.chart);
+  }
+
+  function drawTrends() {
+    chartTheme();
+    trends.forEach(drawTrend);
+    view().querySelectorAll("[data-range]").forEach((b) => {
+      b.onclick = () => {
+        const [kind, n] = b.dataset.range.split(":");
+        rangeState[kind] = Number(n);
+        try { localStorage.setItem("wdt-admin-range", JSON.stringify(rangeState)); } catch { /* nur für diesen Besuch */ }
+        view().querySelectorAll(`[data-range^="${kind}:"]`).forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+        trends.filter((t) => t.range === kind).forEach((t) => { t.full = false; drawTrend(t); });
+      };
+    });
+  }
+  matchMedia("(prefers-color-scheme: light)").addEventListener("change", () => { if (trends.length) route(); });
+
+  // ---------- Verteilung als beschriftete Balken: jeder Wert steht daneben, auch neben einem Ausreißer
+  function barsPanel(title, desc, rows, app) {
+    const sum = total(rows.map((r) => r.n)), max = Math.max(...rows.map((r) => r.n), 1);
+    return `<section class="panel"><h3>${esc(title)}</h3>${desc ? `<p class="desc">${desc}</p>` : ""}
+      ${sum ? `<div class="bars ${app}">${rows.map((r) => `<span class="b-label">${esc(r.label)}</span><span class="b-track"><i style="width:${((100 * r.n) / max).toFixed(1)}%"></i></span><b>${fmt(r.n)}</b><small>${Math.round((100 * r.n) / sum)} %</small>`).join("")}</div>` : `<p class="empty">Noch keine Daten.</p>`}
+    </section>`;
+  }
 
   const tile = (label, value, hint = "", cls = "") =>
     `<div class="tile ${cls}"><div class="label">${esc(label)}</div><div class="value">${value}</div>${hint ? `<div class="hint">${hint}</div>` : ""}</div>`;
 
   function table(cols, rows, empty = "Noch keine Daten.") {
     if (!rows || !rows.length) return `<p class="empty">${empty}</p>`;
-    return `<div class="table-wrap"><table><thead><tr>${cols.map((c) => `<th class="${c.num ? "num" : ""}">${esc(c.label)}</th>`).join("")}</tr></thead>
-      <tbody>${rows.map((r) => `<tr>${cols.map((c) => `<td class="${c.num ? "num" : ""}${c.clip ? " clip" : ""}">${c.html ? c.html(r) : esc(c.get(r))}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+    return `<div class="table-wrap"><table class="${cols.length > 3 ? "cards" : ""}"><thead><tr>${cols.map((c) => `<th class="${c.num ? "num" : ""}">${esc(c.label)}</th>`).join("")}</tr></thead>
+      <tbody>${rows.map((r) => `<tr>${cols.map((c) => `<td class="${c.num ? "num" : ""}${c.clip ? " clip" : ""}" data-label="${esc(c.label)}">${c.html ? c.html(r) : esc(c.get(r))}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
   }
 
   // ---------------------------------------------------------------- Dialog mit Formular
@@ -301,16 +504,14 @@
 
     const both = [["wort", w], ["zitat", z]].filter(([, s]) => s && s.daily);
     if (both.length) {
-      const labels = both[0][1].daily.map((d) => shortDay(d.day));
-      const activeSeries = both.map(([p, s]) => ({ label: PROJECTS[p].name, color: PROJECTS[p].color, data: s.daily.map((d) => d.active) }));
-      const signupSeries = both.map(([p, s]) => ({ label: PROJECTS[p].name, color: PROJECTS[p].color, data: s.daily.map((d) => d.signups) }));
-      html += `<h2 class="section-title">Verlauf (60 Tage)</h2><div class="charts">
-        ${panel("ov-active", "Aktive Nutzer pro Tag", "Nutzer mit Konto, die die App an dem Tag geöffnet haben", true, activeSeries)}
-        ${panel("ov-signups", "Neue Registrierungen pro Tag", "", true, signupSeries)}
+      const days = both[0][1].daily.map((d) => d.day);
+      const series = (key) => both.map(([p, s]) => ({ key: p, label: PROJECTS[p].name, color: PROJECTS[p].color, data: s.daily.map((d) => d[key]) }));
+      html += `${rangeHead("Verlauf")}<div class="charts">
+        ${trendPanel({ id: "ov-active", title: "Aktive Nutzer pro Tag", desc: "Nutzer mit Konto, die die App an dem Tag geöffnet haben", wide: true, days, unit: "Aktive Nutzer", agg: "avg", series: series("active") })}
+        ${trendPanel({ id: "ov-signups", title: "Neue Registrierungen pro Tag", wide: true, days, unit: "Neue Nutzer", series: series("signups") })}
       </div>`;
       view().innerHTML = html + extrasHtml();
-      lineChart("ov-active", labels, activeSeries);
-      lineChart("ov-signups", labels, signupSeries);
+      drawTrends();
     } else {
       view().innerHTML = html + extrasHtml();
     }
@@ -340,11 +541,12 @@
     const s = await loadStats(p);
     if (!s) { view().innerHTML = head("Zitat des Tages · Statistik") + `<div class="note-box">${esc(statsError[p])}</div>`; return; }
     const t = s.totals, r = s.retention;
-    const labels = s.daily.map((d) => shortDay(d.day));
+    const days = s.daily.map((d) => d.day), c = PROJECTS[p].color;
+    const daily = (key) => [{ key, label: key === "active" ? "Aktive Nutzer" : "Neue Nutzer", color: c, data: s.daily.map((d) => d[key]) }];
     const inter = [
       { label: "Favoriten", key: "favorites" }, { label: "Angewendet", key: "applied" }, { label: "Quiz", key: "quiz" },
       { label: "Beiträge", key: "posts" }, { label: "Geteilt", key: "shares" },
-    ].map((x, i) => ({ ...x, color: SERIES[i], data: s.daily.map((d) => d[x.key]) }));
+    ].map((x) => ({ ...x, data: s.daily.map((d) => d[x.key]) }));
     const reactions = Object.entries(s.reactions || {});
 
     view().innerHTML = head("Zitat des Tages · Statistik", `Stand ${longDay(s.today)} · ${fmt(s.bots)} Bots herausgerechnet`) + `
@@ -361,15 +563,18 @@
         ${tile("In Woche 2", pct(r.d7), `von ${fmt(r.d7_n)} Neuen`)}
         ${tile("Nach 30 Tagen", pct(r.d30), `von ${fmt(r.d30_n)} Neuen`)}
       </div>
-      <h2 class="section-title">Verlauf (60 Tage)</h2>
+      ${rangeHead("Verlauf")}
       <div class="charts">
-        ${panel("z-active", "Aktive Nutzer pro Tag", "", true)}
-        ${panel("z-signups", "Neue Registrierungen pro Tag")}
-        ${panel("z-weekday", "Aktivität nach Wochentag", "App-Öffnungen der letzten 90 Tage")}
-        ${panel("z-inter", "Aktionen pro Tag", "", true, inter)}
-        ${panel("z-activedays", "Wie oft kommen Nutzer?", "Aktive Tage pro Nutzer in den letzten 30 Tagen")}
-        ${panel("z-quiz", "Quiz-Ergebnisse", "Richtige Antworten pro Runde")}
-        ${reactions.length ? panel("z-reactions", "Reaktionen im Feed") : ""}
+        ${trendPanel({ id: "z-active", title: "Aktive Nutzer pro Tag", wide: true, days, unit: "Aktive Nutzer", agg: "avg", series: daily("active") })}
+        ${trendPanel({ id: "z-signups", title: "Neue Registrierungen pro Tag", wide: true, days, unit: "Neue Nutzer", series: daily("signups") })}
+        ${trendPanel({ id: "z-inter", title: "Aktionen pro Tag", desc: "Karte antippen, um nur diese Aktion zu sehen", wide: true, days, unit: "Aktionen", pick: true, color: c, series: inter })}
+      </div>
+      <h2 class="section-title">Verteilung</h2>
+      <div class="charts">
+        ${barsPanel("Aktivität nach Wochentag", "App-Öffnungen der letzten 90 Tage", s.weekday.map((d, i) => ({ label: ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"][i], n: d.n })), p)}
+        ${barsPanel("Wie oft kommen Nutzer?", "Aktive Tage pro Nutzer in den letzten 30 Tagen", s.active_days_30.map((d) => ({ label: d.bucket, n: d.n })), p)}
+        ${barsPanel("Quiz-Ergebnisse", "Richtige Antworten pro Runde", s.quiz_scores.map((d) => ({ label: `${d.score}/5`, n: d.n })), p)}
+        ${reactions.length ? barsPanel("Reaktionen im Feed", "", reactions.map(([label, n]) => ({ label, n })).sort((a, b) => b.n - a.n), p) : ""}
       </div>
       <h2 class="section-title">Gesamt</h2>
       <div class="tiles">
@@ -395,14 +600,7 @@
           ${table([{ label: "Nutzer", get: (x) => x.username }, { label: "Punkte", get: (x) => fmt(x.points), num: true }, { label: "Aktive Tage", get: (x) => fmt(x.days), num: true }], s.top_users)}</section>
       </div>`;
 
-    const c = PROJECTS.zitat.color;
-    lineChart("z-active", labels, [{ label: "Aktive Nutzer", color: c, data: s.daily.map((d) => d.active) }]);
-    barChart("z-signups", labels, s.daily.map((d) => d.signups), c, "Neue Nutzer");
-    barChart("z-weekday", ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"], s.weekday.map((d) => d.n), c, "App-Öffnungen");
-    lineChart("z-inter", labels, inter);
-    barChart("z-activedays", s.active_days_30.map((d) => d.bucket), s.active_days_30.map((d) => d.n), c, "Nutzer");
-    barChart("z-quiz", s.quiz_scores.map((d) => `${d.score}/5`), s.quiz_scores.map((d) => d.n), c, "Runden");
-    if (reactions.length) barChart("z-reactions", reactions.map(([e]) => e), reactions.map(([, n]) => n), c, "Reaktionen");
+    drawTrends();
   }
 
   // ---------- Statistik: Wort
@@ -412,11 +610,12 @@
     const s = await loadStats(p);
     if (!s) { view().innerHTML = head("Wort des Tages · Statistik") + `<div class="note-box">${esc(statsError[p])}</div>`; return; }
     const t = s.totals, r = s.retention, n = s.notifications;
-    const labels = s.daily.map((d) => shortDay(d.day));
+    const days = s.daily.map((d) => d.day), c = PROJECTS[p].color;
+    const daily = (key) => [{ key, label: key === "active" ? "Aktive Nutzer" : "Neue Nutzer", color: c, data: s.daily.map((d) => d[key]) }];
     const inter = [
       { label: "Wort verwendet", key: "used" }, { label: "Favoriten", key: "favorites" }, { label: "Eigene Wörter", key: "personal" },
       { label: "Bewertungen", key: "votes" }, { label: "Erinnerung geöffnet", key: "notif_clicks" },
-    ].map((x, i) => ({ ...x, color: SERIES[i], data: s.daily.map((d) => d[x.key]) }));
+    ].map((x) => ({ ...x, data: s.daily.map((d) => d[x.key]) }));
     const notifTotal = (n.enabled || 0) + (n.disabled || 0);
 
     view().innerHTML = head("Wort des Tages · Statistik", `Stand ${longDay(s.today)}`) + `
@@ -435,16 +634,19 @@
         ${tile("Nach 30 Tagen", pct(r.d30), `von ${fmt(r.d30_n)} Neuen`)}
       </div>
       <p class="muted small" style="margin-top:8px">Der genaue Verlauf der App-Starts wird erst seit Einrichtung des Dashboards gespeichert; ältere Tage sind aus der Nutzung rekonstruiert und eher zu niedrig.</p>
-      <h2 class="section-title">Verlauf (60 Tage)</h2>
+      ${rangeHead("Verlauf")}
       <div class="charts">
-        ${panel("w-active", "Aktive Nutzer pro Tag", "", true)}
-        ${panel("w-signups", "Neue Registrierungen pro Tag")}
-        ${panel("w-weekday", "Aktivität nach Wochentag", "App-Öffnungen der letzten 90 Tage")}
-        ${panel("w-inter", "Aktionen pro Tag", "", true, inter)}
-        ${panel("w-activedays", "Wie oft kommen Nutzer?", "Aktive Tage pro Nutzer in den letzten 30 Tagen")}
-        ${panel("w-levels", "Level der Nutzer")}
-        ${panel("w-streaks", "Aktuelle Serien", "Tage in Folge geöffnet")}
-        ${panel("w-hours", "Uhrzeit der Erinnerung", "Nutzer mit aktiver Erinnerung")}
+        ${trendPanel({ id: "w-active", title: "Aktive Nutzer pro Tag", wide: true, days, unit: "Aktive Nutzer", agg: "avg", series: daily("active") })}
+        ${trendPanel({ id: "w-signups", title: "Neue Registrierungen pro Tag", wide: true, days, unit: "Neue Nutzer", series: daily("signups") })}
+        ${trendPanel({ id: "w-inter", title: "Aktionen pro Tag", desc: "Karte antippen, um nur diese Aktion zu sehen", wide: true, days, unit: "Aktionen", pick: true, color: c, series: inter })}
+      </div>
+      <h2 class="section-title">Verteilung</h2>
+      <div class="charts">
+        ${barsPanel("Aktivität nach Wochentag", "App-Öffnungen der letzten 90 Tage", s.weekday.map((d, i) => ({ label: ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"][i], n: d.n })), p)}
+        ${barsPanel("Wie oft kommen Nutzer?", "Aktive Tage pro Nutzer in den letzten 30 Tagen", s.active_days_30.map((d) => ({ label: d.bucket, n: d.n })), p)}
+        ${barsPanel("Level der Nutzer", "", s.levels.map((d) => ({ label: LEVELS[d.level] || d.level, n: d.n })), p)}
+        ${barsPanel("Aktuelle Serien", "Tage in Folge geöffnet", s.streaks.map((d) => ({ label: d.bucket, n: d.n })), p)}
+        ${barsPanel("Uhrzeit der Erinnerung", "Nutzer mit aktiver Erinnerung", (n.by_hour || []).map((d) => ({ label: `${d.hour} Uhr`, n: d.n })), p)}
       </div>
       <h2 class="section-title">Gesamt</h2>
       <div class="tiles">
@@ -467,15 +669,7 @@
           ${table([{ label: "Nutzer", get: (x) => x.name }, { label: "Level", get: (x) => LEVELS[x.level_key] || x.level_key }, { label: "XP", get: (x) => fmt(x.xp), num: true }, { label: "Beste Serie", get: (x) => fmt(x.best_streak), num: true }], s.top_users)}</section>
       </div>`;
 
-    const c = PROJECTS.wort.color;
-    lineChart("w-active", labels, [{ label: "Aktive Nutzer", color: c, data: s.daily.map((d) => d.active) }]);
-    barChart("w-signups", labels, s.daily.map((d) => d.signups), c, "Neue Nutzer");
-    barChart("w-weekday", ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"], s.weekday.map((d) => d.n), c, "App-Öffnungen");
-    lineChart("w-inter", labels, inter);
-    barChart("w-activedays", s.active_days_30.map((d) => d.bucket), s.active_days_30.map((d) => d.n), c, "Nutzer");
-    barChart("w-levels", s.levels.map((d) => LEVELS[d.level] || d.level), s.levels.map((d) => d.n), c, "Nutzer");
-    barChart("w-streaks", s.streaks.map((d) => d.bucket), s.streaks.map((d) => d.n), c, "Nutzer");
-    barChart("w-hours", (n.by_hour || []).map((d) => `${d.hour} Uhr`), (n.by_hour || []).map((d) => d.n), c, "Nutzer");
+    drawTrends();
   }
 
   // ---------- Planung: Zitat
@@ -1154,8 +1348,7 @@
     for (let d = first; d <= today; d = shiftIso(d, 1)) dayList.push(d);
     const since = `seit ${shortDay(first)}`;
     const series = platforms.map((pl) => ({
-      label: PLATFORM_NAMES[pl] || pl,
-      color: PLATFORM_COLOR[pl] || "#a1a1aa",
+      key: pl, label: PLATFORM_NAMES[pl] || pl, dot: PLATFORM_COLOR[pl] || "#a1a1aa",
       data: dayList.map((d) => sum("views", rows.filter((r) => r.platform === pl && r.day === d))),
     }));
     const per = platforms.map((pl) => {
@@ -1177,8 +1370,9 @@
         ${tile("Geteilt", fmt(Math.round(sum("shares"))), "", `accent-${p}`)}
         ${tile("Gespeichert", fmt(Math.round(sum("saves"))), "", `accent-${p}`)}
       </div>
-      <div class="charts" style="margin-top:14px">
-        ${panel(id("views"), "Aufrufe nach Plattform", `Nach Tag der Veröffentlichung · ${since}`, true, series)}
+      ${rangeHead("Verlauf", "long")}
+      <div class="charts">
+        ${trendPanel({ id: id("views"), title: "Aufrufe pro Tag", desc: `Nach Tag der Veröffentlichung · ${since} · Plattform antippen, um nur diese zu sehen`, wide: true, days: dayList, range: "long", unit: "Aufrufe", pick: true, compare: false, color: PROJECTS[p].color, series })}
         <section class="panel wide"><h3>Plattformen im Vergleich</h3><p class="desc">Gesamter Zeitraum · bei X, Facebook und Pinterest zählen Impressionen als Aufrufe</p>
           ${table([
             { label: "Plattform", html: (x) => `<span class="dot" style="background:${PLATFORM_COLOR[x.pl] || "#a1a1aa"}"></span>${esc(PLATFORM_NAMES[x.pl] || x.pl)}` },
@@ -1200,7 +1394,7 @@
             { label: "Komm.", get: (x) => fmt(Math.round(Number(x.comments) || 0)), num: true },
           ], top)}</section>
       </div>`;
-    return { html, draw: () => lineChart(id("views"), dayList.map(shortDay), series) };
+    return { html, draw: drawTrends };
   }
 
   // Video und Post des Vortags auf allen Plattformen
@@ -1272,13 +1466,14 @@
       <h3 style="margin:22px 0 8px;font-size:15px">Was kommt am besten an?</h3>
       <section class="panel wide">
         <p class="desc">Jedes ${noun} mit den Social-Media-Aufrufen seines Tages und wie oft es in der App favorisiert und ${p === "wort" ? "benutzt" : "angewendet"} wurde (ohne Bots). Beliebtheit 100 = überall vorne.
-          <label class="small" style="float:right">Sortieren nach <select id="${id}-sort">${Object.entries(sorts).map(([k, v]) => `<option value="${k}">${v}</option>`).join("")}</select></label></p>
+          <label class="small sort">Sortieren nach <select id="${id}-sort">${Object.entries(sorts).map(([k, v]) => `<option value="${k}">${v}</option>`).join("")}</select></label></p>
         <div id="${id}-body" style="max-height:520px;overflow:auto">${body("score")}</div>
       </section>`;
     return { html, draw: () => { const s = $(`#${id}-sort`); if (s) s.onchange = () => { $(`#${id}-body`).innerHTML = body(s.value); }; } };
   }
 
   async function renderSocial(p) {
+    destroyCharts();
     const title = `${PROJECTS[p].name} · Social Media`;
     view().innerHTML = head(title) + loading();
     let html = head(title, "Reichweite der täglichen Videos und wo gepostet wurde (gesamter Zeitraum)<!--stand-->", `<button class="btn small" id="soc-refresh">↻ Aktualisieren</button>`);
@@ -1325,6 +1520,7 @@
 
   // ---------- Social Media gesamt: beide Apps zusammen
   async function renderSocialAll() {
+    destroyCharts();
     const title = "Social Media gesamt";
     view().innerHTML = head(title) + loading();
     const apps = ["wort", "zitat"].filter(loggedIn);
@@ -1385,8 +1581,8 @@
     const series = loaded.map((p) => ({ label: PROJECTS[p].name, color: PROJECTS[p].color, data: weekly(of(p)) }));
     const likeSeries = loaded.map((p) => ({ label: PROJECTS[p].name, color: PROJECTS[p].color, data: weekly(of(p), "likes") }));
     html += `<h2 class="section-title">Verlauf</h2><div class="charts">
-      ${panel("soca-views", "Aufrufe pro Woche", `Woche ab Montag · nach Tag der Veröffentlichung · seit ${shortDay(firstDay)}`, true, series)}
-      ${panel("soca-likes", "Likes pro Woche", "", true, likeSeries)}
+      ${trendPanel({ id: "soca-views", title: "Aufrufe pro Woche", desc: `Woche ab Montag · nach Tag der Veröffentlichung · seit ${shortDay(firstDay)}`, wide: true, week: true, days: weeks, unit: "Aufrufe", compare: false, series })}
+      ${trendPanel({ id: "soca-likes", title: "Likes pro Woche", wide: true, week: true, days: weeks, unit: "Likes", compare: false, series: likeSeries })}
     </div>`;
 
     // Plattformen: beide Apps nebeneinander
@@ -1422,8 +1618,7 @@
 
     html += `<p class="muted small" style="margin-top:14px">Kennzahlen kommen alle 2 Stunden aus Buffer und wachsen noch einige Tage nach dem Posten. Details je App unter „Social Media“ bei Wort bzw. Zitat.</p>`;
     view().innerHTML = html;
-    lineChart("soca-views", weeks.map(shortDay), series);
-    lineChart("soca-likes", weeks.map(shortDay), likeSeries);
+    drawTrends();
     const btn = $("#soca-refresh");
     if (btn) btn.onclick = () => renderSocialAll();
   }
@@ -1577,7 +1772,9 @@
   async function renderWebsite() {
     const s = await rpc("zitat", "admin_site_views", { p_days: 60 });
     if (!s) throw new Error("Keine Berechtigung für die Webseiten-Statistik.");
-    const days = s.days || [];
+    // Tage vor dem Start der Zählung weglassen, sonst drücken sie den Durchschnitt
+    const start = (s.days || []).findIndex((d) => Number(d.views) > 0);
+    const days = (s.days || []).slice(Math.max(0, start));
     const sum = (n) => days.slice(-n).reduce((a, d) => a + Number(d.views || 0), 0);
     const today = days.length ? Number(days[days.length - 1].views || 0) : 0;
     const c = PROJECTS.zitat.color;
@@ -1588,16 +1785,16 @@
         ${tile("Aufrufe (30 Tage)", fmt(sum(30)), "", "accent-zitat")}
         ${tile("Aufrufe gesamt", fmt(s.total), "seit Beginn der Zählung", "accent-zitat")}
       </div>
-      <h2 class="section-title">Verlauf (60 Tage)</h2><div class="charts">
-        ${panel("web-days", "Seitenaufrufe pro Tag", "Jeder Aufruf einer Seite zählt einmal", true)}
+      ${rangeHead("Verlauf")}<div class="charts">
+        ${trendPanel({ id: "web-days", title: "Seitenaufrufe pro Tag", desc: "Jeder Aufruf einer Seite zählt einmal", wide: true, days: days.map((d) => d.day), unit: "Aufrufe", series: [{ key: "views", label: "Aufrufe", color: c, data: days.map((d) => Number(d.views || 0)) }] })}
       </div>
-      <div class="charts">
+      <div class="charts" style="margin-top:14px">
         <section class="panel"><h3>Meistbesuchte Seiten</h3><p class="desc">Letzte 60 Tage</p>
           ${table([{ label: "Seite", get: (x) => x.page, clip: true }, { label: "Aufrufe", get: (x) => fmt(x.views), num: true }], s.pages || [])}</section>
         <section class="panel"><h3>Videoaufrufe auf der Webseite</h3><p class="desc">Gesamt · einmal pro Video und Besuch</p>
           ${table([{ label: "Video", get: (x) => x.video.replace(/\.[^.]+$/, ""), clip: true }, { label: "Aufrufe", get: (x) => fmt(x.views), num: true }], s.videos || [])}</section>
       </div>`;
-    barChart("web-days", days.map((d) => shortDay(d.day)), days.map((d) => Number(d.views || 0)), c, "Aufrufe");
+    drawTrends();
   }
 
 
@@ -1671,8 +1868,7 @@
     const n = rows.filter((r) => !r.error && !r.is_me && r.created_at > seen && !done.has(`${r.app}|${doneKey.app(r)}`)).length
       + social.rows.filter((r) => !done.has(`${r.app}|${doneKey.count(r)}`)).reduce((a, r) => a + socialNew(r, sseen), 0)
       + social.texts.filter((t) => !t.is_mine && t.published_at > seen && !done.has(`${t.app}|${doneKey.text(t)}`)).length;
-    const el = document.querySelector('[data-badge="comments"]');
-    if (el) el.textContent = n ? String(n) : "";
+    document.querySelectorAll('[data-badge="comments"]').forEach((el) => { el.textContent = n ? String(n) : ""; });
   }
 
   // Kurzname eines Videos wie auf wortdestages.eu/video/ (Teil vor „–“, ohne Umlaute)
@@ -1764,7 +1960,7 @@
       </article>`; }).join("")}</div>` : `<p class="empty">Keine offenen Kommentare in den Apps.</p>`);
     localStorage.setItem(COMMENTS_SEEN, new Date().toISOString());
     if (!social.errors.length) localStorage.setItem(SOCIAL_SEEN, JSON.stringify(Object.fromEntries(social.rows.map((r) => [r.key, r.n]))));
-    const badge = document.querySelector('[data-badge="comments"]'); if (badge) badge.textContent = "";
+    document.querySelectorAll('[data-badge="comments"]').forEach((el) => { el.textContent = ""; });
     view().querySelector("[data-showdone]").onclick = () => { showDone = !showDone; again(); };
     view().querySelectorAll("[data-done]").forEach((box) => {
       box.onchange = async () => {
@@ -1837,6 +2033,7 @@
   async function route() {
     const key = ROUTES[location.hash.slice(1)] ? location.hash.slice(1) : "overview";
     document.querySelectorAll("#nav a").forEach((a) => a.toggleAttribute("aria-current", a.getAttribute("href") === `#${key}`));
+    mobileNav(key);
     destroyCharts();
     const [p, render] = ROUTES[key];
     if (p && !loggedIn(p)) { view().innerHTML = notLoggedIn(p); bindRelogin(); return; }
@@ -1845,6 +2042,37 @@
       view().innerHTML += `<div class="note-box">${esc(e.message)}</div>`;
     }
     view().focus({ preventScroll: true });
+  }
+
+  // Handy: untere Leiste, Reiter je App und ausklappbares Menü (am PC per CSS ausgeblendet)
+  const app = $("#app"), menuBtn = $("#menu");
+  function setMenu(open) {
+    app.classList.toggle("menu-open", open);
+    menuBtn.setAttribute("aria-expanded", String(open));
+    if (open) $("#nav a[aria-current]")?.focus();
+  }
+  menuBtn.addEventListener("click", () => setMenu(!app.classList.contains("menu-open")));
+  $("#shade").addEventListener("click", () => setMenu(false));
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && app.classList.contains("menu-open")) { setMenu(false); menuBtn.focus(); } });
+  $("#nav").addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
+
+  function mobileNav(key) {
+    setMenu(false);
+    const group = key.split("-")[0];
+    const inApp = !!PROJECTS[group];
+    let hit = false;
+    document.querySelectorAll("#tabs a").forEach((a) => {
+      const on = a.dataset.group ? inApp && a.dataset.group === group : a.getAttribute("href") === `#${key}`;
+      hit = hit || on;
+      a.toggleAttribute("aria-current", on);
+    });
+    menuBtn.toggleAttribute("aria-current", !hit);
+    const sub = $("#subnav");
+    sub.hidden = !inApp;
+    sub.innerHTML = inApp ? document.querySelector(`.nav-group[data-project="${group}"]`).innerHTML.replace(/<span class="nav-title">.*?<\/span>\s*(?=<a)/s, "") : "";
+    const cur = sub.querySelector("[aria-current]");
+    if (cur) sub.scrollLeft = cur.offsetLeft - 60;
+    window.scrollTo(0, 0);
   }
 
   function bindRelogin() {
