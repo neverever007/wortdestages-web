@@ -2,7 +2,7 @@
 
 > wortdestages.eu zeigt jeden Tag ein besonderes deutsches Wort (mit Bedeutung, Aussprache, Beispielsatz und Synonymen) und ein Zitat großer Köpfe (mit Herkunft und kurzer Erklärung). Dazu gibt es die kostenlosen Android-Apps „Wort des Tages“ und „Zitat des Tages“ – ohne Werbung, mit Erinnerung am Morgen, Favoriten, Quiz und Community.
 
-Sprache: Deutsch. Stand: 2026-12-28. Neue Inhalte erscheinen täglich um Mitternacht (deutsche Zeit).
+Sprache: Deutsch. Stand: 2026-12-29. Neue Inhalte erscheinen täglich um Mitternacht (deutsche Zeit).
 
 ## Seiten
 
@@ -23,6 +23,19 @@ Sprache: Deutsch. Stand: 2026-12-28. Neue Inhalte erscheinen täglich um Mittern
 
 ## Alle Wörter des Tages
 
+
+### Besonnenheit
+
+URL: https://wortdestages.eu/wort/besonnenheit/  
+Wort des Tages am: 2026-12-29
+
+**Was bedeutet „Besonnenheit“?** „Besonnenheit“ (Substantiv) bedeutet: Ruhige, überlegte Art, die erst nachdenkt und dann handelt.
+
+**Wie spricht man „Besonnenheit“ aus?** „Besonnenheit“ spricht man [bəˈzɔnənˌhaɪ̯t] aus.
+
+**Wie verwendet man „Besonnenheit“ in einem Satz?** Zum Beispiel so: „Mit Besonnenheit ging sie die Pläne für das neue Jahr an.“
+
+**Welche Synonyme gibt es für „Besonnenheit“?** Ähnliche Wörter sind Umsicht und Bedachtsamkeit.
 
 ### Zeitgeist
 
@@ -2558,6 +2571,15 @@ Wort des Tages am: 2026-06-12
 
 ## Alle Zitate des Tages
 
+
+### „Ich denke, also bin ich.“ – René Descartes
+
+URL: https://wortdestages.eu/zitat/2026-12-29/  
+Zitat des Tages am: 2026-12-29
+
+**Von wem stammt das Zitat „Ich denke, also bin ich.“?** Das Zitat stammt von René Descartes (Discours de la méthode · 1637).
+
+**Was bedeutet das Zitat?** Selbst wer an allem zweifelt, kann nicht bezweifeln, dass er zweifelt – also existiert er.
 
 ### „Erkenne dich selbst.“ – Inschrift am Apollontempel in Delphi
 

@@ -2,7 +2,7 @@
 
 > wortdestages.eu zeigt jeden Tag ein besonderes deutsches Wort (mit Bedeutung, Aussprache, Beispielsatz und Synonymen) und ein Zitat großer Köpfe (mit Herkunft und kurzer Erklärung). Dazu gibt es die kostenlosen Android-Apps „Wort des Tages“ und „Zitat des Tages“ – ohne Werbung, mit Erinnerung am Morgen, Favoriten, Quiz und Community.
 
-Sprache: Deutsch. Stand: 2026-12-28. Neue Inhalte erscheinen täglich um Mitternacht (deutsche Zeit).
+Sprache: Deutsch. Stand: 2026-12-29. Neue Inhalte erscheinen täglich um Mitternacht (deutsche Zeit).
 
 ## Seiten
 
@@ -22,6 +22,7 @@ Sprache: Deutsch. Stand: 2026-12-28. Neue Inhalte erscheinen täglich um Mittern
 
 ## Neueste Wörter
 
+- [Besonnenheit](https://wortdestages.eu/wort/besonnenheit/): Ruhige, überlegte Art, die erst nachdenkt und dann handelt.
 - [Zeitgeist](https://wortdestages.eu/wort/zeitgeist/): Die typische Denk- und Lebensweise einer bestimmten Epoche.
 - [Raunächte](https://wortdestages.eu/wort/raunaechte/): Die zwölf Nächte zwischen Weihnachten und dem 6. Januar, um die sich viele alte Bräuche und Sagen ranken.
 - [Benediktion](https://wortdestages.eu/wort/benediktion/): Segnung, Segen – in der Kirche das feierliche Segnen von Menschen oder Dingen.
@@ -81,10 +82,10 @@ Sprache: Deutsch. Stand: 2026-12-28. Neue Inhalte erscheinen täglich um Mittern
 - [Allerseelen](https://wortdestages.eu/wort/allerseelen/): Der Gedenktag am 2. November, an dem in der katholischen Tradition der Verstorbenen gedacht wird.
 - [Pietät](https://wortdestages.eu/wort/pietaet/): Respektvolle Rücksicht gegenüber Verstorbenen, Trauernden oder als ehrwürdig empfundenen Dingen.
 - [Schauder](https://wortdestages.eu/wort/schauder/): Ein plötzliches Gefühl von Frösteln, Furcht oder unheimlicher Ergriffenheit.
-- [Helldunkel](https://wortdestages.eu/wort/helldunkel/): Künstlerisches Spiel mit starken Kontrasten zwischen Licht und Schatten.
 
 ## Neueste Zitate
 
+- [„Ich denke, also bin ich.“ – René Descartes](https://wortdestages.eu/zitat/2026-12-29/)
 - [„Erkenne dich selbst.“ – Inschrift am Apollontempel in Delphi](https://wortdestages.eu/zitat/2026-12-28/)
 - [„Weh mir, wo nehm ich, wenn es Winter ist, die Blumen, und wo den Sonnenschein und Schatten der Erde?“ – Friedrich Hölderlin](https://wortdestages.eu/zitat/2026-12-27/)
 - [„Und ich wandre aus den Mauern bis hinaus ins freie Feld, hehres Glänzen, heil'ges Schauern! Wie so weit und still die Welt!“ – Joseph von Eichendorff](https://wortdestages.eu/zitat/2026-12-26/)
@@ -114,4 +115,3 @@ Sprache: Deutsch. Stand: 2026-12-28. Neue Inhalte erscheinen täglich um Mittern
 - [„Etwas ist faul im Staate Dänemarks.“ – William Shakespeare](https://wortdestages.eu/zitat/2026-12-02/)
 - [„Die Grenzen meiner Sprache bedeuten die Grenzen meiner Welt.“ – Ludwig Wittgenstein](https://wortdestages.eu/zitat/2026-12-01/)
 - [„Eine Schwalbe macht noch keinen Frühling.“ – Aristoteles](https://wortdestages.eu/zitat/2026-11-30/)
-- [„Wer überall ist, ist nirgends.“ – Seneca](https://wortdestages.eu/zitat/2026-11-29/)
