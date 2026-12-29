@@ -8,7 +8,7 @@
 <title>Admin – Wort des Tages &amp; Zitat des Tages</title>
 <link rel="icon" href="../img/favicon.png" type="image/png" sizes="512x512">
 <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
-<link rel="stylesheet" href="admin.css?v=13">
+<link rel="stylesheet" href="admin.css?v=14">
 </head>
 <body>
 
@@ -48,30 +48,26 @@
     </div>
     <nav id="nav" class="nav">
       <a href="#overview">Übersicht</a>
+      <a href="#social-all">Social Media</a>
       <a href="#comments">Kommentare <b class="badge" data-badge="comments"></b></a>
       <a href="#milestones">Meilensteine</a>
-      <a href="#social-all">Social Media gesamt</a>
       <a href="#website">Webseite</a>
       <div class="nav-group zitat" data-project="zitat">
         <span class="nav-title"><span class="dot zitat"></span>Zitat des Tages</span>
         <a href="#zitat-stats">Statistik</a>
-        <a href="#zitat-social">Social Media</a>
         <a href="#zitat-plan">Planung</a>
         <a href="#zitat-suggestions">Vorschläge <b class="badge" data-badge="zitat-suggestions"></b></a>
         <a href="#zitat-reports">Meldungen <b class="badge" data-badge="zitat-reports"></b></a>
         <a href="#zitat-ideas">App-Ideen <b class="badge" data-badge="zitat-ideas"></b></a>
-        <a href="#zitat-allusers">Alle Nutzer</a>
-        <a href="#zitat-users">Neue Nutzer</a>
+        <a href="#zitat-allusers">Nutzer</a>
       </div>
       <div class="nav-group wort" data-project="wort">
         <span class="nav-title"><span class="dot wort"></span>Wort des Tages</span>
         <a href="#wort-stats">Statistik</a>
-        <a href="#wort-social">Social Media</a>
         <a href="#wort-plan">Planung</a>
         <a href="#wort-suggestions">Vorschläge <b class="badge" data-badge="wort-suggestions"></b></a>
         <a href="#wort-ideas">App-Ideen <b class="badge" data-badge="wort-ideas"></b></a>
-        <a href="#wort-allusers">Alle Nutzer</a>
-        <a href="#wort-users">Neue Nutzer</a>
+        <a href="#wort-allusers">Nutzer</a>
       </div>
     </nav>
     <div class="side-foot">
@@ -85,10 +81,10 @@
   </div>
   <nav id="tabs" class="tabs" aria-label="Hauptbereiche">
     <a href="#overview"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Übersicht</a>
-    <a href="#comments"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H10l-5 4v-4H4z"/></svg>Kommentare<b class="badge" data-badge="comments"></b></a>
+    <a href="#social-all"><svg viewBox="0 0 24 24"><path d="M5 20v-7M12 20V4M19 20v-11"/></svg>Social</a>
     <a href="#wort-stats" data-group="wort"><img src="../img/wort-icon.webp" alt="">Wort</a>
     <a href="#zitat-stats" data-group="zitat"><img src="../img/zitat-icon.png" alt="">Zitat</a>
-    <button id="menu" type="button" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menü</button>
+    <button id="menu" type="button" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menü<b class="badge" data-badge="comments"></b></button>
   </nav>
 </div>
 
@@ -97,6 +93,6 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="../config.js"></script>
-<script src="admin.js?v=26"></script>
+<script src="admin.js?v=27"></script>
 </body>
 </html>

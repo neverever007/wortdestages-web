@@ -215,22 +215,24 @@
   });
 
   // ---------- Verlauf über Tage oder Wochen
-  // spec: id, title, desc, days (ISO), unit, series [{ key, label, color, data }], agg "sum" | "avg", week,
-  //       pick (Karten zum Umschalten statt vieler Linien), compare (Vergleich mit dem Zeitraum davor)
-  const RANGES = { day: [[14, "14 Tage"], [30, "30 Tage"], [60, "60 Tage"]], long: [[30, "30 Tage"], [90, "90 Tage"], [0, "Alles"]] };
+  // spec: id, title, desc, days (ISO), unit, series [{ label, color, data }], agg "sum" | "avg", week, n (feste Länge),
+  //       variants (Kennzahlen zum Umschalten), compare (Vergleich mit dem Zeitraum davor)
+  const RANGES = { day: [[14, "14 Tage"], [30, "30 Tage"], [60, "60 Tage"]], long: [[7, "7 Tage"], [30, "30 Tage"], [90, "90 Tage"], [0, "Alles"]] };
   const rangeState = { day: 30, long: 30 };
   try { Object.assign(rangeState, JSON.parse(localStorage.getItem("wdt-admin-range")) || {}); } catch { /* Standard */ }
   for (const k of Object.keys(RANGES)) if (!RANGES[k].some(([n]) => n === rangeState[k])) rangeState[k] = 30;
+
+  const saveRange = () => { try { localStorage.setItem("wdt-admin-range", JSON.stringify(rangeState)); } catch { /* nur für diesen Besuch */ } };
 
   const rangeHead = (title, kind = "day") => `<div class="range-head"><h2 class="section-title">${esc(title)}</h2>
     <div class="seg" role="group" aria-label="Zeitraum">${RANGES[kind].map(([n, l]) => `<button type="button" data-range="${kind}:${n}" aria-pressed="${rangeState[kind] === n}">${l}</button>`).join("")}</div></div>`;
 
   function trendPanel(spec) {
-    trends.push({ agg: "sum", unit: "Anzahl", range: "day", compare: true, ...spec, picked: "all", full: false });
-    return `<section class="panel${spec.wide ? " wide" : ""}" id="${spec.id}" data-trend>
+    trends.push({ agg: "sum", unit: "Anzahl", range: "day", compare: true, ...spec, variant: 0, full: false });
+    return `<section class="${spec.plain ? "plain" : "panel"}" id="${spec.id}" data-trend>
       <h3>${esc(spec.title)}</h3>${spec.desc ? `<p class="desc">${spec.desc}</p>` : ""}
+      <div data-part="variants"></div>
       <div data-part="figures" class="figures"></div>
-      <div data-part="picks"></div>
       <div data-part="legend"></div>
       <div class="chart-box"><canvas role="img" aria-label="${esc(spec.title)}"></canvas></div>
       <div data-part="note" class="cut-note"></div>
@@ -241,49 +243,26 @@
   const total = (list) => list.reduce((a, b) => a + (Number(b) || 0), 0);
   const oneDigit = (n) => n > 0 && n < 0.05 ? "unter 0,1" : n.toLocaleString("de-DE", { maximumFractionDigits: n < 10 ? 1 : 0 });
 
-  // Mini-Verlauf für die Umschalt-Karten (eigene Skala je Karte)
-  function spark(data) {
-    const cap = outlierCap(data) || Math.max(...data, 1);
-    const w = 100 / data.length;
-    return `<svg class="spark" viewBox="0 0 100 24" preserveAspectRatio="none" aria-hidden="true">${data.map((v, i) => {
-      const h = v ? Math.max(1.5, Math.min(1, v / cap) * 24) : 0;
-      return h ? `<rect x="${(i * w).toFixed(2)}" y="${(24 - h).toFixed(1)}" width="${(w * 0.72).toFixed(2)}" height="${h.toFixed(1)}"/>` : "";
-    }).join("")}</svg>`;
-  }
-
   function drawTrend(t) {
-    if (t.draw) { t.draw(); return; }
     const root = document.getElementById(t.id);
     if (!root) return;
     const part = (n) => root.querySelector(`[data-part="${n}"]`);
     const el = root.querySelector("canvas");
     const today = todayIso();
-    const n = t.week || !rangeState[t.range] ? t.days.length : Math.min(rangeState[t.range], t.days.length);
+    const n = Math.min(t.n || (t.week ? 0 : rangeState[t.range]) || t.days.length, t.days.length);
     const from = t.days.length - n;
     const days = t.days.slice(from);
     const last = days[days.length - 1];
     const running = t.week ? shiftIso(last, 6) >= today : last === today; // letzter Tag / letzte Woche läuft noch
     const cut = (d) => d.slice(from).map((v) => Number(v) || 0);
-    const allDays = t.days.map((_, i) => total(t.series.map((s) => s.data[i])));
-
-    let shown = t.series;
-    if (t.pick) {
-      const s = t.series.find((x) => x.key === t.picked);
-      shown = [s ? { ...s, color: t.color } : { label: t.unit, color: t.color, data: allDays }];
-      part("picks").innerHTML = `<div class="picks">${[{ key: "all", label: "Alle", data: allDays }, ...t.series].map((x) =>
-        `<button type="button" class="pick" data-pick="${esc(x.key)}" aria-pressed="${x.key === (s ? s.key : "all")}">
-          <span class="pick-label">${x.dot ? `<i class="dot" style="background:${x.dot}"></i>` : ""}${esc(x.label)}</span><b>${fmt(Math.round(total(cut(x.data))))}</b>${spark(cut(x.data))}</button>`).join("")}</div>`;
-      part("picks").querySelectorAll("[data-pick]").forEach((b) => {
-        b.onclick = () => {
-          const x = part("picks").firstElementChild.scrollLeft;
-          t.picked = b.dataset.pick;
-          t.full = false;
-          drawTrend(t);
-          part("picks").firstElementChild.scrollLeft = x;
-          part("picks").querySelector('[aria-pressed="true"]')?.focus({ preventScroll: true });
-        };
+    if (t.variants) {
+      Object.assign(t, t.variants[t.variant]);
+      part("variants").innerHTML = `<div class="chips" role="group" aria-label="Kennzahl">${t.variants.map((v, i) => `<button type="button" data-variant="${i}" aria-pressed="${i === t.variant}">${esc(v.label)}</button>`).join("")}</div>`;
+      part("variants").querySelectorAll("[data-variant]").forEach((b) => {
+        b.onclick = () => { t.variant = Number(b.dataset.variant); t.full = false; drawTrend(t); part("variants").querySelector('[aria-pressed="true"]').focus({ preventScroll: true }); };
       });
     }
+    const shown = t.series;
     const single = shown.length === 1;
     const visible = shown.map((s) => ({ ...s, values: cut(s.data) }));
     const step = t.week ? "Woche" : "Tag";
@@ -331,7 +310,7 @@
     const fill = () => {
       part("table").innerHTML = table([
         { label: t.week ? "Woche ab" : "Tag", get: (i) => (t.week ? shortDay(days[i]) : wdDay(days[i])) },
-        ...visible.map((s) => ({ label: single && !t.pick ? t.unit : s.label, get: (i) => fmt(Math.round(s.values[i])), num: true })),
+        ...visible.map((s) => ({ label: single ? t.unit : s.label, get: (i) => fmt(Math.round(s.values[i])), num: true })),
       ], days.map((_, i) => i).reverse());
     };
     box.ontoggle = () => { if (box.open) fill(); };
@@ -353,7 +332,7 @@
         const mean = (w) => { const v = cap ? w.filter((x) => x <= cap) : w; return v.length ? total(v) / v.length : null; };
         const avg = data.map((_, i) => (i < 6 || (running && i === data.length - 1) ? null : mean(data.slice(i - 6, i + 1)))).slice(from);
         datasets.push({ type: "line", label: cap ? "Ø 7 Tage ohne Ausreißer" : "Ø 7 Tage", isAverage: true, data: avg, order: 1, borderColor: cssVar("--text"), backgroundColor: cssVar("--text"), borderWidth: 2, pointRadius: 0, pointHoverRadius: 4, cubicInterpolationMode: "monotone" });
-        part("legend").innerHTML = `<div class="legend"><span><i class="bar" style="background:${alpha(color, 0.6)}"></i>${esc(t.pick && t.picked !== "all" ? label : t.unit)}</span><span><i style="background:var(--text)"></i>Ø 7 Tage${cap ? " ohne Ausreißer" : ""}</span></div>`;
+        part("legend").innerHTML = `<div class="legend"><span><i class="bar" style="background:${alpha(color, 0.6)}"></i>${esc(t.unit)}</span><span><i style="background:var(--text)"></i>Ø 7 Tage${cap ? " ohne Ausreißer" : ""}</span></div>`;
       } else part("legend").innerHTML = "";
     } else {
       datasets = visible.map((s) => ({
@@ -386,14 +365,11 @@
   function drawTrends() {
     chartTheme();
     trends.forEach(drawTrend);
-    trends.filter((t) => t.draw).forEach((t) => {
-      document.getElementById(t.id)?.querySelectorAll("[data-metric]").forEach((b) => { b.onclick = () => t.pick(b.dataset.metric); });
-    });
     view().querySelectorAll("[data-range]").forEach((b) => {
       b.onclick = () => {
         const [kind, n] = b.dataset.range.split(":");
         rangeState[kind] = Number(n);
-        try { localStorage.setItem("wdt-admin-range", JSON.stringify(rangeState)); } catch { /* nur für diesen Besuch */ }
+        saveRange();
         view().querySelectorAll(`[data-range^="${kind}:"]`).forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
         trends.filter((t) => t.range === kind).forEach((t) => { t.full = false; drawTrend(t); });
       };
@@ -483,196 +459,99 @@
     return { text: daysLeft <= 0 ? "nichts geplant" : shortDay(last), hint: daysLeft > 0 ? `${daysLeft} Tage im Voraus` : "Lücke ab morgen", warn: daysLeft < 14 };
   }
 
-  // ---------- Übersicht
+  // ---------- Übersicht: beide Apps direkt nebeneinander
   async function renderOverview() {
     view().innerHTML = head("Übersicht", longDay(todayIso())) + loading();
     const [z, w] = await Promise.all([loadStats("zitat"), loadStats("wort")]);
-    let html = head("Übersicht", longDay(todayIso()));
-
-    for (const [p, s] of [["wort", w], ["zitat", z]]) {
-      html += `<h2 class="section-title"><span class="dot ${p}"></span>${esc(PROJECTS[p].name)}</h2>`;
-      if (!loggedIn(p)) { html += `<div class="note-box">Nicht angemeldet.</div>`; continue; }
-      if (!s) { html += `<div class="note-box">${esc(statsError[p] || "Keine Daten")}</div>`; continue; }
-      const open = Object.values(s.open || {}).reduce((a, b) => a + (b || 0), 0);
-      const plan = planUntil(s);
-      html += `<div class="tiles">
-        ${tile("Nutzer gesamt", fmt(s.users_total), `+${fmt(s.new_7)} in 7 Tagen`, `accent-${p}`)}
-        ${tile("Aktiv heute", fmt(s.active_today), "mit Konto", `accent-${p}`)}
-        ${tile("Aktiv (7 Tage)", fmt(s.active_7), "", `accent-${p}`)}
-        ${tile("Aktiv (30 Tage)", fmt(s.active_30), s.active_30 ? `${Math.round((100 * s.active_today) / s.active_30)} % davon heute` : "", `accent-${p}`)}
-        ${tile("Offene Aufgaben", fmt(open), "Vorschläge, Meldungen, Ideen", `accent-${p}${open ? " warn" : ""}`)}
-        ${tile("Geplant bis", plan.text, plan.hint || "", `accent-${p}${plan.warn ? " warn" : ""}`)}
-        <a class="tile accent-${p}" href="#${p}-social" style="text-decoration:none"><div class="label">Social Media heute</div><div class="value" id="soc-${p}">…</div><div class="hint" id="soc-${p}-hint"></div></a>
-      </div>`;
-    }
-
-    const both = [["wort", w], ["zitat", z]].filter(([, s]) => s && s.daily);
-    if (both.length) {
-      const days = both[0][1].daily.map((d) => d.day);
-      const series = (key) => both.map(([p, s]) => ({ key: p, label: PROJECTS[p].name, color: PROJECTS[p].color, data: s.daily.map((d) => d[key]) }));
-      html += `${rangeHead("Verlauf")}<div class="charts">
-        ${trendPanel({ id: "ov-active", title: "Aktive Nutzer pro Tag", desc: "Nutzer mit Konto, die die App an dem Tag geöffnet haben", wide: true, days, unit: "Aktive Nutzer", agg: "avg", series: series("active") })}
-        ${trendPanel({ id: "ov-signups", title: "Neue Registrierungen pro Tag", wide: true, days, unit: "Neue Nutzer", series: series("signups") })}
-      </div>`;
-      view().innerHTML = html + extrasHtml();
-      drawTrends();
-    } else {
-      view().innerHTML = html + extrasHtml();
-    }
-    loadVideoStatus();
-  }
-
-  function extrasHtml() {
-    return `<p class="muted small" style="margin-top:10px">Nutzerzahlen zählen Konten; Gäste ohne Konto werden nicht erfasst.</p>`;
-  }
-
-  async function loadVideoStatus() {
-    for (const p of ["wort", "zitat"]) {
-      const el = $(`#soc-${p}`);
-      if (!el) continue;
-      if (!loggedIn(p)) { el.textContent = "–"; continue; }
-      const s = await socialToday(p);
-      el.textContent = s.text;
-      el.parentElement.classList.toggle("warn", s.warn);
-      $(`#soc-${p}-hint`).textContent = s.hint;
-    }
-  }
-
-  // ---------- Statistik: Zitat
-  async function renderZitatStats() {
-    const p = "zitat";
-    view().innerHTML = head("Zitat des Tages · Statistik") + loading();
-    const s = await loadStats(p);
-    if (!s) { view().innerHTML = head("Zitat des Tages · Statistik") + `<div class="note-box">${esc(statsError[p])}</div>`; return; }
-    const t = s.totals, r = s.retention;
-    const days = s.daily.map((d) => d.day), c = PROJECTS[p].color;
-    const daily = (key) => [{ key, label: key === "active" ? "Aktive Nutzer" : "Neue Nutzer", color: c, data: s.daily.map((d) => d[key]) }];
-    const inter = [
-      { label: "Favoriten", key: "favorites" }, { label: "Angewendet", key: "applied" }, { label: "Quiz", key: "quiz" },
-      { label: "Beiträge", key: "posts" }, { label: "Geteilt", key: "shares" },
-    ].map((x) => ({ ...x, data: s.daily.map((d) => d[x.key]) }));
-    const reactions = Object.entries(s.reactions || {});
-
-    view().innerHTML = head("Zitat des Tages · Statistik", `Stand ${longDay(s.today)} · ${fmt(s.bots)} Bots herausgerechnet`) + `
-      <div class="tiles">
-        ${tile("Nutzer gesamt", fmt(s.users_total), `+${fmt(s.new_today)} heute`, "accent-zitat")}
-        ${tile("Neu (7 / 30 Tage)", `${fmt(s.new_7)} / ${fmt(s.new_30)}`, "", "accent-zitat")}
-        ${tile("Aktiv heute", fmt(s.active_today), "", "accent-zitat")}
-        ${tile("Aktiv (7 / 30 Tage)", `${fmt(s.active_7)} / ${fmt(s.active_30)}`, "", "accent-zitat")}
-        ${tile("Bindung (aktiv heute / 30 Tage)", s.active_30 ? pct(Math.round((100 * s.active_today) / s.active_30)) : "–", "Anteil der Monatsnutzer, die heute da waren", "accent-zitat")}
-      </div>
-      <h2 class="section-title">Wiederkehr nach der Registrierung</h2>
-      <div class="tiles">
-        ${tile("Am nächsten Tag", pct(r.d1), `von ${fmt(r.d1_n)} Neuen (letzte 90 Tage)`)}
-        ${tile("In Woche 2", pct(r.d7), `von ${fmt(r.d7_n)} Neuen`)}
-        ${tile("Nach 30 Tagen", pct(r.d30), `von ${fmt(r.d30_n)} Neuen`)}
-      </div>
-      ${rangeHead("Verlauf")}
-      <div class="charts">
-        ${trendPanel({ id: "z-active", title: "Aktive Nutzer pro Tag", wide: true, days, unit: "Aktive Nutzer", agg: "avg", series: daily("active") })}
-        ${trendPanel({ id: "z-signups", title: "Neue Registrierungen pro Tag", wide: true, days, unit: "Neue Nutzer", series: daily("signups") })}
-        ${trendPanel({ id: "z-inter", title: "Aktionen pro Tag", desc: "Karte antippen, um nur diese Aktion zu sehen", wide: true, days, unit: "Aktionen", pick: true, color: c, series: inter })}
-      </div>
-      <h2 class="section-title">Verteilung</h2>
-      <div class="charts">
-        ${barsPanel("Aktivität nach Wochentag", "App-Öffnungen der letzten 90 Tage", s.weekday.map((d, i) => ({ label: ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"][i], n: d.n })), p)}
-        ${barsPanel("Wie oft kommen Nutzer?", "Aktive Tage pro Nutzer in den letzten 30 Tagen", s.active_days_30.map((d) => ({ label: d.bucket, n: d.n })), p)}
-        ${barsPanel("Quiz-Ergebnisse", "Richtige Antworten pro Runde", s.quiz_scores.map((d) => ({ label: `${d.score}/5`, n: d.n })), p)}
-        ${reactions.length ? barsPanel("Reaktionen im Feed", "", reactions.map(([label, n]) => ({ label, n })).sort((a, b) => b.n - a.n), p) : ""}
-      </div>
-      <h2 class="section-title">Gesamt</h2>
-      <div class="tiles">
-        ${tile("Zitate in der Datenbank", fmt(t.quotes), `${fmt(s.planning.unused_quotes)} noch nie gezeigt/geplant`)}
-        ${tile("Favoriten", fmt(t.favorites))}
-        ${tile("Im Alltag angewendet", fmt(t.applied))}
-        ${tile("Quiz-Runden", fmt(t.quiz))}
-        ${tile("Beiträge im Feed", fmt(t.posts))}
-        ${tile("Upvotes / Downvotes", `${fmt(t.votes_up)} / ${fmt(t.votes_down)}`)}
-        ${tile("Reaktionen", fmt(t.reactions))}
-        ${tile("Geteilt", fmt(t.shares))}
-        ${tile("Duelle", fmt(t.duels), `${fmt(t.duels_done)} beendet`)}
-        ${tile("Einladungen", fmt(t.invites))}
-        ${tile("Freundschaften", fmt(t.friendships))}
-        ${tile("Zitat-Vorschläge", fmt(t.suggestions), `${fmt(t.suggestions_accepted)} angenommen`)}
-      </div>
-      <div class="charts" style="margin-top:14px">
-        <section class="panel wide"><h3>Beliebteste Zitate</h3><p class="desc">Nach Favoriten</p>
-          ${table([{ label: "Zitat", get: (x) => x.text, clip: true }, { label: "Autor", get: (x) => x.author }, { label: "Favoriten", get: (x) => fmt(x.favs), num: true }], s.top_quotes)}</section>
-        <section class="panel"><h3>Beliebteste Autoren</h3><p class="desc">Nach Favoriten</p>
-          ${table([{ label: "Autor", get: (x) => x.author }, { label: "Favoriten", get: (x) => fmt(x.favs), num: true }], s.top_authors)}</section>
-        <section class="panel"><h3>Top-Nutzer</h3><p class="desc">Nach Punkten</p>
-          ${table([{ label: "Nutzer", get: (x) => x.username }, { label: "Punkte", get: (x) => fmt(x.points), num: true }, { label: "Aktive Tage", get: (x) => fmt(x.days), num: true }], s.top_users)}</section>
-      </div>`;
-
+    const S = { wort: w, zitat: z }, apps = ["wort", "zitat"];
+    const row = (label, f) => `<tr><th scope="row">${label}</th>${apps.map((p) => `<td>${S[p] ? f(S[p], p) : "–"}</td>`).join("")}</tr>`;
+    const small = (t) => (t ? `<small>${t}</small>` : "");
+    const todo = [
+      ["Kommentare", "#comments", "comments", null],
+      ["Wort-Vorschläge", "#wort-suggestions", "wort-suggestions", w?.open?.suggestions], ["Zitat-Vorschläge", "#zitat-suggestions", "zitat-suggestions", z?.open?.suggestions],
+      ["Meldungen", "#zitat-reports", "zitat-reports", z?.open?.reports],
+      ["Ideen Wort", "#wort-ideas", "wort-ideas", w?.open?.ideas], ["Ideen Zitat", "#zitat-ideas", "zitat-ideas", z?.open?.ideas],
+    ].filter(([, , , n], i) => i === 0 || n);
+    const badge = document.querySelector('[data-badge="comments"]')?.textContent || "";
+    view().innerHTML = head("Übersicht", longDay(todayIso())) + `
+      <h2 class="section-title">Zu erledigen</h2>
+      <div class="todo">${todo.map(([l, h, k, n]) => `<a href="${h}">${l}<b class="badge" data-badge="${k}">${n || (k === "comments" ? badge : "")}</b></a>`).join("")}</div>
+      ${apps.filter((p) => !S[p]).map((p) => `<div class="note-box">${esc(PROJECTS[p].name)}: ${esc(statsError[p] || "Nicht angemeldet.")}</div>`).join("")}
+      <h2 class="section-title">Beide Apps im Vergleich</h2>
+      <section class="panel"><table class="versus"><thead><tr><td></td>${apps.map((p) => `<th scope="col"><a href="#${p}-stats"><span class="dot ${p}"></span>${APP_SHORT[p]}</a></th>`).join("")}</tr></thead><tbody>
+        ${row("Nutzer gesamt", (s) => fmt(s.users_total))}
+        ${row("Neu in 7 Tagen", (s) => fmt(s.new_7))}
+        ${row("Aktiv heute", (s) => fmt(s.active_today))}
+        ${row("Aktiv in 7 Tagen", (s) => fmt(s.active_7))}
+        ${row("Aktiv in 30 Tagen", (s) => fmt(s.active_30))}
+        ${row("Social-Aufrufe, 30 Tage", (s, p) => `<span id="ov-views-${p}">…</span>`)}
+        ${row("Heute gepostet", (s, p) => `<span id="ov-today-${p}">…</span>`)}
+        ${row("Geplant bis", (s) => { const t = planUntil(s); return `<span class="${t.warn ? "bad-text" : ""}">${t.text}</span>${small(t.hint)}`; })}
+      </tbody></table></section>
+      ${w?.daily || z?.daily ? `${rangeHead("Verlauf")}${trendPanel({
+        id: "ov-trend", title: "Nutzer pro Tag", days: (w || z).daily.map((d) => d.day),
+        variants: [["active", "Aktive Nutzer", "avg"], ["signups", "Neue Nutzer", "sum"]].map(([key, label, agg]) => ({
+          label, unit: label, agg, series: apps.filter((p) => S[p]?.daily).map((p) => ({ label: PROJECTS[p].name, color: PROJECTS[p].color, data: S[p].daily.map((d) => d[key]) })),
+        })),
+      })}` : ""}
+      <p class="muted small foot">Gezählt werden Konten, Gäste ohne Konto nicht.</p>`;
     drawTrends();
+    const put = (id, text, warn) => { const el = $(`#${id}`); if (el) { el.textContent = text; el.classList.toggle("bad-text", !!warn); } };
+    apps.filter((p) => S[p]).forEach((p) => socialToday(p).then((t) => put(`ov-today-${p}`, t.text, t.warn)));
+    loadSocial().then((posts) => apps.forEach((p) => put(`ov-views-${p}`, social.errors[p] ? "–" : whole(viewsOf(inDays(posts, 30).filter((r) => r.app === p))))));
   }
 
-  // ---------- Statistik: Wort
-  async function renderWortStats() {
-    const p = "wort";
-    view().innerHTML = head("Wort des Tages · Statistik") + loading();
+  // ---------- Statistik einer App
+  const STATS = {
+    zitat: {
+      daily: [["favorites", "Favoriten"], ["applied", "Angewendet"], ["quiz", "Quiz"], ["posts", "Beiträge"], ["shares", "Geteilt"]],
+      top: (s) => [
+        ["Beliebteste Zitate", (s.top_quotes || []).map((x) => ({ text: x.text, sub: x.author, n: x.favs })), "Favoriten"],
+        ["Top-Nutzer", (s.top_users || []).map((x) => ({ text: x.username, sub: `${fmt(x.days)} aktive Tage`, n: x.points })), "Punkte"],
+      ],
+      more: (s, t) => [["Zitate in der Datenbank", t.quotes], ["davon noch nie gezeigt", s.planning?.unused_quotes], ["Favoriten", t.favorites], ["Im Alltag angewendet", t.applied], ["Quiz-Runden", t.quiz],
+        ["Beiträge im Feed", t.posts], ["Reaktionen", t.reactions], ["Geteilt", t.shares], ["Duelle", t.duels], ["Einladungen", t.invites], ["Freundschaften", t.friendships], ["Zitat-Vorschläge", t.suggestions]],
+    },
+    wort: {
+      daily: [["used", "Wort verwendet"], ["favorites", "Favoriten"], ["personal", "Eigene Wörter"], ["votes", "Bewertungen"], ["notif_clicks", "Erinnerung geöffnet"]],
+      top: (s) => [
+        ["Beliebteste Wörter", (s.top_favorites || []).map((x) => ({ text: x.wort, sub: shortDay(x.datum), n: x.n })), "Favoriten"],
+        ["Top-Nutzer", (s.top_users || []).map((x) => ({ text: x.name, sub: LEVELS[x.level_key] || x.level_key, n: x.xp })), "XP"],
+      ],
+      more: (s, t) => [["Erschienene Wörter", t.words], ["davon aus der Community", t.community_words], ["Wort verwendet", t.used], ["Favoriten", t.favorites], ["Eigene Wörter", t.personal], ["Bewertungen", t.votes],
+        ["Erinnerung eingeschaltet", s.notifications?.enabled], ["Erinnerung geöffnet", t.notif_clicks], ["Freundschaften", t.friendships], ["Wort-Vorschläge", t.suggestions], ["App-Ideen", t.ideas]],
+    },
+  };
+
+  async function renderStats(p) {
+    const title = `${PROJECTS[p].name} · Statistik`, C = STATS[p], c = PROJECTS[p].color;
+    view().innerHTML = head(title) + loading();
     const s = await loadStats(p);
-    if (!s) { view().innerHTML = head("Wort des Tages · Statistik") + `<div class="note-box">${esc(statsError[p])}</div>`; return; }
-    const t = s.totals, r = s.retention, n = s.notifications;
-    const days = s.daily.map((d) => d.day), c = PROJECTS[p].color;
-    const daily = (key) => [{ key, label: key === "active" ? "Aktive Nutzer" : "Neue Nutzer", color: c, data: s.daily.map((d) => d[key]) }];
-    const inter = [
-      { label: "Wort verwendet", key: "used" }, { label: "Favoriten", key: "favorites" }, { label: "Eigene Wörter", key: "personal" },
-      { label: "Bewertungen", key: "votes" }, { label: "Erinnerung geöffnet", key: "notif_clicks" },
-    ].map((x) => ({ ...x, data: s.daily.map((d) => d[x.key]) }));
-    const notifTotal = (n.enabled || 0) + (n.disabled || 0);
+    if (!s) { view().innerHTML = head(title) + `<div class="note-box">${esc(statsError[p])}</div>`; return; }
+    const r = s.retention || {}, data = (key) => s.daily.map((d) => d[key]);
+    const variants = [["active", "Aktive Nutzer"], ["signups", "Neue Nutzer"], ...C.daily].filter(([k], i) => i < 2 || total(data(k)))
+      .map(([key, label]) => ({ label, unit: label, agg: key === "active" ? "avg" : "sum", series: [{ label, color: c, data: data(key) }] }));
+    const back = [["Am nächsten Tag", r.d1, r.d1_n], ["In der 2. Woche", r.d7, r.d7_n], ["Nach 30 Tagen", r.d30, r.d30_n]];
 
-    view().innerHTML = head("Wort des Tages · Statistik", `Stand ${longDay(s.today)}`) + `
-      <div class="tiles">
-        ${tile("Nutzer gesamt", fmt(s.users_total), `+${fmt(s.new_today)} heute`, "accent-wort")}
-        ${tile("Neu (7 / 30 Tage)", `${fmt(s.new_7)} / ${fmt(s.new_30)}`, "", "accent-wort")}
-        ${tile("Aktiv heute", fmt(s.active_today), "", "accent-wort")}
-        ${tile("Aktiv (7 / 30 Tage)", `${fmt(s.active_7)} / ${fmt(s.active_30)}`, "", "accent-wort")}
-        ${tile("Bindung (aktiv heute / 30 Tage)", s.active_30 ? pct(Math.round((100 * s.active_today) / s.active_30)) : "–", "Anteil der Monatsnutzer, die heute da waren", "accent-wort")}
-        ${tile("Erinnerung aktiv", notifTotal ? pct(Math.round((100 * n.enabled) / notifTotal)) : "–", `${fmt(n.enabled)} von ${fmt(notifTotal)} Nutzern`, "accent-wort")}
+    view().innerHTML = head(title, `Stand ${longDay(s.today)}`) + `
+      <div class="tiles four">
+        ${tile("Nutzer gesamt", fmt(s.users_total), `+${fmt(s.new_30)} in 30 Tagen`)}
+        ${tile("Aktiv heute", fmt(s.active_today))}
+        ${tile("Aktiv in 7 Tagen", fmt(s.active_7))}
+        ${tile("Aktiv in 30 Tagen", fmt(s.active_30))}
       </div>
-      <h2 class="section-title">Wiederkehr nach der Registrierung</h2>
-      <div class="tiles">
-        ${tile("Am nächsten Tag", pct(r.d1), `von ${fmt(r.d1_n)} Neuen (letzte 90 Tage)`)}
-        ${tile("In Woche 2", pct(r.d7), `von ${fmt(r.d7_n)} Neuen`)}
-        ${tile("Nach 30 Tagen", pct(r.d30), `von ${fmt(r.d30_n)} Neuen`)}
-      </div>
-      <p class="muted small" style="margin-top:8px">Der genaue Verlauf der App-Starts wird erst seit Einrichtung des Dashboards gespeichert; ältere Tage sind aus der Nutzung rekonstruiert und eher zu niedrig.</p>
       ${rangeHead("Verlauf")}
+      ${trendPanel({ id: "app-trend", title: "Pro Tag", days: s.daily.map((d) => d.day), variants })}
+      <h2 class="section-title">Bleiben die Nutzer?</h2>
       <div class="charts">
-        ${trendPanel({ id: "w-active", title: "Aktive Nutzer pro Tag", wide: true, days, unit: "Aktive Nutzer", agg: "avg", series: daily("active") })}
-        ${trendPanel({ id: "w-signups", title: "Neue Registrierungen pro Tag", wide: true, days, unit: "Neue Nutzer", series: daily("signups") })}
-        ${trendPanel({ id: "w-inter", title: "Aktionen pro Tag", desc: "Karte antippen, um nur diese Aktion zu sehen", wide: true, days, unit: "Aktionen", pick: true, color: c, series: inter })}
+        <section class="panel"><h3>Kommen neue Nutzer wieder?</h3><p class="desc">Anteil der neuen Nutzer, die die App erneut geöffnet haben</p>
+          <div class="bars ${p}">${back.map(([l, v, n]) => `<span class="b-label">${l}</span><span class="b-track"><i style="width:${v || 0}%"></i></span><b>${pct(v)}</b><small>von ${fmt(n)}</small>`).join("")}</div></section>
+        ${barsPanel("Wie oft kommen Nutzer?", "Aktive Tage je Nutzer in den letzten 30 Tagen", s.active_days_30.map((d) => ({ label: /Tag/.test(d.bucket) ? d.bucket : `${d.bucket} Tage`, n: d.n })), p)}
       </div>
-      <h2 class="section-title">Verteilung</h2>
-      <div class="charts">
-        ${barsPanel("Aktivität nach Wochentag", "App-Öffnungen der letzten 90 Tage", s.weekday.map((d, i) => ({ label: ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"][i], n: d.n })), p)}
-        ${barsPanel("Wie oft kommen Nutzer?", "Aktive Tage pro Nutzer in den letzten 30 Tagen", s.active_days_30.map((d) => ({ label: d.bucket, n: d.n })), p)}
-        ${barsPanel("Level der Nutzer", "", s.levels.map((d) => ({ label: LEVELS[d.level] || d.level, n: d.n })), p)}
-        ${barsPanel("Aktuelle Serien", "Tage in Folge geöffnet", s.streaks.map((d) => ({ label: d.bucket, n: d.n })), p)}
-        ${barsPanel("Uhrzeit der Erinnerung", "Nutzer mit aktiver Erinnerung", (n.by_hour || []).map((d) => ({ label: `${d.hour} Uhr`, n: d.n })), p)}
-      </div>
-      <h2 class="section-title">Gesamt</h2>
-      <div class="tiles">
-        ${tile("Erschienene Wörter", fmt(t.words), `${fmt(t.community_words)} aus der Community`)}
-        ${tile("Wort verwendet", fmt(t.used))}
-        ${tile("Favoriten", fmt(t.favorites))}
-        ${tile("Eigene Wörter", fmt(t.personal))}
-        ${tile("Bewertungen", fmt(t.votes))}
-        ${tile("Erinnerung geöffnet", fmt(t.notif_clicks))}
-        ${tile("Freundschaften", fmt(t.friendships))}
-        ${tile("Wort-Vorschläge", fmt(t.suggestions), `${fmt(t.suggestions_accepted)} angenommen`)}
-        ${tile("App-Ideen", fmt(t.ideas))}
-      </div>
-      <div class="charts" style="margin-top:14px">
-        <section class="panel"><h3>Am häufigsten verwendet</h3>
-          ${table([{ label: "Wort", get: (x) => x.wort }, { label: "Datum", get: (x) => shortDay(x.datum) }, { label: "Verwendet", get: (x) => fmt(x.n), num: true }], s.top_used)}</section>
-        <section class="panel"><h3>Am häufigsten favorisiert</h3>
-          ${table([{ label: "Wort", get: (x) => x.wort }, { label: "Datum", get: (x) => shortDay(x.datum) }, { label: "Favoriten", get: (x) => fmt(x.n), num: true }], s.top_favorites)}</section>
-        <section class="panel wide"><h3>Top-Nutzer</h3><p class="desc">Nach Erfahrungspunkten</p>
-          ${table([{ label: "Nutzer", get: (x) => x.name }, { label: "Level", get: (x) => LEVELS[x.level_key] || x.level_key }, { label: "XP", get: (x) => fmt(x.xp), num: true }, { label: "Beste Serie", get: (x) => fmt(x.best_streak), num: true }], s.top_users)}</section>
-      </div>`;
-
+      <h2 class="section-title">Am beliebtesten</h2>
+      <div class="charts">${C.top(s).map(([t, l, unit]) => `<section class="panel"><h3>${t}</h3><p class="desc">Nach ${unit}</p>${l.length ? `<ol class="top">${l.slice(0, 5).map((x) => `<li><span><b>${fmt(x.n)}</b><span class="top-text"><span>${esc(x.text)}</span><small>${esc(x.sub)}</small></span></span></li>`).join("")}</ol>` : `<p class="empty">Noch keine Daten.</p>`}</section>`).join("")}</div>
+      <details class="panel fold"><summary>Alle Gesamtzahlen</summary><dl class="totals">${C.more(s, s.totals || {}).map(([l, v]) => `<div><dt>${l}</dt><dd>${fmt(v)}</dd></div>`).join("")}</dl></details>
+      ${p === "wort" ? `<p class="muted small foot">App-Starts werden erst seit Einrichtung des Dashboards genau gespeichert, ältere Tage sind eher zu niedrig.</p>` : ""}`;
     drawTrends();
   }
 
@@ -1011,21 +890,6 @@
   }
 
   // ---------- Neue Nutzer: Zitat
-  async function renderZitatUsers() {
-    const p = "zitat";
-    view().innerHTML = head("Zitat des Tages · Neue Nutzer") + loading();
-    let rows;
-    try { rows = await rpc(p, "admin_new_users", { p_days: 30 }); }
-    catch (e) { view().innerHTML = head("Zitat des Tages · Neue Nutzer") + `<div class="note-box">${esc(e.message)}</div>`; return; }
-    view().innerHTML = head("Zitat des Tages · Neue Nutzer", `${rows.length} in den letzten 30 Tagen`) + `<section class="panel">${table([
-      { label: "Nutzer", html: (x) => `${esc(x.avatar && !/^(ADMIN|B_)/.test(x.avatar) ? x.avatar : "")} ${esc(x.username)}` },
-      { label: "E-Mail", get: (x) => x.email },
-      { label: "Registriert", get: (x) => dateTime(x.created_at) },
-      { label: "Zuletzt aktiv", get: (x) => (x.last_seen ? shortDay(x.last_seen) : "–") },
-      { label: "Punkte", get: (x) => fmt(x.points), num: true },
-      { label: "Bestätigt", get: (x) => (x.confirmed ? "✓" : "–") },
-    ], rows, "Keine neuen Nutzer.")}</section>`;
-  }
 
   // ---------- Planung: Wort
   const wortPlanState = { from: null };
@@ -1258,21 +1122,6 @@
   }
 
   // ---------- Neue Nutzer: Wort
-  async function renderWortUsers() {
-    const p = "wort";
-    view().innerHTML = head("Wort des Tages · Neue Nutzer") + loading();
-    const s = await loadStats(p);
-    if (!s) { view().innerHTML = head("Wort des Tages · Neue Nutzer") + `<div class="note-box">${esc(statsError[p])}</div>`; return; }
-    const rows = s.recent_users || [];
-    view().innerHTML = head("Wort des Tages · Neue Nutzer", `${rows.length} in den letzten 30 Tagen`) + `<section class="panel">${table([
-      { label: "Nutzer", get: (x) => x.name || "–" },
-      { label: "E-Mail", get: (x) => x.email },
-      { label: "Registriert", get: (x) => dateTime(x.created_at) },
-      { label: "Zuletzt aktiv", get: (x) => (x.last_seen ? shortDay(x.last_seen) : "–") },
-      { label: "XP", get: (x) => fmt(x.xp), num: true },
-      { label: "Serie", get: (x) => fmt(x.streak_count), num: true },
-    ], rows, "Keine neuen Nutzer.")}</section>`;
-  }
 
   // ---------- Social Media: Historie beider Apps
   const PLATFORMS = {
@@ -1290,7 +1139,7 @@
   };
 
   // Historie aus den Pipeline-Einträgen, ergänzt um die tatsächlich gefundenen Beiträge (mit Link zum Beitrag)
-  function socialGrid(p, rows, posts) {
+  function socialGrid(p, rows, posts, limit = Infinity) {
     const by = {}, found = {}, count = {};
     rows.forEach((r) => { by[`${r.day}|${r.platform}`] = r; });
     posts.forEach((r) => {
@@ -1318,16 +1167,13 @@
       }).join("");
       const any = platforms.some((pl) => by[`${d}|${pl}`] || found[`${d}|${pl}`]);
       if (!any && d !== today) missingDays++;
-      return `<tr${any ? "" : ' class="soc-missing"'}><td>${wdDay(d)}${d === today ? " <span class=\"muted small\">heute</span>" : ""}</td>${cells}</tr>`;
-    }).join("");
+      return `<tr${any ? "" : ' class="soc-missing"'}><td>${d === today ? "Heute" : wdDay(d)}</td>${cells}</tr>`;
+    }).slice(0, limit).join("");
     const dups = Object.entries(count).filter(([, n]) => n > 1).map(([k, n]) => { const [day, pl] = k.split("|"); return { day, pl, n }; })
       .sort((a, b) => (a.day < b.day ? 1 : a.day > b.day ? -1 : 0));
     const summary = `${fmt(ok)} veröffentlicht · ${fmt(bad)} fehlgeschlagen · ${fmt(missingDays)} Tage ganz ohne Eintrag${dups.length ? ` · <b class="bad-text">${fmt(dups.length)}× mehrfach gepostet</b>` : ""} · seit ${shortDay(first)}`;
     return { summary, dups, html: `<div class="table-wrap"><table class="soc-table"><thead><tr><th>Tag</th>${platforms.map((pl) => `<th class="soc">${esc(PLATFORM_NAMES[pl] || pl)}</th>`).join("")}</tr></thead><tbody>${body}</tbody></table></div>` };
   }
-
-  // Farbe folgt der Plattform, nie dem Rang (Referenzpalette, dunkle Stufen)
-  const PLATFORM_COLOR = { instagram: "#d55181", facebook: "#3987e5", tiktok: "#199e70", youtube: "#e66767", threads: "#9085e9", x: "#c98500", pinterest: "#d95926", "tiktok-videos": "#4fc9a4", "tiktok-animation": "#a8d672", "youtube-videos": "#f2a3a3" };
 
   // Beiträge einer App. @zdt.social (Zitat) hängt am Buffer-Konto von Wort des Tages und steht deshalb in dessen Datenbank.
   // Buffer legt neue Beiträge mit lauter Nullen an und misst erst später nach. Liegt die letzte Messung vor dem
@@ -1338,13 +1184,6 @@
   }
   const measured = (list) => list.filter((r) => r.views !== null && r.views !== undefined);
   const pendingHint = (list) => { const n = list.filter((r) => r.pending).length; return n ? `${fmt(n)} noch ohne Zahlen` : ""; };
-  // Ø Wiedergabe, nach Aufrufen gewichtet: Ein Beitrag mit 2 Aufrufen zählt nicht so viel wie einer mit 2.000
-  const avgWatch = (list) => {
-    const l = list.filter((r) => Number(r.avg_watch_sec) > 0 && Number(r.views) > 0), v = l.reduce((a, r) => a + Number(r.views), 0);
-    return v ? l.reduce((a, r) => a + Number(r.avg_watch_sec) * Number(r.views), 0) / v : null;
-  };
-  const seconds = (n) => (n === null ? "–" : `${n.toLocaleString("de-DE", { maximumFractionDigits: 1 })} s`);
-
   async function socialPosts(p, query) {
     const load = (from) => api(from, `social_metrics?${query}&app=eq.${p}`);
     const other = p === "zitat" && loggedIn("wort") ? load("wort").catch(() => []) : [];
@@ -1352,208 +1191,11 @@
     const ids = new Set(own.map((r) => r.post_id));
     const all = [...own, ...extra.filter((r) => !ids.has(r.post_id))];
     all.forEach(markPending);
-    return [...own, ...extra.filter((r) => !ids.has(r.post_id))].sort((a, b) => (a.day < b.day ? 1 : a.day > b.day ? -1 : 0));
+    return all.sort((a, b) => (a.day < b.day ? 1 : a.day > b.day ? -1 : 0));
   }
 
-  // ---------- Plattform-Vergleich: eine Kennzahl, alle Plattformen als sortierte Balken
-  // rows: Beiträge mit app; apps: eine App oder beide (dann ist der Balken nach App geteilt)
   const RATE_MIN_VIEWS = 100; // darunter sagt eine Interaktionsrate nichts aus
   const viewsOf = (list) => total(list.map((r) => r.views));
-  const median = (list) => { const v = [...list].sort((a, b) => a - b), m = v.length >> 1; return v.length % 2 ? v[m] : (v[m - 1] + v[m]) / 2; };
-  const COMPARE = {
-    views: { label: "Aufrufe", desc: "Alle Aufrufe im Zeitraum", split: true, of: viewsOf },
-    avg: { label: "Ø je Beitrag", desc: "Aufrufe geteilt durch Beiträge – einzelne Ausreißer ziehen den Wert hoch", of: (l) => (measured(l).length ? viewsOf(l) / measured(l).length : null) },
-    median: { label: "Typischer Beitrag", desc: "Median: Die Hälfte der Beiträge hat mehr Aufrufe, die Hälfte weniger – Ausreißer verfälschen ihn nicht", of: (l) => (measured(l).length ? median(measured(l).map((r) => Number(r.views))) : null) },
-    likes: { label: "Likes", desc: "Alle Likes im Zeitraum", split: true, of: (l) => total(l.map((r) => r.likes)) },
-    rate: {
-      label: "Interaktionsrate", desc: `Likes, Kommentare, Geteilt und Gespeichert je 100 Aufrufe – erst ab ${RATE_MIN_VIEWS} Aufrufen`, percent: true,
-      of: (l) => (viewsOf(l) < RATE_MIN_VIEWS ? null : (100 * total(l.flatMap((r) => [r.likes, r.comments, r.shares, r.saves]))) / viewsOf(l)),
-    },
-    comments: { label: "Kommentare", desc: "Alle Kommentare im Zeitraum", split: true, of: (l) => total(l.map((r) => r.comments)) },
-    shares: { label: "Geteilt", desc: "Wie oft die Beiträge geteilt wurden", split: true, of: (l) => total(l.map((r) => r.shares)) },
-    watch: { label: "Ø Wiedergabe", desc: "So lange schauen Zuschauer im Schnitt – Buffer liefert das nur für TikTok und Instagram", seconds: true, skipEmpty: true, of: avgWatch },
-    posts: { label: "Beiträge", desc: "Anzahl der Beiträge im Zeitraum", split: true, of: (l) => l.length },
-  };
-
-  function comparePanel(id, rows, apps) {
-    let metric = "views";
-    const draw = () => {
-      const root = document.getElementById(id);
-      if (!root) return;
-      const m = COMPARE[metric], n = rangeState.long;
-      const list = n ? rows.filter((r) => r.day > shiftIso(todayIso(), -n)) : rows;
-      const data = [...new Set(list.map((r) => r.platform))].map((pl) => {
-        const own = list.filter((r) => r.platform === pl);
-        return { pl, value: m.of(own), parts: m.split ? apps.map((a) => ({ a, v: m.of(own.filter((r) => r.app === a)) })).filter((x) => x.v > 0) : [] };
-      }).filter((d) => !m.skipEmpty || d.value !== null).sort((a, b) => (b.value ?? -1) - (a.value ?? -1));
-      const max = Math.max(...data.map((d) => d.value || 0)) || 1, sum = total(data.map((d) => d.value));
-      const show = (v) => (v === null ? "–" : m.seconds ? seconds(v) : m.percent ? `${v.toLocaleString("de-DE", { maximumFractionDigits: 1 })} %` : metric === "avg" || metric === "median" ? oneDigit(v) : fmt(Math.round(v)));
-      const two = apps.length > 1;
-      root.querySelectorAll("[data-metric]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.metric === metric)));
-      root.querySelector("[data-part=desc]").textContent = m.desc;
-      root.querySelector("[data-part=body]").innerHTML = !data.length ? `<p class="empty">Keine Zahlen in diesem Zeitraum.</p>` : `
-        ${two && m.split ? `<div class="legend">${apps.map((a) => `<span><i class="bar" style="background:var(--${a})"></i>${esc(PROJECTS[a].name)}</span>`).join("")}</div>` : ""}
-        <div class="bars compare">${data.map((d) => {
-          const width = (v) => `${((100 * v) / max).toFixed(2)}%`;
-          const segs = m.split ? d.parts.map((x) => `<i style="width:${width(x.v)};background:var(--${x.a})" title="${esc(PROJECTS[x.a].name)}: ${show(x.v)}"></i>`).join("")
-            : d.value ? `<i style="width:${width(d.value)}${two ? "" : `;background:var(--${apps[0]})`}"></i>` : "";
-          return `<span class="b-label">${esc(PLATFORM_NAMES[d.pl] || d.pl)}</span><span class="b-track">${segs}</span><b>${show(d.value)}</b><small>${m.split && sum ? `${Math.round((100 * d.value) / sum)} %` : ""}</small>`;
-        }).join("")}</div>`;
-    };
-    trends.push({ id, range: "long", draw, pick: (k) => { metric = k; draw(); } });
-    return `<section class="panel wide" id="${id}">
-      <h3>Plattformen im Vergleich</h3>
-      <div class="chips" role="group" aria-label="Kennzahl">${Object.entries(COMPARE).map(([k, m]) => `<button type="button" data-metric="${k}" aria-pressed="false">${m.label}</button>`).join("")}</div>
-      <p class="desc" data-part="desc"></p><div data-part="body"></div></section>`;
-  }
-
-  // ---------- TikTok im Detail: jedes Konto einzeln
-  const TIKTOK_INFO = {
-    "zdt.social.daily": "Zitat des Tages, täglich", "zitatdestages.animation": "Animationen", "zdt.social": "App-Videos", "wdt.social": "Wort des Tages, täglich",
-    zitatdestagesde: "altes Konto, bis 18. Dez. 2026", wortdestagesde: "heißt heute @zitatdestages.animation",
-  };
-  function tiktokSection(id, posts, color) {
-    const rows = posts.filter((r) => r.platform.startsWith("tiktok"));
-    if (!rows.length) return "";
-    const acc = (r) => (r.channel_name || "unbekannt").toLowerCase().replace(/^@/, "");
-    const names = [...new Set(rows.map(acc))].map((a) => ({ a, list: rows.filter((r) => acc(r) === a) }))
-      .sort((x, y) => viewsOf(y.list) - viewsOf(x.list));
-    const today = todayIso(), first = rows.reduce((a, r) => (r.day < a ? r.day : a), today), days = [];
-    for (let d = first; d <= today; d = shiftIso(d, 1)) days.push(d);
-    const sum = (k, l = rows) => total(l.map((r) => r[k]));
-    const newest = [...rows].sort((a, b) => (a.sent_at < b.sent_at ? 1 : -1)).slice(0, 15);
-    const num = (v) => (v === null || v === undefined ? "–" : fmt(Math.round(Number(v))));
-    const hours = sum("watch_time_min") / 60;
-    return `${rangeHead("TikTok im Detail", "long")}
-      <div class="tiles">
-        ${tile("Aufrufe", fmt(sum("views")), [`${fmt(rows.length)} Beiträge`, pendingHint(rows)].filter(Boolean).join(", "))}
-        ${tile("Likes", fmt(sum("likes")), `${fmt(sum("comments"))} Kommentare, ${fmt(sum("shares"))}× geteilt`)}
-        ${tile("Ø Wiedergabe", seconds(avgWatch(rows)), "nach Aufrufen gewichtet")}
-        ${tile("Angesehen insgesamt", `${hours.toLocaleString("de-DE", { maximumFractionDigits: 1 })} Std.`, "gesamter Zeitraum")}
-      </div>
-      <div class="charts" style="margin-top:14px">
-        ${trendPanel({ id, title: "TikTok-Aufrufe pro Tag", desc: "Nach Tag der Veröffentlichung · Konto antippen, um nur dieses zu sehen", wide: true, days, range: "long", unit: "Aufrufe", pick: true, compare: false, color,
-          series: names.map(({ a, list }) => ({ key: a, label: `@${a}`, data: days.map((d) => viewsOf(list.filter((r) => r.day === d))) })) })}
-        <section class="panel wide"><h3>Konten im Vergleich</h3><p class="desc">Gesamter Zeitraum</p>
-          ${table([
-            { label: "Konto", html: (x) => `${x.a === "wortdestagesde" ? "@wortdestagesde" : `<a href="https://www.tiktok.com/@${encodeURIComponent(x.a)}" target="_blank" rel="noopener">@${esc(x.a)}</a>`}${TIKTOK_INFO[x.a] ? `<div class="muted small">${TIKTOK_INFO[x.a]}</div>` : ""}` },
-            { label: "Beiträge", html: (x) => `${fmt(x.list.length)}${pendingHint(x.list) ? `<div class="muted small">${pendingHint(x.list)}</div>` : ""}`, num: true },
-            { label: "Aufrufe", get: (x) => fmt(viewsOf(x.list)), num: true },
-            { label: "Typischer Beitrag", get: (x) => (measured(x.list).length ? oneDigit(median(measured(x.list).map((r) => Number(r.views)))) : "–"), num: true },
-            { label: "Bester Beitrag", get: (x) => num(Math.max(...x.list.map((r) => Number(r.views) || 0))), num: true },
-            { label: "Likes", get: (x) => fmt(sum("likes", x.list)), num: true },
-            { label: "Kommentare", get: (x) => fmt(sum("comments", x.list)), num: true },
-            { label: "Geteilt", get: (x) => fmt(sum("shares", x.list)), num: true },
-            { label: "Ø Wiedergabe", get: (x) => seconds(avgWatch(x.list)), num: true },
-          ], names)}</section>
-        <section class="panel wide"><h3>Neueste TikTok-Beiträge</h3><p class="desc">„–“ heißt: Buffer hat den Beitrag noch nicht gemessen. Das dauert meist bis zum nächsten Tag.</p>
-          ${table([
-            { label: "Gepostet", get: (x) => dateTime(x.sent_at) },
-            { label: "Beitrag", html: (x) => (x.link ? `<a href="${esc(x.link)}" target="_blank" rel="noopener">${esc((x.text_snippet || "ansehen").slice(0, 90))}</a>` : esc(x.text_snippet)), clip: true },
-            { label: "Konto", get: (x) => `@${acc(x)}` },
-            { label: "Aufrufe", get: (x) => num(x.views), num: true },
-            { label: "Likes", get: (x) => num(x.likes), num: true },
-            { label: "Komm.", get: (x) => num(x.comments), num: true },
-            { label: "Geteilt", get: (x) => num(x.shares), num: true },
-            { label: "Ø Wiedergabe", get: (x) => (x.pending ? "–" : seconds(Number(x.avg_watch_sec) || 0)), num: true },
-          ], newest)}</section>
-      </div>
-      <p class="muted small" style="margin-top:8px">Videos, die direkt in der TikTok-App hochgeladen wurden, und Follower-Zahlen liefert Buffer nicht.</p>`;
-  }
-
-  // Kennzahlen aus Buffer (Tabelle social_metrics)
-  function metricsSection(p, rows) {
-    const id = (s) => `sm-${p}-${s}`;
-    if (!rows.length) {
-      return { html: `<div class="note-box">Noch keine Kennzahlen – sie kommen täglich aus Buffer, sobald der Ablauf „Social-Media-Statistiken“ gelaufen ist.</div>`, draw: () => {} };
-    }
-    const sum = (k, list = rows) => list.reduce((a, r) => a + (Number(r[k]) || 0), 0);
-    const platforms = [...new Set(rows.map((r) => r.platform))].sort((a, b) => sum("views", rows.filter((r) => r.platform === b)) - sum("views", rows.filter((r) => r.platform === a)));
-    const today = todayIso();
-    const first = rows.reduce((a, r) => (r.day < a ? r.day : a), today);
-    const dayList = [];
-    for (let d = first; d <= today; d = shiftIso(d, 1)) dayList.push(d);
-    const since = `seit ${shortDay(first)}`;
-    const series = platforms.map((pl) => ({
-      key: pl, label: PLATFORM_NAMES[pl] || pl, dot: PLATFORM_COLOR[pl] || "#a1a1aa",
-      data: dayList.map((d) => sum("views", rows.filter((r) => r.platform === pl && r.day === d))),
-    }));
-    const per = platforms.map((pl) => {
-      const list = rows.filter((r) => r.platform === pl);
-      return {
-        pl, posts: list.length, views: sum("views", list), likes: sum("likes", list), comments: sum("comments", list),
-        shares: sum("shares", list), saves: sum("saves", list),
-        avgWatch: avgWatch(list), measured: measured(list).length,
-      };
-    });
-    const top = [...rows].sort((a, b) => (Number(b.views) || 0) - (Number(a.views) || 0)).slice(0, 10);
-    const html = `
-      <div class="tiles">
-        ${tile("Aufrufe", fmt(Math.round(sum("views"))), `${fmt(rows.length)} Beiträge ${since}${pendingHint(rows) ? `, ${pendingHint(rows)}` : ""}`, `accent-${p}`)}
-        ${tile("Reichweite", fmt(Math.round(sum("reach"))), "Erreichte Personen", `accent-${p}`)}
-        ${tile("Likes", fmt(Math.round(sum("likes"))), "", `accent-${p}`)}
-        ${tile("Kommentare", fmt(Math.round(sum("comments"))), "", `accent-${p}`)}
-        ${tile("Geteilt", fmt(Math.round(sum("shares"))), "", `accent-${p}`)}
-        ${tile("Gespeichert", fmt(Math.round(sum("saves"))), "", `accent-${p}`)}
-      </div>
-      ${rangeHead("Verlauf", "long")}
-      <div class="charts">
-        ${trendPanel({ id: id("views"), title: "Aufrufe pro Tag", desc: `Nach Tag der Veröffentlichung · ${since} · Plattform antippen, um nur diese zu sehen`, wide: true, days: dayList, range: "long", unit: "Aufrufe", pick: true, compare: false, color: PROJECTS[p].color, series })}
-        ${comparePanel(id("compare"), rows.map((r) => ({ ...r, app: p })), [p])}
-        <section class="panel wide"><h3>Alle Zahlen je Plattform</h3><p class="desc">Gesamter Zeitraum · bei X, Facebook und Pinterest zählen Impressionen als Aufrufe</p>
-          ${table([
-            { label: "Plattform", html: (x) => `<span class="dot" style="background:${PLATFORM_COLOR[x.pl] || "#a1a1aa"}"></span>${esc(PLATFORM_NAMES[x.pl] || x.pl)}` },
-            { label: "Beiträge", get: (x) => fmt(x.posts), num: true },
-            { label: "Aufrufe", get: (x) => fmt(Math.round(x.views)), num: true },
-            { label: "Ø Aufrufe", get: (x) => (x.measured ? fmt(Math.round(x.views / x.measured)) : "–"), num: true },
-            { label: "Likes", get: (x) => fmt(Math.round(x.likes)), num: true },
-            { label: "Kommentare", get: (x) => fmt(Math.round(x.comments)), num: true },
-            { label: "Geteilt", get: (x) => fmt(Math.round(x.shares)), num: true },
-            { label: "Ø Wiedergabe", get: (x) => (x.avgWatch === null ? "–" : `${x.avgWatch.toLocaleString("de-DE", { maximumFractionDigits: 1 })} s`), num: true },
-          ], per)}</section>
-        <section class="panel wide"><h3>Top-Beiträge</h3><p class="desc">Nach Aufrufen · Klick öffnet den Beitrag</p>
-          ${table([
-            { label: "Datum", get: (x) => shortDay(x.day) },
-            { label: "Plattform", get: (x) => PLATFORM_NAMES[x.platform] || x.platform },
-            { label: "Beitrag", html: (x) => x.link ? `<a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.text_snippet || "ansehen")}</a>` : esc(x.text_snippet), clip: true },
-            { label: "Aufrufe", get: (x) => fmt(Math.round(Number(x.views) || 0)), num: true },
-            { label: "Likes", get: (x) => fmt(Math.round(Number(x.likes) || 0)), num: true },
-            { label: "Komm.", get: (x) => fmt(Math.round(Number(x.comments) || 0)), num: true },
-          ], top)}</section>
-      </div>
-      ${tiktokSection(id("tiktok"), rows, PROJECTS[p].color)}`;
-    return { html, draw: drawTrends };
-  }
-
-  // Video und Post des Vortags auf allen Plattformen
-  function yesterdaySection(p, rows) {
-    const day = shiftIso(todayIso(), -1);
-    const list = rows.filter((r) => r.day === day);
-    const platforms = [...new Set([...PLATFORMS[p], ...list.map((r) => r.platform)])];
-    const lines = platforms.flatMap((pl) => {
-      const own = list.filter((r) => r.platform === pl).sort((a, b) => (Number(b.views) || 0) - (Number(a.views) || 0));
-      return own.length ? own : NOT_DAILY.has(pl) ? [] : [{ platform: pl, missing: true }];
-    });
-    const sum = (k) => list.reduce((a, r) => a + (Number(r[k]) || 0), 0);
-    const num = (x, k) => (x.missing || x[k] === null || x[k] === undefined ? "–" : fmt(Math.round(Number(x[k]))));
-    const stand = list.reduce((a, r) => (r.updated_at && r.updated_at > a ? r.updated_at : a), "");
-    return `
-      <h3 style="margin:22px 0 8px;font-size:15px">Gestern · ${wdDay(day)}</h3>
-      <div class="tiles">
-        ${tile("Aufrufe gestern", fmt(Math.round(sum("views"))), `${fmt(list.length)} Beiträge`, `accent-${p}`)}
-        ${tile("Likes gestern", fmt(Math.round(sum("likes"))), "", `accent-${p}`)}
-        ${tile("Kommentare gestern", fmt(Math.round(sum("comments"))), "", `accent-${p}`)}
-      </div>
-      <section class="panel wide" style="margin-top:14px"><p class="desc">Video bzw. Post vom Vortag je Plattform · Klick öffnet den Beitrag${stand ? ` · Stand ${dateTime(stand)}` : ""}</p>
-        ${table([
-          { label: "Plattform", html: (x) => `<span class="dot" style="background:${PLATFORM_COLOR[x.platform] || "#a1a1aa"}"></span>${esc(PLATFORM_NAMES[x.platform] || x.platform)}` },
-          { label: "Beitrag", html: (x) => (x.missing ? `<span class="muted">Noch keine Zahlen</span>` : x.link ? `<a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.text_snippet || "ansehen")}</a>` : esc(x.text_snippet || "–")), clip: true },
-          { label: "Aufrufe", get: (x) => num(x, "views"), num: true },
-          { label: "Likes", get: (x) => num(x, "likes"), num: true },
-          { label: "Komm.", get: (x) => num(x, "comments"), num: true },
-          { label: "Geteilt", get: (x) => num(x, "shares"), num: true },
-        ], lines)}</section>`;
-  }
 
   // Welche Wörter/Zitate kommen an? Social-Aufrufe des Tages (je Plattform nur der stärkste Beitrag,
   // damit Mehrfach-Posts nicht doppelt zählen) neben Favoriten und Nutzung in der App.
@@ -1591,167 +1233,212 @@
       ], list, "Noch keine Daten.");
     };
     const html = `
-      <h3 style="margin:22px 0 8px;font-size:15px">Was kommt am besten an?</h3>
-      <section class="panel wide">
+      <details class="panel fold"><summary>Welche ${p === "wort" ? "Wörter" : "Zitate"} kommen am besten an?</summary>
         <p class="desc">Jedes ${noun} mit den Social-Media-Aufrufen seines Tages und wie oft es in der App favorisiert und ${p === "wort" ? "benutzt" : "angewendet"} wurde (ohne Bots). Beliebtheit 100 = überall vorne.
           <label class="small sort">Sortieren nach <select id="${id}-sort">${Object.entries(sorts).map(([k, v]) => `<option value="${k}">${v}</option>`).join("")}</select></label></p>
         <div id="${id}-body" style="max-height:520px;overflow:auto">${body("score")}</div>
-      </section>`;
+      </details>`;
     return { html, draw: () => { const s = $(`#${id}-sort`); if (s) s.onchange = () => { $(`#${id}-body`).innerHTML = body(s.value); }; } };
   }
 
-  async function renderSocial(p) {
-    destroyCharts();
-    const title = `${PROJECTS[p].name} · Social Media`;
-    view().innerHTML = head(title) + loading();
-    let html = head(title, "Reichweite der täglichen Videos und wo gepostet wurde (gesamter Zeitraum)<!--stand-->", `<button class="btn small" id="soc-refresh">↻ Aktualisieren</button>`);
-    let yesterday = "";
-    const draws = [];
-    {
-      let posts = [];
-      try {
-        posts = await socialPosts(p, "select=post_id,platform,channel_name,day,sent_at,link,text_snippet,views,reach,likes,comments,shares,saves,avg_watch_sec,watch_time_min,metrics_updated_at,updated_at&order=day.desc");
-        const m = metricsSection(p, posts);
-        html += m.html;
-        yesterday = yesterdaySection(p, posts);
-        const stand = posts.reduce((a, r) => (r.updated_at && r.updated_at > a ? r.updated_at : a), "");
-        if (stand) html = html.replace("<!--stand-->", ` · Zahlen von ${dateTime(stand)}`);
-        draws.push(m.draw);
-      } catch (e) {
-        html += `<div class="note-box">${/social_metrics/.test(e.message) ? "Die Tabelle für die Kennzahlen fehlt noch – bitte das SQL ausführen." : esc(e.message)}</div>`;
-      }
-      try {
-        const items = await rpc(p, "admin_item_stats");
-        const s = itemsSection(p, items, posts);
-        html += s.html;
-        draws.push(s.draw);
-      } catch (e) {
-        html += `<h3 style="margin:22px 0 8px;font-size:15px">Was kommt am besten an?</h3><div class="note-box">${/admin_item_stats/.test(e.message) ? "Dafür fehlt noch die Funktion – bitte das neue SQL ausführen." : esc(e.message)}</div>`;
-      }
-      html += `<h3 style="margin:22px 0 8px;font-size:15px">Wurde gepostet?</h3>
-        <p class="legend"><span>✓ veröffentlicht (Klick öffnet den Beitrag)</span><span class="bad-text">2× mehrfach gepostet</span><span>✗ fehlgeschlagen</span><span>– kein Eintrag</span></p>`;
-      try {
-        const rows = await api(p, `social_posts?select=day,platform,status,link,message,updated_at&order=day.desc`);
-        const g = socialGrid(p, rows, posts);
-        html += `<p class="muted small">${g.summary}</p><section class="panel">${g.html}</section>`;
-      } catch (e) {
-        html += `<div class="note-box">${/social_posts/.test(e.message) ? "Die Tabelle für die Historie fehlt noch – bitte das SQL ausführen." : esc(e.message)}</div>`;
-      }
-    }
-    html += yesterday;
-    html += `<p class="muted small" style="margin-top:14px">Kennzahlen kommen alle 2 Stunden aus Buffer und wachsen noch einige Tage nach dem Posten. Aufrufe und Likes bei YouTube kommen zusätzlich aus dem öffentlichen Kanal-Feed (neueste 15 Videos), ältere behalten ihren letzten Stand. </p>`;
-    view().innerHTML = html.replace("<!--stand-->", "");
-    const btn = $("#soc-refresh");
-    if (btn) btn.onclick = () => renderSocial(p);
-    draws.forEach((f) => f());
+  // ---------------------------------------------------------------- Social Media: eine Seite für alles
+  // #social-all, #wort-social und #zitat-social zeigen dieselbe Seite, nur mit anderem App-Filter.
+  const GROUP = { "tiktok-videos": "tiktok", "tiktok-animation": "tiktok", "youtube-videos": "youtube" };
+  const groupOf = (r) => GROUP[r.platform] || r.platform;
+  const APP_SHORT = { wort: "Wort", zitat: "Zitat" };
+  const kanal = (r) => (r.channel_name || "").toLowerCase().replace(/^@/, "");
+  // Einzelner Kanal: bei TikTok das Konto, bei YouTube der tägliche bzw. der Video-Kanal, sonst Plattform + App
+  const channelOf = (r) => (groupOf(r) === "tiktok" ? `@${kanal(r) || "unbekannt"}`
+    : r.platform === "youtube-videos" ? "Zitat · lange Videos" : r.platform === "youtube" ? `${APP_SHORT[r.app]} · täglich` : APP_SHORT[r.app]);
+
+  const POST_COLS = "post_id,platform,channel_name,day,sent_at,link,text_snippet,views,reach,likes,comments,shares,saves,avg_watch_sec,metrics_updated_at,updated_at";
+  const social = { posts: null, errors: {}, a: null, b: null, sort: "views", open: new Set(), allDays: false };
+
+  async function loadSocial(force = false) {
+    if (social.posts && !force) return social.posts;
+    social.errors = {};
+    const lists = await Promise.all(["wort", "zitat"].filter(loggedIn).map(async (p) => {
+      try { return (await socialPosts(p, `select=${POST_COLS}&order=day.desc`)).map((r) => ({ ...r, app: p })); }
+      catch (e) { social.errors[p] = e.message; return []; }
+    }));
+    social.posts = lists.flat();
+    return social.posts;
   }
 
-  // ---------- Social Media gesamt: beide Apps zusammen
-  async function renderSocialAll() {
+  const inDays = (list, n) => (n ? list.filter((r) => r.day > shiftIso(todayIso(), -n)) : list);
+  const perPost = (l) => (measured(l).length ? viewsOf(l) / measured(l).length : null);
+  const interactions = (l) => total(l.flatMap((r) => [r.likes, r.comments, r.shares, r.saves]));
+  const rateOf = (l) => (viewsOf(l) < RATE_MIN_VIEWS ? null : (100 * interactions(l)) / viewsOf(l));
+  const whole = (v) => (v === null ? "–" : fmt(Math.round(v)));
+  const percent = (v) => (v === null ? "–" : `${v.toLocaleString("de-DE", { maximumFractionDigits: 1 })} %`);
+
+  // ---------- Direkter Vergleich: A gegen B, jede Kennzahl nebeneinander
+  const DUEL = [
+    { label: "Aufrufe", of: viewsOf, show: whole },
+    { label: "Beiträge", of: (l) => l.length, show: whole, neutral: true },
+    { label: "Aufrufe pro Beitrag", of: perPost, show: whole },
+    { label: "Likes", of: (l) => total(l.map((r) => r.likes)), show: whole },
+    { label: "Kommentare", of: (l) => total(l.map((r) => r.comments)), show: whole },
+    { label: "Reaktionen je 100 Aufrufe", of: rateOf, show: (v) => (v === null ? "–" : oneDigit(v)) },
+  ];
+
+  // Alles, was man gegeneinander stellen kann, größte Reichweite zuerst
+  function contenders(posts) {
+    const pick = (key, label, test) => ({ key, label, list: posts.filter(test) });
+    const uniq = (f) => [...new Set(posts.map(f))];
+    const bySize = (a, b) => viewsOf(b.list) - viewsOf(a.list);
+    const apps = uniq((r) => r.app).map((a) => pick(`app:${a}`, PROJECTS[a].name, (r) => r.app === a));
+    const platforms = uniq(groupOf).map((g) => pick(`pl:${g}`, PLATFORM_NAMES[g] || g, (r) => groupOf(r) === g)).sort(bySize);
+    const chan = (r) => `${groupOf(r)}|${channelOf(r)}`;
+    const channels = uniq(chan).map((c) => { const [g, name] = c.split("|"); return pick(`ch:${c}`, `${PLATFORM_NAMES[g] || g} ${name}`, (r) => chan(r) === c); }).sort(bySize);
+    return [["Apps", apps.length > 1 ? apps : []], ["Plattformen", platforms], ["Einzelne Kanäle", channels]].filter(([, l]) => l.length);
+  }
+
+  function drawDuel(posts) {
+    const root = $("#duel");
+    if (!root) return;
+    trends.filter((t) => t.id === "duel-chart").forEach((t) => { if (t.chart) { t.chart.destroy(); charts = charts.filter((c) => c !== t.chart); } });
+    trends = trends.filter((t) => t.id !== "duel-chart");
+    const groups = contenders(posts), flat = groups.flatMap(([, l]) => l), find = (k) => flat.find((x) => x.key === k);
+    if (flat.length < 2) { root.innerHTML = `<p class="empty">In diesem Zeitraum gibt es noch nichts zu vergleichen.</p>`; return; }
+    const pls = flat.filter((x) => x.key.startsWith("pl:"));
+    if (!find(social.a)) social.a = (pls.find((x) => x.key !== social.b) || flat.find((x) => x.key !== social.b)).key;
+    if (!find(social.b) || social.a === social.b) social.b = (pls.find((x) => x.key !== social.a) || flat.find((x) => x.key !== social.a)).key;
+    const A = find(social.a), B = find(social.b);
+    const select = (side, cur, other) => `<select data-side="${side}" aria-label="${side === "a" ? "Links" : "Rechts"}">${groups.map(([g, l]) => `<optgroup label="${g}">${l.map((x) =>
+      `<option value="${esc(x.key)}"${x.key === cur ? " selected" : ""}${x.key === other ? " disabled" : ""}>${esc(x.label)}</option>`).join("")}</optgroup>`).join("")}</select>`;
+    const pairs = [["app:wort", "app:zitat", "Wort gegen Zitat"], ["pl:tiktok", "pl:youtube", "TikTok gegen YouTube"], ["pl:instagram", "pl:facebook", "Instagram gegen Facebook"]].filter(([a, b]) => find(a) && find(b));
+
+    root.innerHTML = `
+      <div class="duel-head"><div class="side-a">${select("a", social.a, social.b)}</div><button type="button" class="swap" aria-label="Seiten tauschen">⇄</button><div class="side-b">${select("b", social.b, social.a)}</div></div>
+      ${pairs.length ? `<div class="chips">${pairs.map(([a, b, l]) => `<button type="button" data-pair="${a},${b}" aria-pressed="${[a, b].includes(social.a) && [a, b].includes(social.b)}">${l}</button>`).join("")}</div>` : ""}
+      <div class="duel">${DUEL.map((m) => {
+        const a = m.of(A.list), b = m.of(B.list), max = Math.max(a || 0, b || 0) || 1;
+        const win = m.neutral || a === null || b === null || m.show(a) === m.show(b) ? "" : a > b ? "a" : "b";
+        const w = (v) => `${((100 * (v || 0)) / max).toFixed(1)}%`;
+        return `<div class="duel-row"><b class="${win === "b" ? "less" : ""}">${m.show(a)}</b><span>${m.label}</span><b class="${win === "a" ? "less" : ""}">${m.show(b)}</b>
+          <div class="duel-bars" aria-hidden="true"><i class="left"><i style="width:${w(a)}"></i></i><i class="right"><i style="width:${w(b)}"></i></i></div></div>`;
+      }).join("")}</div>
+      <div id="duel-trend"></div>`;
+
+    // Beide Verläufe in einem Diagramm; ab 90 Tagen pro Woche, sonst wird es unruhig
+    const n = rangeState.long, week = !n || n >= 90, today = todayIso();
+    const monday = (iso) => shiftIso(iso, -((parse(iso).getUTCDay() + 6) % 7));
+    const first = n ? shiftIso(today, 1 - n) : posts.reduce((m, r) => (r.day < m ? r.day : m), today);
+    const days = [];
+    for (let d = week ? monday(first) : first; d <= today; d = shiftIso(d, week ? 7 : 1)) days.push(d);
+    const line = (list) => days.map((d) => viewsOf(list.filter((r) => (week ? monday(r.day) : r.day) === d)));
+    $("#duel-trend").innerHTML = trendPanel({ id: "duel-chart", title: `Aufrufe pro ${week ? "Woche" : "Tag"}`, plain: true, week, days, n: days.length, unit: "Aufrufe",
+      series: [{ label: A.label, color: cssVar("--duel-a"), data: line(A.list) }, { label: B.label, color: cssVar("--duel-b"), data: line(B.list) }] });
+    chartTheme();
+    drawTrend(trends[trends.length - 1]);
+
+    const again = () => drawDuel(posts);
+    root.querySelectorAll("[data-side]").forEach((s) => { s.onchange = () => { social[s.dataset.side] = s.value; again(); }; });
+    root.querySelector(".swap").onclick = () => { [social.a, social.b] = [social.b, social.a]; again(); };
+    root.querySelectorAll("[data-pair]").forEach((b) => { b.onclick = () => { [social.a, social.b] = b.dataset.pair.split(","); again(); }; });
+  }
+
+  // ---------- Rangliste aller Plattformen, Antippen zeigt die Kanäle darunter
+  function drawRanking(posts) {
+    const root = $("#ranking");
+    if (!root) return;
+    const cols = [["views", "Aufrufe", viewsOf], ["per", "pro Beitrag", perPost], ["likes", "Likes", (l) => total(l.map((r) => r.likes))], ["posts", "Beiträge", (l) => l.length]];
+    const row = (name, list) => ({ name, list, ...Object.fromEntries(cols.map(([k, , f]) => [k, f(list)])) });
+    const sort = (l) => l.sort((a, b) => (b[social.sort] ?? -1) - (a[social.sort] ?? -1));
+    const rows = sort([...new Set(posts.map(groupOf))].map((g) => ({ g, ...row(PLATFORM_NAMES[g] || g, posts.filter((r) => groupOf(r) === g)) })));
+    if (!rows.length) { root.innerHTML = `<p class="empty">Keine Beiträge in diesem Zeitraum.</p>`; return; }
+    const max = Math.max(...rows.map((r) => r[social.sort] || 0)) || 1;
+    const cells = (r) => cols.map(([k]) => `<td class="num${k === social.sort ? " on" : ""}">${whole(r[k])}</td>`).join("");
+    root.innerHTML = `<table class="rank"><thead><tr><th>Plattform</th>${cols.map(([k, l]) => `<th class="num" aria-sort="${k === social.sort ? "descending" : "none"}"><button type="button" data-sort="${k}">${l}${k === social.sort ? " ↓" : ""}</button></th>`).join("")}</tr></thead><tbody>
+      ${rows.map((r) => {
+        const subs = sort([...new Set(r.list.map(channelOf))].map((c) => row(c, r.list.filter((x) => channelOf(x) === c))));
+        const open = social.open.has(r.g) && subs.length > 1;
+        return `<tr><td>${subs.length > 1 ? `<button type="button" class="more" data-open="${r.g}" aria-expanded="${open}">${esc(r.name)}</button>` : `<span class="more none">${esc(r.name)}</span>`}
+          <div class="rank-bar"><i style="width:${((100 * (r[social.sort] || 0)) / max).toFixed(1)}%"></i></div></td>${cells(r)}</tr>
+          ${open ? subs.map((x) => `<tr class="sub"><td>${esc(x.name)}</td>${cells(x)}</tr>`).join("") : ""}`;
+      }).join("")}</tbody></table>`;
+    root.querySelectorAll("[data-sort]").forEach((b) => { b.onclick = () => { social.sort = b.dataset.sort; drawRanking(posts); root.querySelector(`[data-sort="${social.sort}"]`).focus({ preventScroll: true }); }; });
+    root.querySelectorAll("[data-open]").forEach((b) => { b.onclick = () => { const g = b.dataset.open; social.open.has(g) ? social.open.delete(g) : social.open.add(g); drawRanking(posts); root.querySelector(`[data-open="${g}"]`).focus({ preventScroll: true }); }; });
+  }
+
+  async function renderSocial(filter, force = false) {
+    const intro = (sub = "") => head("Social Media", sub, `<button class="btn small" id="soc-refresh" type="button">↻ Aktualisieren</button>`) + `
+      <div class="filters">
+        <div class="seg" role="group" aria-label="App">${[["alle", "#social-all", "Beide Apps"], ["wort", "#wort-social", "Wort"], ["zitat", "#zitat-social", "Zitat"]].map(([k, h, l]) => `<a href="${h}"${k === filter ? ' aria-current="true"' : ""}>${l}</a>`).join("")}</div>
+        <div class="seg" role="group" aria-label="Zeitraum">${RANGES.long.map(([n, l]) => `<button type="button" data-days="${n}" aria-pressed="${rangeState.long === n}">${l}</button>`).join("")}</div>
+      </div>`;
     destroyCharts();
-    const title = "Social Media gesamt";
-    view().innerHTML = head(title) + loading();
-    const apps = ["wort", "zitat"].filter(loggedIn);
-    const cols = "post_id,platform,channel_name,day,sent_at,link,text_snippet,views,reach,likes,comments,shares,saves,avg_watch_sec,watch_time_min,metrics_updated_at,updated_at";
-    const data = {}, errors = {};
-    await Promise.all(apps.map(async (p) => {
-      try { data[p] = await socialPosts(p, `select=${cols}&order=day.desc`); } catch (e) { errors[p] = e.message; }
-    }));
-    const today_ = await Promise.all(apps.map((p) => socialToday(p)));
-    const loaded = apps.filter((p) => data[p]);
-    const all = loaded.flatMap((p) => data[p].map((r) => ({ ...r, app: p })));
-    const num = (v) => Number(v) || 0;
-    const sum = (k, list = all) => list.reduce((a, r) => a + num(r[k]), 0);
-    const of = (p) => all.filter((r) => r.app === p);
-    const split = (k) => loaded.map((p) => `${p === "wort" ? "Wort" : "Zitat"} ${fmt(Math.round(sum(k, of(p))))}`).join(" · ");
+    if (!social.posts || force) view().innerHTML = intro() + loading();
+    const hash = location.hash;
+    const all = (await loadSocial(force)).filter((r) => filter === "alle" || r.app === filter);
+    if (location.hash !== hash) return; // inzwischen woanders hingeklickt
+    destroyCharts();
+    const n = rangeState.long, posts = inDays(all, n);
     const stand = all.reduce((a, r) => (r.updated_at && r.updated_at > a ? r.updated_at : a), "");
+    const first = all.reduce((a, r) => (r.day < a ? r.day : a), todayIso());
 
-    let html = head(title, `Beide Apps zusammen – alle Plattformen${stand ? ` · Zahlen von ${dateTime(stand)}` : ""}`, `<button class="btn small" id="soca-refresh">↻ Aktualisieren</button>`);
-    if (apps.length < 2) html += `<div class="note-box">Für die Gesamtübersicht bei beiden Apps anmelden – angezeigt wird nur ${apps.map((p) => PROJECTS[p].name).join(", ") || "nichts"}.</div>`;
-    Object.entries(errors).forEach(([p, m]) => { html += `<div class="note-box">${esc(PROJECTS[p].name)}: ${esc(m)}</div>`; });
-    if (!all.length) { view().innerHTML = html + `<div class="note-box">Noch keine Kennzahlen.</div>`; return; }
-
-    // Heute gepostet?
-    html += `<div class="tiles">${apps.map((p, i) => `<a class="tile accent-${p}${today_[i].warn ? " warn" : ""}" href="#${p}-social" style="text-decoration:none"><div class="label">${esc(PROJECTS[p].name)} · heute gepostet</div><div class="value">${today_[i].text}</div><div class="hint">${esc(today_[i].hint)}</div></a>`).join("")}</div>`;
-
-    // Summen
-    const interactions = (list) => sum("likes", list) + sum("comments", list) + sum("shares", list) + sum("saves", list);
-    const rate = (list) => (sum("views", list) ? `${((100 * interactions(list)) / sum("views", list)).toLocaleString("de-DE", { maximumFractionDigits: 1 })} %` : "–");
-    html += `<h2 class="section-title">Gesamt seit Beginn</h2><div class="tiles">
-      ${tile("Aufrufe", fmt(Math.round(sum("views"))), split("views"))}
-      ${tile("Reichweite", fmt(Math.round(sum("reach"))), split("reach"))}
-      ${tile("Likes", fmt(Math.round(sum("likes"))), split("likes"))}
-      ${tile("Kommentare", fmt(Math.round(sum("comments"))), split("comments"))}
-      ${tile("Geteilt & gespeichert", fmt(Math.round(sum("shares") + sum("saves"))), "")}
-      ${tile("Beiträge", fmt(all.length), loaded.map((p) => `${p === "wort" ? "Wort" : "Zitat"} ${fmt(of(p).length)}`).join(" · "))}
-      ${tile("Interaktionsrate", rate(all), loaded.map((p) => `${p === "wort" ? "Wort" : "Zitat"} ${rate(of(p))}`).join(" · "))}
-    </div>`;
-
-    // Trend: Beiträge brauchen einige Tage, bis ihre Aufrufe gezählt sind. Deshalb zwei abgeschlossene
-    // 7-Tage-Zeiträume vergleichen, die die letzten 3 Tage auslassen (nach Tag der Veröffentlichung).
-    const t = todayIso();
-    const end = shiftIso(t, -3);
-    const inRange = (list, from, to) => list.filter((r) => r.day > from && r.day <= to);
-    const trend = (list) => {
-      const now = sum("views", inRange(list, shiftIso(end, -7), end)), before = sum("views", inRange(list, shiftIso(end, -14), shiftIso(end, -7)));
-      const pct = before ? Math.round((100 * (now - before)) / before) : null;
-      return { now, hint: pct === null ? "Kein Vergleichszeitraum" : `${pct >= 0 ? "▲" : "▼"} ${Math.abs(pct)} % zu den 7 Tagen davor`, warn: pct !== null && pct < 0 };
+    // Zum Zeitraum davor, aber nur wenn der ganz in den Daten liegt und lang genug ist (neue Beiträge wachsen noch)
+    const before = n >= 30 && first <= shiftIso(todayIso(), 1 - 2 * n) ? inDays(all, 2 * n).filter((r) => r.day <= shiftIso(todayIso(), -n)) : null;
+    const change = (f) => {
+      const a = f(posts), b = before ? f(before) : 0;
+      if (!b) return "";
+      const d = Math.round((100 * (a - b)) / b);
+      if (d > 200) return `▲ ${n} Tage davor: ${whole(b)}`; // sehr große Prozentwerte sagen weniger als die Zahl selbst
+      return `${d > 0 ? "▲" : d < 0 ? "▼" : "="} ${fmt(Math.abs(d))} % zu den ${n} Tagen davor`;
     };
-    const tr = [["Beide Apps", all, ""], ...loaded.map((p) => [PROJECTS[p].name, of(p), `accent-${p}`])].map(([l, list, c]) => { const x = trend(list); return tile(`Aufrufe · ${l}`, fmt(Math.round(x.now)), x.hint, `${c}${x.warn ? " warn" : ""}`); });
-    html += `<h2 class="section-title">Entwicklung</h2><p class="muted small" style="margin:-4px 0 10px">Beiträge vom ${shortDay(shiftIso(end, -6))} bis ${shortDay(end)} – die letzten 3 Tage fehlen, weil ihre Aufrufe noch wachsen.</p><div class="tiles">${tr.join("")}</div>`;
+    const likes = (l) => total(l.map((r) => r.likes)), comments = (l) => total(l.map((r) => r.comments));
+    const days = [];
+    for (let d = first; d <= todayIso(); d = shiftIso(d, 1)) days.push(d);
+    const color = filter === "alle" ? cssVar("--soft") : PROJECTS[filter].color;
+    const top = measured(posts).sort((a, b) => Number(b.views) - Number(a.views)).slice(0, 10);
 
-    // Verlauf pro Woche (Montag als Wochenbeginn)
-    const monday = (iso) => { const d = parse(iso); return shiftIso(iso, -((d.getUTCDay() + 6) % 7)); };
-    const firstDay = all.reduce((a, r) => (r.day < a ? r.day : a), t);
-    const weeks = [];
-    for (let w = monday(firstDay); w <= t; w = shiftIso(w, 7)) weeks.push(w);
-    const weekly = (list, k = "views") => weeks.map((w) => Math.round(sum(k, list.filter((r) => monday(r.day) === w))));
-    const series = loaded.map((p) => ({ label: PROJECTS[p].name, color: PROJECTS[p].color, data: weekly(of(p)) }));
-    const likeSeries = loaded.map((p) => ({ label: PROJECTS[p].name, color: PROJECTS[p].color, data: weekly(of(p), "likes") }));
-    html += `<h2 class="section-title">Verlauf</h2><div class="charts">
-      ${trendPanel({ id: "soca-views", title: "Aufrufe pro Woche", desc: `Woche ab Montag · nach Tag der Veröffentlichung · seit ${shortDay(firstDay)}`, wide: true, week: true, days: weeks, unit: "Aufrufe", compare: false, series })}
-      ${trendPanel({ id: "soca-likes", title: "Likes pro Woche", wide: true, week: true, days: weeks, unit: "Likes", compare: false, series: likeSeries })}
-    </div>`;
+    view().innerHTML = intro(stand ? `Zahlen von ${dateTime(stand)}` : "")
+      + Object.entries(social.errors).map(([p, m]) => `<div class="note-box">${esc(PROJECTS[p].name)}: ${esc(m)}</div>`).join("") + `
+      <div class="tiles four">
+        ${tile("Aufrufe", whole(viewsOf(posts)), change(viewsOf))}
+        ${tile("Likes", whole(likes(posts)), change(likes))}
+        ${tile("Kommentare", whole(comments(posts)), change(comments))}
+        ${tile("Beiträge", fmt(posts.length), pendingHint(posts))}
+      </div>
+      <h2 class="section-title">Direkter Vergleich</h2><section class="panel" id="duel"></section>
+      <h2 class="section-title">Alle Plattformen</h2><section class="panel" id="ranking"></section>
+      <h2 class="section-title">Verlauf</h2>${all.length ? trendPanel({ id: "soc-trend", title: "Aufrufe pro Tag", desc: "Nach Tag der Veröffentlichung", days, n: n || days.length, unit: "Aufrufe", compare: false, series: [{ label: "Aufrufe", color, data: days.map((d) => viewsOf(all.filter((r) => r.day === d))) }] }) : ""}
+      <h2 class="section-title">Beste Beiträge</h2><section class="panel">${top.length ? `<ol class="top">${top.map((r) => `<li>${r.link ? `<a href="${esc(r.link)}" target="_blank" rel="noopener">` : "<span>"}<b>${whole(Number(r.views))}</b><span class="top-text"><span>${esc(r.text_snippet || "Ohne Text")}</span><small>${esc(PLATFORM_NAMES[groupOf(r)] || r.platform)} ${esc(channelOf(r))} · ${shortDay(r.day)}</small></span>${r.link ? "</a>" : "</span>"}</li>`).join("")}</ol>` : `<p class="empty">Keine Zahlen in diesem Zeitraum.</p>`}</section>
+      <h2 class="section-title">Wurde gepostet?</h2><div id="posted">${loading()}</div>
+      ${filter === "alle" ? "" : `<div id="items"></div>`}
+      <p class="muted small foot">Kennzahlen kommen alle 2 Stunden aus Buffer. Neue Beiträge zählt Buffer oft erst am nächsten Tag, bis dahin fehlen sie in den Durchschnitten. Bei X, Facebook und Pinterest zählen Impressionen als Aufrufe.</p>`;
 
-    // Plattformen: beide Apps nebeneinander
-    const platforms = [...new Set(all.map((r) => r.platform))].sort((a, b) => sum("views", all.filter((r) => r.platform === b)) - sum("views", all.filter((r) => r.platform === a)));
-    const total = sum("views") || 1;
-    const per = platforms.map((pl) => {
-      const list = all.filter((r) => r.platform === pl);
-      const x = { pl, views: sum("views", list), posts: list.length, measured: measured(list).length, likes: sum("likes", list) };
-      loaded.forEach((p) => { x[p] = sum("views", list.filter((r) => r.app === p)); x[`${p}Posts`] = list.filter((r) => r.app === p).length; });
-      return x;
-    });
-    html += `${rangeHead("Plattformen", "long")}<div class="charts">${comparePanel("soca-compare", all, loaded)}</div>
-      <section class="panel wide" style="margin-top:14px"><h3>Alle Zahlen je Plattform</h3><p class="desc">Gesamter Zeitraum · Aufrufe je Plattform und App · bei X, Facebook und Pinterest zählen Impressionen als Aufrufe</p>
-      ${table([
-        { label: "Plattform", html: (x) => `<span class="dot" style="background:${PLATFORM_COLOR[x.pl] || "#a1a1aa"}"></span>${esc(PLATFORM_NAMES[x.pl] || x.pl)}` },
-        ...loaded.map((p) => ({ label: p === "wort" ? "Wort" : "Zitat", get: (x) => (x[`${p}Posts`] ? fmt(Math.round(x[p])) : "–"), num: true })),
-        { label: "Gesamt", get: (x) => fmt(Math.round(x.views)), num: true },
-        { label: "Anteil", html: (x) => `<span style="white-space:nowrap"><span class="meter"><i style="width:${Math.round((100 * x.views) / total)}%"></i></span> ${Math.round((100 * x.views) / total)} %</span>`, num: true },
-        { label: "Ø je Beitrag", get: (x) => (x.measured ? fmt(Math.round(x.views / x.measured)) : "–"), num: true },
-        { label: "Likes", get: (x) => fmt(Math.round(x.likes)), num: true },
-      ], per)}</section>`;
-
-    html += tiktokSection("soca-tiktok", all, cssVar("--soft"));
-
-    // Top-Beiträge beider Apps
-    const top = [...all].sort((a, b) => num(b.views) - num(a.views)).slice(0, 15);
-    html += `<h2 class="section-title">Top-Beiträge</h2><section class="panel wide"><p class="desc">Die 15 Beiträge mit den meisten Aufrufen · Klick öffnet den Beitrag</p>
-      ${table([
-        { label: "App", html: (x) => `<span class="dot ${x.app}"></span>${x.app === "wort" ? "Wort" : "Zitat"}` },
-        { label: "Datum", get: (x) => shortDay(x.day) },
-        { label: "Plattform", get: (x) => PLATFORM_NAMES[x.platform] || x.platform },
-        { label: "Beitrag", html: (x) => (x.link ? `<a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.text_snippet || "ansehen")}</a>` : esc(x.text_snippet)), clip: true },
-        { label: "Aufrufe", get: (x) => fmt(Math.round(num(x.views))), num: true },
-        { label: "Likes", get: (x) => fmt(Math.round(num(x.likes))), num: true },
-      ], top)}</section>`;
-
-    html += `<p class="muted small" style="margin-top:14px">Kennzahlen kommen alle 2 Stunden aus Buffer und wachsen noch einige Tage nach dem Posten. Details je App unter „Social Media“ bei Wort bzw. Zitat.</p>`;
-    view().innerHTML = html;
+    $("#soc-refresh").onclick = () => renderSocial(filter, true);
+    view().querySelectorAll("[data-days]").forEach((b) => { b.onclick = () => { rangeState.long = Number(b.dataset.days); saveRange(); const y = scrollY; renderSocial(filter).then(() => scrollTo(0, y)); }; });
+    drawDuel(posts);
+    drawRanking(posts);
     drawTrends();
-    const btn = $("#soca-refresh");
-    if (btn) btn.onclick = () => renderSocialAll();
+    drawPosted(filter, all);
+    if (filter !== "alle") {
+      try {
+        const s = itemsSection(filter, await rpc(filter, "admin_item_stats"), all);
+        if (!$("#items") || location.hash !== hash) return;
+        $("#items").innerHTML = s.html;
+        s.draw();
+      } catch { $("#items")?.remove(); }
+    }
+  }
+
+  // Die letzten 7 Tage je App, auf Wunsch der ganze Verlauf
+  async function drawPosted(filter, all) {
+    const apps = (filter === "alle" ? ["wort", "zitat"] : [filter]).filter(loggedIn);
+    const parts = await Promise.all(apps.map(async (p) => {
+      try {
+        const g = socialGrid(p, await api(p, "social_posts?select=day,platform,status,link,message,updated_at&order=day.desc"), all.filter((r) => r.app === p), social.allDays ? Infinity : 7);
+        return `<section class="panel"><h3><span class="dot ${p}"></span>${esc(PROJECTS[p].name)}</h3>${social.allDays ? `<p class="desc">${g.summary}</p>` : ""}${g.html}</section>`;
+      } catch (e) { return `<div class="note-box">${esc(PROJECTS[p].name)}: ${esc(e.message)}</div>`; }
+    }));
+    const root = $("#posted");
+    if (!root) return;
+    root.innerHTML = `<div class="charts">${parts.join("")}</div>
+      <p class="legend posted-key"><span>✓ veröffentlicht</span><span class="bad-text">2× mehrfach</span><span>✗ fehlgeschlagen</span><span>– nichts</span><button type="button" class="linkish">${social.allDays ? "Nur 7 Tage zeigen" : "Alle Tage zeigen"}</button></p>`;
+    root.querySelector(".linkish").onclick = () => { social.allDays = !social.allDays; drawPosted(filter, all); };
   }
 
   async function socialToday(p) {
@@ -1771,7 +1458,7 @@
   const usersCache = { zitat: null, wort: null };
 
   async function renderAllUsers(p) {
-    const title = `${PROJECTS[p].name} · Alle Nutzer`;
+    const title = `${PROJECTS[p].name} · Nutzer`;
     view().innerHTML = head(title) + loading();
     if (!usersCache[p]) {
       try { usersCache[p] = await rpc(p, "admin_users"); }
@@ -1911,19 +1598,18 @@
     const c = PROJECTS.zitat.color;
     view().innerHTML = head("Webseite", "Aufrufe von wortdestages.eu – anonym gezählt, ohne Cookies") + `
       <div class="tiles">
-        ${tile("Aufrufe heute", fmt(today), "", "accent-zitat")}
-        ${tile("Aufrufe (7 Tage)", fmt(sum(7)), "", "accent-zitat")}
-        ${tile("Aufrufe (30 Tage)", fmt(sum(30)), "", "accent-zitat")}
-        ${tile("Aufrufe gesamt", fmt(s.total), "seit Beginn der Zählung", "accent-zitat")}
+        ${tile("Aufrufe heute", fmt(today), "", "")}
+        ${tile("Aufrufe (7 Tage)", fmt(sum(7)), "", "")}
+        ${tile("Aufrufe gesamt", fmt(s.total), "seit Beginn der Zählung")}
       </div>
       ${rangeHead("Verlauf")}<div class="charts">
         ${trendPanel({ id: "web-days", title: "Seitenaufrufe pro Tag", desc: "Jeder Aufruf einer Seite zählt einmal", wide: true, days: days.map((d) => d.day), unit: "Aufrufe", series: [{ key: "views", label: "Aufrufe", color: c, data: days.map((d) => Number(d.views || 0)) }] })}
       </div>
       <div class="charts" style="margin-top:14px">
         <section class="panel"><h3>Meistbesuchte Seiten</h3><p class="desc">Letzte 60 Tage</p>
-          ${table([{ label: "Seite", get: (x) => x.page, clip: true }, { label: "Aufrufe", get: (x) => fmt(x.views), num: true }], s.pages || [])}</section>
+          ${table([{ label: "Seite", get: (x) => x.page, clip: true }, { label: "Aufrufe", get: (x) => fmt(x.views), num: true }], (s.pages || []).slice(0, 10))}</section>
         <section class="panel"><h3>Videoaufrufe auf der Webseite</h3><p class="desc">Gesamt · einmal pro Video und Besuch</p>
-          ${table([{ label: "Video", get: (x) => x.video.replace(/\.[^.]+$/, ""), clip: true }, { label: "Aufrufe", get: (x) => fmt(x.views), num: true }], s.videos || [])}</section>
+          ${table([{ label: "Video", get: (x) => x.video.replace(/\.[^.]+$/, ""), clip: true }, { label: "Aufrufe", get: (x) => fmt(x.views), num: true }], (s.videos || []).slice(0, 10))}</section>
       </div>`;
     drawTrends();
   }
@@ -2142,19 +1828,17 @@
     overview: [null, renderOverview],
     comments: [null, () => renderComments()],
     milestones: ["zitat", renderMilestones],
-    "social-all": [null, renderSocialAll],
+    "social-all": [null, () => renderSocial("alle")],
     website: ["zitat", renderWebsite],
-    "zitat-stats": ["zitat", renderZitatStats],
+    "zitat-stats": ["zitat", () => renderStats("zitat")],
     "zitat-plan": ["zitat", renderZitatPlan],
     "zitat-suggestions": ["zitat", renderZitatSuggestions],
     "zitat-reports": ["zitat", renderZitatReports],
     "zitat-ideas": ["zitat", renderZitatIdeas],
-    "zitat-users": ["zitat", renderZitatUsers],
-    "wort-stats": ["wort", renderWortStats],
+    "wort-stats": ["wort", () => renderStats("wort")],
     "wort-plan": ["wort", renderWortPlan],
     "wort-suggestions": ["wort", renderWortSuggestions],
     "wort-ideas": ["wort", renderWortIdeas],
-    "wort-users": ["wort", renderWortUsers],
     "zitat-social": ["zitat", () => renderSocial("zitat")],
     "wort-social": ["wort", () => renderSocial("wort")],
     "zitat-allusers": ["zitat", () => renderAllUsers("zitat")],
@@ -2163,7 +1847,7 @@
 
   async function route() {
     const key = ROUTES[location.hash.slice(1)] ? location.hash.slice(1) : "overview";
-    document.querySelectorAll("#nav a").forEach((a) => a.toggleAttribute("aria-current", a.getAttribute("href") === `#${key}`));
+    document.querySelectorAll("#nav a").forEach((a) => a.toggleAttribute("aria-current", a.getAttribute("href") === `#${key.endsWith("-social") ? "social-all" : key}`));
     mobileNav(key);
     destroyCharts();
     const [p, render] = ROUTES[key];
@@ -2190,10 +1874,10 @@
   function mobileNav(key) {
     setMenu(false);
     const group = key.split("-")[0];
-    const inApp = !!PROJECTS[group];
+    const isSocial = /social/.test(key), inApp = !!PROJECTS[group] && !isSocial;
     let hit = false;
     document.querySelectorAll("#tabs a").forEach((a) => {
-      const on = a.dataset.group ? inApp && a.dataset.group === group : a.getAttribute("href") === `#${key}`;
+      const on = a.dataset.group ? inApp && a.dataset.group === group : a.getAttribute("href") === (isSocial ? "#social-all" : `#${key}`);
       hit = hit || on;
       a.toggleAttribute("aria-current", on);
     });
@@ -2264,13 +1948,13 @@
 
   $("#logout").addEventListener("click", () => {
     for (const p of Object.keys(PROJECTS)) saveSession(p, null);
-    stats.zitat = stats.wort = null;
+    stats.zitat = stats.wort = social.posts = null;
     location.hash = "";
     showLogin();
   });
 
   $("#refresh").addEventListener("click", async () => {
-    stats.zitat = stats.wort = null;
+    stats.zitat = stats.wort = social.posts = null;
     await route();
     loadCommentBadge().catch(() => {});
     toast("Aktualisiert");
