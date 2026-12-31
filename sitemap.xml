@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://wortdestages.eu/</loc><lastmod>2026-12-30</lastmod></url>
-  <url><loc>https://wortdestages.eu/wort/</loc><lastmod>2026-12-30</lastmod></url>
-  <url><loc>https://wortdestages.eu/zitat/</loc><lastmod>2026-12-30</lastmod></url>
-  <url><loc>https://wortdestages.eu/archiv.html</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://wortdestages.eu/</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://wortdestages.eu/wort/</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://wortdestages.eu/zitat/</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://wortdestages.eu/archiv.html</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://wortdestages.eu/video/</loc></url>
   <url><loc>https://wortdestages.eu/apps.html</loc></url>
   <url><loc>https://wortdestages.eu/faq.html</loc></url>
@@ -147,6 +147,7 @@
   <url><loc>https://wortdestages.eu/wort/polarlicht/</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://wortdestages.eu/wort/potzblitz/</loc><lastmod>2026-08-13</lastmod></url>
   <url><loc>https://wortdestages.eu/wort/praetentioes/</loc><lastmod>2026-10-22</lastmod></url>
+  <url><loc>https://wortdestages.eu/wort/prosit/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://wortdestages.eu/wort/quintessenz/</loc><lastmod>2026-07-25</lastmod></url>
   <url><loc>https://wortdestages.eu/wort/raffinesse/</loc><lastmod>2026-08-24</lastmod></url>
   <url><loc>https://wortdestages.eu/wort/raunaechte/</loc><lastmod>2026-12-27</lastmod></url>
@@ -298,4 +299,5 @@
   <url><loc>https://wortdestages.eu/zitat/2026-12-28/</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://wortdestages.eu/zitat/2026-12-29/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://wortdestages.eu/zitat/2026-12-30/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://wortdestages.eu/zitat/2026-12-31/</loc><lastmod>2026-12-31</lastmod></url>
 </urlset>

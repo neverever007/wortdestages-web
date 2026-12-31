@@ -2,7 +2,7 @@
 
 > wortdestages.eu zeigt jeden Tag ein besonderes deutsches Wort (mit Bedeutung, Aussprache, Beispielsatz und Synonymen) und ein Zitat großer Köpfe (mit Herkunft und kurzer Erklärung). Dazu gibt es die kostenlosen Android-Apps „Wort des Tages“ und „Zitat des Tages“ – ohne Werbung, mit Erinnerung am Morgen, Favoriten, Quiz und Community.
 
-Sprache: Deutsch. Stand: 2026-12-30. Neue Inhalte erscheinen täglich um Mitternacht (deutsche Zeit).
+Sprache: Deutsch. Stand: 2026-12-31. Neue Inhalte erscheinen täglich um Mitternacht (deutsche Zeit).
 
 ## Seiten
 
@@ -23,6 +23,19 @@ Sprache: Deutsch. Stand: 2026-12-30. Neue Inhalte erscheinen täglich um Mittern
 
 ## Alle Wörter des Tages
 
+
+### Prosit
+
+URL: https://wortdestages.eu/wort/prosit/  
+Wort des Tages am: 2026-12-31
+
+**Was bedeutet „Prosit“?** „Prosit“ (Interjektion) bedeutet: Trinkspruch aus dem Lateinischen („es möge nützen“); zum Jahreswechsel als „Prosit Neujahr!“.
+
+**Wie spricht man „Prosit“ aus?** „Prosit“ spricht man [ˈpʁoːzɪt] aus.
+
+**Wie verwendet man „Prosit“ in einem Satz?** Zum Beispiel so: „Um Mitternacht stießen alle an: „Prosit Neujahr!““
+
+**Welche Synonyme gibt es für „Prosit“?** Ähnliche Wörter sind Prost und Zum Wohl.
 
 ### Hartung
 
@@ -2584,6 +2597,15 @@ Wort des Tages am: 2026-06-12
 
 ## Alle Zitate des Tages
 
+
+### „Die Gedanken sind frei.“ – Volkslied
+
+URL: https://wortdestages.eu/zitat/2026-12-31/  
+Zitat des Tages am: 2026-12-31
+
+**Von wem stammt das Zitat „Die Gedanken sind frei.“?** Das Zitat stammt von Volkslied (um 1800).
+
+**Was bedeutet das Zitat?** Das Volkslied betont: Gedanken lassen sich von niemandem verbieten.
 
 ### „Du siehst, wohin du siehst, nur Eitelkeit auf Erden.“ – Andreas Gryphius
 
