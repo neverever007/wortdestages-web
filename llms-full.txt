@@ -2,7 +2,7 @@
 
 > wortdestages.eu zeigt jeden Tag ein besonderes deutsches Wort (mit Bedeutung, Aussprache, Beispielsatz und Synonymen) und ein Zitat großer Köpfe (mit Herkunft und kurzer Erklärung). Dazu gibt es die kostenlosen Android-Apps „Wort des Tages“ und „Zitat des Tages“ – ohne Werbung, mit Erinnerung am Morgen, Favoriten, Quiz und Community.
 
-Sprache: Deutsch. Stand: 2026-12-31. Neue Inhalte erscheinen täglich um Mitternacht (deutsche Zeit).
+Sprache: Deutsch. Stand: 2027-01-01. Neue Inhalte erscheinen täglich um Mitternacht (deutsche Zeit).
 
 ## Seiten
 
@@ -23,6 +23,19 @@ Sprache: Deutsch. Stand: 2026-12-31. Neue Inhalte erscheinen täglich um Mittern
 
 ## Alle Wörter des Tages
 
+
+### Neubeginn
+
+URL: https://wortdestages.eu/wort/neubeginn/  
+Wort des Tages am: 2027-01-01
+
+**Was bedeutet „Neubeginn“?** „Neubeginn“ (Substantiv) bedeutet: Frischer Anfang, bei dem man Altes hinter sich lässt und etwas Neues beginnt – wie am ersten Tag eines Jahres.
+
+**Wie spricht man „Neubeginn“ aus?** „Neubeginn“ spricht man [ˈnɔɪ̯bəˌɡɪn] aus.
+
+**Wie verwendet man „Neubeginn“ in einem Satz?** Zum Beispiel so: „Für viele ist der Neujahrsmorgen ein stiller Neubeginn.“
+
+**Welche Synonyme gibt es für „Neubeginn“?** Ähnliche Wörter sind Neuanfang und Aufbruch.
 
 ### Prosit
 
@@ -2597,6 +2610,15 @@ Wort des Tages am: 2026-06-12
 
 ## Alle Zitate des Tages
 
+
+### „Lieber ein Ende mit Schrecken als ein Schrecken ohne Ende.“ – Ferdinand von Schill
+
+URL: https://wortdestages.eu/zitat/2027-01-01/  
+Zitat des Tages am: 2027-01-01
+
+**Von wem stammt das Zitat „Lieber ein Ende mit Schrecken als ein Schrecken ohne Ende.“?** Das Zitat stammt von Ferdinand von Schill (1809).
+
+**Was bedeutet das Zitat?** Ein schmerzhafter Abschluss ist besser als endloses Leiden.
 
 ### „Die Gedanken sind frei.“ – Volkslied
 

@@ -2,7 +2,7 @@
 
 > wortdestages.eu zeigt jeden Tag ein besonderes deutsches Wort (mit Bedeutung, Aussprache, Beispielsatz und Synonymen) und ein Zitat großer Köpfe (mit Herkunft und kurzer Erklärung). Dazu gibt es die kostenlosen Android-Apps „Wort des Tages“ und „Zitat des Tages“ – ohne Werbung, mit Erinnerung am Morgen, Favoriten, Quiz und Community.
 
-Sprache: Deutsch. Stand: 2026-12-31. Neue Inhalte erscheinen täglich um Mitternacht (deutsche Zeit).
+Sprache: Deutsch. Stand: 2027-01-01. Neue Inhalte erscheinen täglich um Mitternacht (deutsche Zeit).
 
 ## Seiten
 
@@ -22,6 +22,7 @@ Sprache: Deutsch. Stand: 2026-12-31. Neue Inhalte erscheinen täglich um Mittern
 
 ## Neueste Wörter
 
+- [Neubeginn](https://wortdestages.eu/wort/neubeginn/): Frischer Anfang, bei dem man Altes hinter sich lässt und etwas Neues beginnt – wie am ersten Tag eines Jahres.
 - [Prosit](https://wortdestages.eu/wort/prosit/): Trinkspruch aus dem Lateinischen („es möge nützen“); zum Jahreswechsel als „Prosit Neujahr!“.
 - [Hartung](https://wortdestages.eu/wort/hartung/): Alter deutscher Name für den Januar – benannt nach dem harten Frost dieser Zeit.
 - [Besonnenheit](https://wortdestages.eu/wort/besonnenheit/): Ruhige, überlegte Art, die erst nachdenkt und dann handelt.
@@ -81,10 +82,10 @@ Sprache: Deutsch. Stand: 2026-12-31. Neue Inhalte erscheinen täglich um Mittern
 - [Schwermut](https://wortdestages.eu/wort/schwermut/): Tiefe, stille Traurigkeit oder melancholische Stimmung.
 - [Trübsinn](https://wortdestages.eu/wort/truebsinn/): Anhaltend gedrückte, traurige Stimmung.
 - [Nebelung](https://wortdestages.eu/wort/nebelung/): Eine historische deutsche Bezeichnung für den November, angelehnt an die neblige Jahreszeit.
-- [Allerseelen](https://wortdestages.eu/wort/allerseelen/): Der Gedenktag am 2. November, an dem in der katholischen Tradition der Verstorbenen gedacht wird.
 
 ## Neueste Zitate
 
+- [„Lieber ein Ende mit Schrecken als ein Schrecken ohne Ende.“ – Ferdinand von Schill](https://wortdestages.eu/zitat/2027-01-01/)
 - [„Die Gedanken sind frei.“ – Volkslied](https://wortdestages.eu/zitat/2026-12-31/)
 - [„Du siehst, wohin du siehst, nur Eitelkeit auf Erden.“ – Andreas Gryphius](https://wortdestages.eu/zitat/2026-12-30/)
 - [„Ich denke, also bin ich.“ – René Descartes](https://wortdestages.eu/zitat/2026-12-29/)
@@ -114,4 +115,3 @@ Sprache: Deutsch. Stand: 2026-12-31. Neue Inhalte erscheinen täglich um Mittern
 - [„Ein Teil von jener Kraft, die stets das Böse will und stets das Gute schafft.“ – Johann Wolfgang von Goethe](https://wortdestages.eu/zitat/2026-12-05/)
 - [„Adam war nur ein Mensch – das erklärt alles. Er wollte den Apfel nicht um des Apfels willen, sondern nur, weil er verboten war.“ – Mark Twain](https://wortdestages.eu/zitat/2026-12-04/)
 - [„Lernen ohne zu denken ist vergeblich, Denken ohne zu lernen ist gefährlich.“ – Konfuzius](https://wortdestages.eu/zitat/2026-12-03/)
-- [„Etwas ist faul im Staate Dänemarks.“ – William Shakespeare](https://wortdestages.eu/zitat/2026-12-02/)
