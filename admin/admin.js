@@ -1335,7 +1335,6 @@
     const byDay = (list) => { const m = {}; list.forEach((r) => { m[r.day] = (m[r.day] || 0) + (Number(r.views) || 0); }); return days.map((d) => m[d] || 0); };
     const apps = ["wort", "zitat"].filter((p) => mine.some((r) => r.app === p));
     const series = apps.map((p) => ({ label: APP_SHORT[p], color: PROJECTS[p].color, data: byDay(mine.filter((r) => r.app === p)) }));
-    const tabLink = (g, l) => `<a href="#social-all${g ? `/${g}` : ""}"${g === pl ? ' aria-current="true"' : ""}>${esc(l)}</a>`;
     const facts = [["Likes", sumOf("likes")], ["Kommentare", sumOf("comments")], ["Geteilt", sumOf("shares")], ["Aufrufe pro Beitrag", perPost]];
     const rows = pl
       ? [...new Set(mine.map(channelOf))].map((c) => ({ name: c, href: `#social-all/${pl}/${encodeURIComponent(c)}`, list: mine.filter((r) => channelOf(r) === c) }))
@@ -1343,21 +1342,18 @@
     const board = rows.map((r) => ({ ...r, now: inDays(r.list, n) })).filter((r) => r.now.length).sort((a, b) => viewsOf(b.now) - viewsOf(a.now));
 
     view().innerHTML = frame(`
-      <nav class="strip" aria-label="Plattform">${tabLink("", "Alle")}${groups.map((g) => tabLink(g, PLATFORM_NAMES[g] || g)).join("")}</nav>
+      ${pl ? `<div class="crumb"><a href="#social-all${ch ? `/${pl}` : ""}">‹ ${ch ? esc(PLATFORM_NAMES[pl] || pl) : "Alle Plattformen"}</a><h2>${esc(ch || PLATFORM_NAMES[pl] || pl)}</h2></div>` : ""}
       <div class="controls">${appSeg}${rangeSeg("long")}</div>${errors}
-      ${ch ? `<p class="crumb"><a href="#social-all/${pl}">‹ ${esc(PLATFORM_NAMES[pl] || pl)}</a> ${esc(ch)}</p>` : ""}
       ${mine.length ? trendPanel({ id: "soc-trend", title: "Aufrufe pro Tag", days, range: "long", n: n || days.length, unit: `Aufrufe ${lastDays(n)}`, stack: true, series: series.length ? series : [{ label: "Aufrufe", color: cssVar("--soft"), data: days.map(() => 0) }],
         onDay: (d) => { social.day = d; social.show = 10; drawPosts(posts, !!pl); if (d) $("#posts").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "nearest" }); } }) : `<p class="empty">Hier gibt es noch keine Beiträge.</p>`}
-      <dl class="facts">${facts.map(([l, f]) => `<div><dt>${l}</dt><dd>${whole(f(posts))}</dd></div>`).join("")}</dl>
       ${ch || board.length < (pl ? 2 : 1) ? "" : `<div class="sec-head"><h2>${pl ? "Kanäle" : "Plattformen"}</h2></div><div class="board">${board.map((r) => boardRow(r, days, n)).join("")}</div>`}
+      <dl class="facts">${facts.map(([l, f]) => `<div><dt>${l}</dt><dd>${whole(f(posts))}</dd></div>`).join("")}</dl>
       <div id="posts"></div>${socialFoot}`);
     wire();
     social.day = null;
     social.show = 10;
     drawTrends();
     drawPosts(posts, !!pl);
-    const cur = view().querySelector(".strip [aria-current]"), strip = view().querySelector(".strip");
-    if (cur) strip.scrollLeft = cur.offsetLeft - strip.clientWidth / 2 + cur.offsetWidth / 2;
   }
 
   const socialFoot = `<p class="foot">Die Zahlen kommen alle 2 Stunden aus Buffer und zählen zum Tag der Veröffentlichung. Neue Beiträge misst Buffer oft erst am nächsten Tag, so lange steht dort „–“. Bei X, Facebook und Pinterest zählen Impressionen.</p>`;
@@ -1371,7 +1367,7 @@
     const max = (outlierCap(bars) || 0) * 1.2 || Math.max(...bars, 1);
     const now = viewsOf(r.now), before = n && r.list.some((x) => x.day <= shiftIso(todayIso(), -2 * n)) ? viewsOf(inDays(r.list, 2 * n)) - now : null;
     const p = before ? Math.round((100 * (now - before)) / before) : null;
-    return `<a class="b-row" href="${r.href}"><span class="b-name">${esc(r.name)}<small>${fmt(r.now.length)} ${r.now.length === 1 ? "Beitrag" : "Beiträge"}</small></span>
+    return `<a class="b-row" href="${r.href}"><span class="b-name">${esc(r.name).replaceAll(".", ".<wbr>")}<small>${fmt(r.now.length)} ${r.now.length === 1 ? "Beitrag" : "Beiträge"}</small></span>
       <span class="b-bars" aria-hidden="true">${bars.map((v) => `<i style="height:${v ? Math.max(6, 100 * Math.min(1, v / max)).toFixed(0) : 0}%"></i>`).join("")}</span>
       <span class="b-num">${fmt(now)}<small>${p === null || before < 20 || Math.abs(p) > 999 ? (before === null ? "" : `davor ${fmt(before)}`) : `<span class="${p >= 0 ? "up" : "down"}">${p >= 0 ? "▲" : "▼"} ${fmt(Math.abs(p))} %</span>`}</small></span></a>`;
   }

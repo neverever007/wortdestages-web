@@ -387,17 +387,15 @@ a.crow:hover { background: var(--surface-2); }
 .controls { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 22px; }
 
 /* Ansichten und Plattformen */
-.tabline, .strip { display: flex; gap: 24px; border-bottom: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; }
-.tabline::-webkit-scrollbar, .strip::-webkit-scrollbar { display: none; }
-.tabline a, .strip a { flex: none; padding: 12px 0 10px; color: var(--soft); text-decoration: none; border-bottom: 3px solid transparent; }
+.tabline { display: flex; gap: 24px; border-bottom: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; }
+.tabline::-webkit-scrollbar { display: none; }
+.tabline a { flex: none; padding: 12px 0 10px; color: var(--soft); text-decoration: none; border-bottom: 3px solid transparent; }
 .tabline a { font-size: 16px; }
-.strip { gap: 8px; border: 0; margin-top: 16px; }
-.strip a { font-size: 14px; padding: 9px 14px; border: 1px solid var(--line); border-radius: 999px; }
-.strip a:hover { border-color: var(--line-strong); }
 .tabline a[aria-current] { color: var(--text); font-weight: 600; border-color: var(--text); }
-.strip a[aria-current] { color: var(--bg); background: var(--text); border-color: var(--text); font-weight: 600; }
-.crumb { margin: 0 0 14px; font-weight: 600; }
-.crumb a { color: var(--soft); font-weight: 400; margin-right: 8px; text-decoration: none; }
+.crumb { margin-top: 18px; }
+.crumb a { display: inline-block; padding: 6px 0; color: var(--soft); text-decoration: none; }
+.crumb a:hover { color: var(--text); }
+.crumb h2 { font: 600 28px/1.2 var(--serif); overflow-wrap: anywhere; }
 
 /* Große Zahl und Woche */
 .hero { margin: 0; font-size: 15px; color: var(--soft); }
@@ -421,6 +419,7 @@ button.w-day:hover { background: var(--surface); }
 /* Kennzahlen in einer Reihe */
 .facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 24px; margin: 26px 0 0; border-top: 1px solid var(--line); }
 .facts:has(> :nth-child(2):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.board + .facts { border-top: 0; margin-top: 14px; }
 .facts div { padding: 12px 0 0; }
 .facts dt { font-size: 13px; color: var(--soft); }
 .facts dd { margin: 0; font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; }
@@ -516,7 +515,6 @@ button.w-day:hover { background: var(--surface); }
   .tabs [aria-current]::before { top: auto; bottom: 5px; width: 20px; height: 3px; }
   .tabs a[data-group="wort"][aria-current]::before { background: var(--wort); }
   .tabs a[data-group="zitat"][aria-current]::before { background: var(--zitat); }
-  .strip { position: sticky; top: 0; z-index: 15; margin: 0 -14px; padding: calc(10px + env(safe-area-inset-top)) 14px 10px; background: var(--bg); }
   .subnav { border-bottom: 0; }
 }
 @media (max-width: 640px) {
