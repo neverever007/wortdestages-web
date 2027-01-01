@@ -28,6 +28,11 @@
   const wdDay = (iso) => { const t = parse(iso); return `${WD[t.getUTCDay()]} ${t.getUTCDate()}.${t.getUTCMonth() + 1}.`; };
   const longDay = (iso) => { const t = parse(iso); return `${WD_LONG[t.getUTCDay()]}, ${t.getUTCDate()}. ${MONTHS_LONG[t.getUTCMonth()]} ${t.getUTCFullYear()}`; };
   const dateTime = (ts) => ts ? new Date(ts).toLocaleString("de-DE", { day: "2-digit", month: "2-digit", year: "2-digit", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Berlin" }) : "–";
+  // „21.–27.12.“ bzw. „28.12.–3.1.“ – eine Woche darf nicht wie ein einzelner Tag aussehen
+  const weekSpan = (iso) => {
+    const a = parse(iso), b = parse(shiftIso(iso, 6)), m = (d) => d.getUTCMonth() + 1;
+    return `${a.getUTCDate()}.${m(a) === m(b) ? "" : `${m(a)}.`}–${b.getUTCDate()}.${m(b)}.`;
+  };
   const daysBetween = (a, b) => Math.round((parse(b) - parse(a)) / 86400000);
 
   function toast(msg, isError = false) {
@@ -292,7 +297,8 @@
     const single = visible.length === 1, one = single || t.stack;
     const isWeek = !t.week && days.length <= 7;
     const step = t.week ? "Woche" : "Tag";
-    const name = (d) => (t.week ? `Woche ab ${shortDay(d)}` : wdDay(d));
+    const name = (d) => (t.week ? `Ganze Woche ${weekSpan(d)}` : wdDay(d));
+    const axisDay = (d) => (t.week ? weekSpan(d) : shortDay(d));
 
     // Eine große Zahl, ein Satz dazu
     if (one && t.hero) {
@@ -328,7 +334,7 @@
     const cuts = cap ? rowsForAxis.flatMap((v) => v.map((x, i) => ({ v: x, i })).filter((x) => x.v > cap)).sort((a, b) => b.v - a.v) : [];
     part("note").innerHTML = !hasCut ? "" : `<span>${t.full
       ? "Volle Höhe, normale Tage wirken dadurch sehr klein."
-      : `Höher als das Diagramm: ${cuts.slice(0, 3).map((x) => `${shortDay(days[x.i])} <b>${fmt(Math.round(x.v))}</b>`).join(", ")}${cuts.length > 3 ? ` und ${cuts.length - 3} weitere` : ""}`}</span>
+      : `Höher als das Diagramm: ${cuts.slice(0, 3).map((x) => `${t.week ? "Woche " : ""}${axisDay(days[x.i])} <b>${fmt(Math.round(x.v))}</b>`).join(", ")}${cuts.length > 3 ? ` und ${cuts.length - 3} weitere` : ""}`}</span>
       <button type="button" class="linkish" data-full>${t.full ? "Ausreißer kappen" : "Ganz zeigen"}</button>`;
     const toggle = part("note").querySelector("[data-full]");
     if (toggle) toggle.onclick = () => { t.full = !t.full; drawTrend(t); part("note").querySelector("[data-full]")?.focus({ preventScroll: true }); };
@@ -336,7 +342,7 @@
     // Tabelle erst beim Aufklappen füllen
     const fill = () => {
       part("table").innerHTML = table([
-        { label: t.week ? "Woche ab" : "Tag", get: (i) => (t.week ? shortDay(days[i]) : wdDay(days[i])) },
+        { label: t.week ? "Woche" : "Tag", get: (i) => (t.week ? weekSpan(days[i]) : wdDay(days[i])) },
         ...visible.map((s) => ({ label: single ? t.unit : s.label, get: (i) => fmt(Math.round(s.values[i])), num: true })),
       ], days.map((_, i) => i).reverse());
     };
@@ -357,7 +363,7 @@
     const sc = scales(el, axis);
     sc.x.stacked = sc.y.stacked = one;
     t.chart = new Chart(el, {
-      data: { labels: days.map(shortDay), datasets },
+      data: { labels: days.map(axisDay), datasets },
       plugins: [cutPlugin],
       options: {
         responsive: true, maintainAspectRatio: false, animation: false,
@@ -1307,7 +1313,7 @@
     if (location.hash !== hash) return; // inzwischen woanders hingeklickt
     destroyCharts();
     const all = everything.filter((r) => social.app === "alle" || r.app === social.app);
-    // Der Abruf läuft alle 2 Stunden. Bleibt er aus, sehen die Zahlen sonst nur schlecht aus, statt zu fehlen.
+    // Der Abruf läuft mehrmals am Tag. Bleibt er aus, sehen die Zahlen sonst nur schlecht aus, statt zu fehlen.
     const stale = ["wort", "zitat"].filter((p) => social.app === "alle" || social.app === p).map((p) => {
       const last = everything.filter((r) => r.app === p).reduce((a, r) => (r.updated_at > a ? r.updated_at : a), "");
       return last && Date.now() - new Date(last) > 12 * 3600e3 ? `<div class="note-box warn-box"><b>${esc(PROJECTS[p].name)}: keine neuen Zahlen seit ${dateTime(last)}.</b> Der Abruf auf GitHub läuft nicht. Spätere Beiträge fehlen hier, die Summen sind zu niedrig.</div>` : "";
@@ -1356,7 +1362,7 @@
     drawPosts(posts, !!pl);
   }
 
-  const socialFoot = `<p class="foot">Die Zahlen kommen alle 2 Stunden aus Buffer und zählen zum Tag der Veröffentlichung. Neue Beiträge misst Buffer oft erst am nächsten Tag, so lange steht dort „–“. Bei X, Facebook und Pinterest zählen Impressionen.</p>`;
+  const socialFoot = `<p class="foot">Die Zahlen kommen mehrmals am Tag aus Buffer und von YouTube und zählen zum Tag der Veröffentlichung. Neue Beiträge misst Buffer oft erst am nächsten Tag, so lange steht dort „–“. Bei X, Facebook und Pinterest zählen Impressionen.</p>`;
 
   // Zeile mit Mini-Verlauf, führt zur Einzelansicht
   function boardRow(r, days, n) {
@@ -1436,6 +1442,7 @@
       <div class="duel-head"><div class="side-a">${select("a", social.a, social.b)}</div><span>gegen</span><div class="side-b">${select("b", social.b, social.a)}</div></div>
       <div class="duel">${DUEL.map((m) => { const a = m.of(A.list), b = m.of(B.list); return line(m.label, a, b, m.show, Math.max(a || 0, b || 0), m.neutral); }).join("")}</div>
       <div class="sec-head"><h2>${n === 7 ? "Aufrufe Tag für Tag" : `Aufrufe pro ${!n || n >= 90 ? "Woche" : "Tag"}`}</h2></div>
+      <p class="desc duel-note">${!n || n >= 90 ? "Jeder Punkt ist eine ganze Woche, kein einzelner Tag. " : ""}Gezählt werden alle bisherigen Aufrufe der Beiträge, die ${!n || n >= 90 ? "in der Woche" : "an dem Tag"} veröffentlicht wurden.</p>
       ${n === 7 ? `<div class="duel days">${week.map((d) => line(d === today ? "Heute" : wdDay(d), views(A.list, d), views(B.list, d), whole, dayMax)).join("")}</div>` : `<div id="duel-trend"></div>`}`;
 
     if (n !== 7) { // ab 90 Tagen pro Woche, sonst wird es unruhig

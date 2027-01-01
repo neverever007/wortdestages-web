@@ -534,3 +534,4 @@ button.w-day:hover { background: var(--surface); }
   .sec-head { margin-top: 34px; }
   .duel-head select { padding: 10px 8px; }
 }
+.duel-note { margin: -4px 0 14px; max-width: 70ch; }
