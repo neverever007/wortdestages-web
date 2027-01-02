@@ -233,7 +233,7 @@
   const lastDays = (n) => (n ? `in den letzten ${n} Tagen` : "insgesamt");
 
   function trendPanel(spec) {
-    trends.push({ agg: "sum", unit: "Anzahl", range: "day", hero: true, ...spec, variant: 0, full: false });
+    trends.push({ agg: "sum", unit: "Anzahl", range: "day", hero: true, variant: 0, ...spec, full: false });
     return `<section class="trend" id="${spec.id}">
       <div data-part="variants"></div>
       <div data-part="hero"></div>
@@ -241,6 +241,7 @@
       <div data-part="week"></div>
       <div class="chart-box"><canvas role="img" aria-label="${esc(spec.title)}"></canvas></div>
       <div data-part="note" class="cut-note"></div>
+      <p data-part="hint" class="desc trend-hint"></p>
       <details class="as-table"><summary>Zahlen als Tabelle</summary><div data-part="table"></div></details>
     </section>`;
   }
@@ -282,7 +283,7 @@
       Object.assign(t, t.variants[t.variant]);
       part("variants").innerHTML = `<div class="chips" role="group" aria-label="Kennzahl">${t.variants.map((v, i) => `<button type="button" data-variant="${i}" aria-pressed="${i === t.variant}">${esc(v.label)}</button>`).join("")}</div>`;
       part("variants").querySelectorAll("[data-variant]").forEach((b) => {
-        b.onclick = () => { const x = part("variants").firstElementChild.scrollLeft; t.variant = Number(b.dataset.variant); t.full = false; drawTrend(t); part("variants").firstElementChild.scrollLeft = x; part("variants").querySelector('[aria-pressed="true"]').focus({ preventScroll: true }); };
+        b.onclick = () => { const x = part("variants").firstElementChild.scrollLeft; t.variant = Number(b.dataset.variant); t.onVariant?.(t.variant); t.full = false; drawTrend(t); part("variants").firstElementChild.scrollLeft = x; part("variants").querySelector('[aria-pressed="true"]').focus({ preventScroll: true }); };
       });
     }
     const n = Math.min(t.n || (t.week ? 0 : rangeState[t.range]) || t.days.length, t.days.length);
@@ -308,6 +309,7 @@
     } else part("hero").innerHTML = "";
     part("legend").innerHTML = single ? "" : `<div class="legend">${visible.map((s) => `<span><i class="bar" style="background:${s.color}"></i>${esc(s.label)} <b>${t.agg === "avg" ? `${oneDigit(total(s.values) / s.values.length)} pro ${step}` : fmt(Math.round(total(s.values)))}</b></span>`).join("")}</div>`;
 
+    part("hint").textContent = t.hint || "";
     const box = root.querySelector(".chart-box"), fold = root.querySelector("details");
     if (t.chart) { t.chart.destroy(); charts = charts.filter((c) => c !== t.chart); t.chart = null; }
     box.hidden = fold.hidden = isWeek;
@@ -1274,7 +1276,7 @@
     : r.platform === "youtube-videos" ? "Zitat, lange Videos" : r.platform === "youtube" ? `${APP_SHORT[r.app]}, täglich` : APP_SHORT[r.app]);
 
   const POST_COLS = "post_id,platform,channel_name,day,sent_at,link,text_snippet,views,reach,likes,comments,shares,saves,avg_watch_sec,metrics_updated_at,updated_at";
-  const social = { posts: null, errors: {}, app: "alle", a: null, b: null, sort: "new", day: null, show: 10, allDays: false };
+  const social = { posts: null, gains: [], view: 0, errors: {}, app: "alle", a: null, b: null, sort: "new", day: null, show: 10, allDays: false };
 
   async function loadSocial(force = false) {
     if (social.posts && !force) return social.posts;
@@ -1283,6 +1285,9 @@
       try { return (await socialPosts(p, `select=${POST_COLS}&order=day.desc`)).map((r) => ({ ...r, app: p })); }
       catch (e) { social.errors[p] = e.message; return []; }
     }));
+    // Echter Zuwachs je Tag, wird seit 2.1.2027 in der Datenbank mitgeschrieben (Trigger social_gains_track)
+    social.gains = (await Promise.all(["wort", "zitat"].filter(loggedIn).map((p) => api(p, "social_gains?select=day,app,platform,channel_name,views&order=day&limit=5000")
+      .then((l) => l.filter((r) => p === "wort" || r.app === "zitat")).catch(() => [])))).flat();
     social.posts = lists.flat();
     return social.posts;
   }
@@ -1341,6 +1346,18 @@
     const byDay = (list) => { const m = {}; list.forEach((r) => { m[r.day] = (m[r.day] || 0) + (Number(r.views) || 0); }); return days.map((d) => m[d] || 0); };
     const apps = ["wort", "zitat"].filter((p) => mine.some((r) => r.app === p));
     const series = apps.map((p) => ({ label: APP_SHORT[p], color: PROJECTS[p].color, data: byDay(mine.filter((r) => r.app === p)) }));
+    const none = [{ label: "Aufrufe", color: cssVar("--soft") }];
+    // Neue Aufrufe: egal wie alt der Beitrag ist. Nach Beitrag: alles, was die Beiträge eines Tages bis heute gesammelt haben.
+    const gains = social.gains.filter((r) => (social.app === "alle" || r.app === social.app) && (!pl || groupOf(r) === pl) && (!ch || channelOf(r) === ch));
+    const gStart = social.gains.reduce((a, r) => (r.day < a ? r.day : a), todayIso()), gDays = dayRange(gStart);
+    const gSeries = apps.map((p) => ({ label: APP_SHORT[p], color: PROJECTS[p].color, data: gDays.map((d) => Math.max(0, viewsOf(gains.filter((r) => r.app === p && r.day === d)))) }));
+    const views = [
+      { label: "Nach Beitrag", unit: `Aufrufe für Beiträge ${n ? `der letzten ${n} Tage` : "insgesamt"}`, days, n: n || days.length, series: series.length ? series : none.map((x) => ({ ...x, data: days.map(() => 0) })),
+        hint: "Jeder Balken zeigt, was die Beiträge von diesem Tag bis heute gesammelt haben.",
+        onDay: (d) => { social.day = d; social.show = 10; drawPosts(posts, !!pl); if (d) $("#posts").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "nearest" }); } },
+      { label: "Neu pro Tag", unit: `neue Aufrufe ${gDays.length < (n || Infinity) ? `seit ${shortDay(gStart)}` : lastDays(n)}`, days: gDays, n: Math.min(n || gDays.length, gDays.length), series: gSeries.length ? gSeries : none.map((x) => ({ ...x, data: gDays.map(() => 0) })), onDay: null,
+        hint: `Aufrufe, die an dem Tag wirklich dazugekommen sind, auch auf ältere Beiträge. Wird seit dem 2. Januar 2027 mitgeschrieben.${social.gains.length ? "" : " Die ersten Zahlen kommen mit dem nächsten Abruf."}` },
+    ];
     const facts = [["Likes", sumOf("likes")], ["Kommentare", sumOf("comments")], ["Geteilt", sumOf("shares")], ["Aufrufe pro Beitrag", perPost]];
     const rows = pl
       ? [...new Set(mine.map(channelOf))].map((c) => ({ name: c, href: `#social-all/${pl}/${encodeURIComponent(c)}`, list: mine.filter((r) => channelOf(r) === c) }))
@@ -1350,8 +1367,7 @@
     view().innerHTML = frame(`
       ${pl ? `<div class="crumb"><a href="#social-all${ch ? `/${pl}` : ""}">‹ ${ch ? esc(PLATFORM_NAMES[pl] || pl) : "Alle Plattformen"}</a><h2>${esc(ch || PLATFORM_NAMES[pl] || pl)}</h2></div>` : ""}
       <div class="controls">${appSeg}${rangeSeg("long")}</div>${errors}
-      ${mine.length ? trendPanel({ id: "soc-trend", title: "Aufrufe pro Tag", days, range: "long", n: n || days.length, unit: `Aufrufe ${lastDays(n)}`, stack: true, series: series.length ? series : [{ label: "Aufrufe", color: cssVar("--soft"), data: days.map(() => 0) }],
-        onDay: (d) => { social.day = d; social.show = 10; drawPosts(posts, !!pl); if (d) $("#posts").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "nearest" }); } }) : `<p class="empty">Hier gibt es noch keine Beiträge.</p>`}
+      ${mine.length ? trendPanel({ id: "soc-trend", title: "Aufrufe pro Tag", range: "long", stack: true, variants: views, variant: social.view, onVariant: (i) => { social.view = i; if (social.day) { social.day = null; drawPosts(posts, !!pl); } } }) : `<p class="empty">Hier gibt es noch keine Beiträge.</p>`}
       ${ch || board.length < (pl ? 2 : 1) ? "" : `<div class="sec-head"><h2>${pl ? "Kanäle" : "Plattformen"}</h2></div><div class="board">${board.map((r) => boardRow(r, days, n)).join("")}</div>`}
       <dl class="facts">${facts.map(([l, f]) => `<div><dt>${l}</dt><dd>${whole(f(posts))}</dd></div>`).join("")}</dl>
       <div id="posts"></div>${socialFoot}`);
