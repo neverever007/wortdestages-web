@@ -2,7 +2,7 @@
 
 > wortdestages.eu zeigt jeden Tag ein besonderes deutsches Wort (mit Bedeutung, Aussprache, Beispielsatz und Synonymen) und ein Zitat großer Köpfe (mit Herkunft und kurzer Erklärung). Dazu gibt es die kostenlosen Android-Apps „Wort des Tages“ und „Zitat des Tages“ – ohne Werbung, mit Erinnerung am Morgen, Favoriten, Quiz und Community.
 
-Sprache: Deutsch. Stand: 2027-01-01. Neue Inhalte erscheinen täglich um Mitternacht (deutsche Zeit).
+Sprache: Deutsch. Stand: 2027-01-02. Neue Inhalte erscheinen täglich um Mitternacht (deutsche Zeit).
 
 ## Seiten
 
@@ -23,6 +23,19 @@ Sprache: Deutsch. Stand: 2027-01-01. Neue Inhalte erscheinen täglich um Mittern
 
 ## Alle Wörter des Tages
 
+
+### Vorsatz
+
+URL: https://wortdestages.eu/wort/vorsatz/  
+Wort des Tages am: 2027-01-02
+
+**Was bedeutet „Vorsatz“?** „Vorsatz“ (Substantiv) bedeutet: Fester Entschluss, etwas Bestimmtes zu tun oder zu lassen – besonders beliebt zum Jahreswechsel.
+
+**Wie spricht man „Vorsatz“ aus?** „Vorsatz“ spricht man [ˈfoːɐ̯ˌzat͡s] aus.
+
+**Wie verwendet man „Vorsatz“ in einem Satz?** Zum Beispiel so: „Sein Vorsatz für das neue Jahr: jeden Tag eine Seite lesen.“
+
+**Welche Synonyme gibt es für „Vorsatz“?** Ähnliche Wörter sind Entschluss und Absicht.
 
 ### Neubeginn
 
@@ -2610,6 +2623,15 @@ Wort des Tages am: 2026-06-12
 
 ## Alle Zitate des Tages
 
+
+### „Da steh ich nun, ich armer Tor! Und bin so klug als wie zuvor.“ – Johann Wolfgang von Goethe
+
+URL: https://wortdestages.eu/zitat/2027-01-02/  
+Zitat des Tages am: 2027-01-02
+
+**Von wem stammt das Zitat „Da steh ich nun, ich armer Tor! Und bin so klug als wie zuvor.“?** Das Zitat stammt von Johann Wolfgang von Goethe (Faust I · 1808).
+
+**Was bedeutet das Zitat?** Aus Fausts Eingangsmonolog: All seine Gelehrsamkeit hat ihn der Wahrheit nicht nähergebracht.
 
 ### „Lieber ein Ende mit Schrecken als ein Schrecken ohne Ende.“ – Ferdinand von Schill
 

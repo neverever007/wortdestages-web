@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://wortdestages.eu/</loc><lastmod>2027-01-01</lastmod></url>
-  <url><loc>https://wortdestages.eu/wort/</loc><lastmod>2027-01-01</lastmod></url>
-  <url><loc>https://wortdestages.eu/zitat/</loc><lastmod>2027-01-01</lastmod></url>
-  <url><loc>https://wortdestages.eu/archiv.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://wortdestages.eu/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://wortdestages.eu/wort/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://wortdestages.eu/zitat/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://wortdestages.eu/archiv.html</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://wortdestages.eu/video/</loc></url>
   <url><loc>https://wortdestages.eu/apps.html</loc></url>
   <url><loc>https://wortdestages.eu/faq.html</loc></url>
@@ -194,6 +194,7 @@
   <url><loc>https://wortdestages.eu/wort/vanitas/</loc><lastmod>2026-10-14</lastmod></url>
   <url><loc>https://wortdestages.eu/wort/volte/</loc><lastmod>2026-08-09</lastmod></url>
   <url><loc>https://wortdestages.eu/wort/vorbote/</loc><lastmod>2026-11-25</lastmod></url>
+  <url><loc>https://wortdestages.eu/wort/vorsatz/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://wortdestages.eu/wort/wagemut/</loc><lastmod>2026-06-27</lastmod></url>
   <url><loc>https://wortdestages.eu/wort/weihrauch/</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://wortdestages.eu/wort/weltgewandt/</loc><lastmod>2026-12-17</lastmod></url>
@@ -302,4 +303,5 @@
   <url><loc>https://wortdestages.eu/zitat/2026-12-30/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://wortdestages.eu/zitat/2026-12-31/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://wortdestages.eu/zitat/2027-01-01/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://wortdestages.eu/zitat/2027-01-02/</loc><lastmod>2027-01-02</lastmod></url>
 </urlset>
